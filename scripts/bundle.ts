@@ -1,6 +1,6 @@
 /**
- * rules/ を検査して、配布用の 1 ファイル dist/rules.json にまとめる。
- * cdk-preflight も tf-preflight も、読むのはこのファイルだけ。
+ * Checks rules/ and packs it into one file for distribution, dist/rules.json.
+ * It is the only file that cdk-preflight and tf-preflight read.
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -12,12 +12,12 @@ import {
 export const ROOT = path.join(__dirname, '..');
 
 export interface RuleBundle {
-  /** 形が変わって古い読み手が読めなくなるときだけ上げる。 */
+  /** Raised only when the format changes and older readers can no longer read it. */
   readonly schemaVersion: 1;
   readonly version: string;
-  /** すべてのルールより先に読み込む共通モジュール（rules/_lib）。 */
+  /** Shared modules (rules/_lib) that are loaded before all rules. */
   readonly libs: BundledLib[];
-  /** service が "terraform" のルールは Terraform の型（aws_*）を直接読む。CDK 側は読み飛ばす。 */
+  /** Rules of the service "terraform" read Terraform types (aws_*) directly. The CDK side skips them. */
   readonly rules: BundledRule[];
 }
 

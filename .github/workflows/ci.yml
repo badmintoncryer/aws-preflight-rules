@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run bundle
-      # 移行が終わるまで：cdk-preflight の今の中身と 1 バイトも違わないこと
+      # Until the migration is over: not one byte may differ from what cdk-preflight has now
       - id: ref
         run: echo "sha=$(cat cdk-preflight.ref)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6

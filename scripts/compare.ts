@@ -1,8 +1,8 @@
 /**
- * dist/rules.json から cdk-preflight のビルド生成物（src/rules.generated.ts）を作り直し、
- * cdk-preflight が今の作り方で作るものと 1 バイトも違わないことを確かめる。
+ * Rebuilds the generated file of cdk-preflight (src/rules.generated.ts) from dist/rules.json,
+ * and checks that not one byte differs from what cdk-preflight itself generates.
  *
- *   npm run compare -- <cdk-preflight.ref のコミットを出したチェックアウト>
+ *   npm run compare -- <a checkout at the commit in cdk-preflight.ref>
  */
 import { execFileSync } from 'child_process';
 import * as fs from 'fs';

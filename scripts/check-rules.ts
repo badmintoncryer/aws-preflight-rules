@@ -1,6 +1,6 @@
 /**
- * すべてのルールを、自分の fail テンプレートで鳴り、pass テンプレートで黙るかで確かめる。
- * エンジンはサービスごとに 1 つ。サービスを大きい順に子プロセスへ配って並列に回す。
+ * Checks that every rule fires on its own fail template and stays silent on its pass template.
+ * One engine per service. Services are handed to child processes from the largest down, and run in parallel.
  */
 import { fork } from 'child_process';
 import * as fs from 'fs';
@@ -29,7 +29,7 @@ function checkService(b: RuleBundle, rules: BundledRule[]): string[] {
     }
     return e;
   };
-  /** そのテンプレートで鳴った、このパックのルールの id。 */
+  /** The ids of the rules in this pack that fired on the template. */
   const fired = (file: string, region: string): string[] => {
     const content = new engine.TemplateContent(fs.readFileSync(file, 'utf8'), file);
     const report = engineFor(region).validateTemplate(content, { pseudoParameterOverrides: { accountId: ACCOUNT, region } });

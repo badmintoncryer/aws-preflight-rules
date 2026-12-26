@@ -1,6 +1,6 @@
 /**
- * 移行が終わるまでの写し。cdk-preflight のチェックアウトから rules/ と bundle-rules.ts を
- * そのまま持ってくる。rules/terraform だけはこのリポジトリが正本なので触らない。
+ * The copy until the migration is over. Takes rules/ and bundle-rules.ts from a checkout of cdk-preflight
+ * as they are. It leaves rules/terraform alone, because this repository is its source.
  *
  *   npm run sync -- ../cdk-preflight
  */

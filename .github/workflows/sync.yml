@@ -1,5 +1,5 @@
-# 移行が終わるまで、cdk-preflight の main のルールを 1 日 1 回写す。
-# テストが通ったときだけ main に入れる。
+# Until the migration is over, copies the rules from main of cdk-preflight once a day.
+# They reach main only when the tests pass.
 name: sync
 on:
   schedule:
