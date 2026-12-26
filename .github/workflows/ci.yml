@@ -1,0 +1,39 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run bundle
+      # 移行が終わるまで：cdk-preflight の今の中身と 1 バイトも違わないこと
+      - id: ref
+        run: echo "sha=$(cat cdk-preflight.ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: badmintoncryer/cdk-preflight
+          ref: ${{ steps.ref.outputs.sha }}
+          path: .cdk-preflight
+          persist-credentials: false
+      - run: npm run compare -- .cdk-preflight
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rules
+          path: dist/rules.json
+          retention-days: 7

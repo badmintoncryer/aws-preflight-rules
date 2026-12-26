@@ -1,0 +1,13 @@
+{
+ "AWSTemplateFormatVersion": "2010-09-09",
+ "Resources": {
+  "D": {
+   "Type": "AWS::EventSchemas::Discoverer",
+   "Properties": {
+    "SourceArn": {
+     "Fn::Sub": "arn:aws:sqs:us-east-1:${AWS::AccountId}:Q"
+    }
+   }
+  }
+ }
+}

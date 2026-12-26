@@ -1,0 +1,24 @@
+{
+  "Resources": {
+    "Object": {
+      "Type": "aws_s3_object",
+      "Properties": {
+        "bucket": "example-bucket",
+        "key": "a.txt",
+        "content": "a",
+        "tags": {
+          "k0": "v",
+          "k1": "v",
+          "k2": "v",
+          "k3": "v",
+          "k4": "v",
+          "k5": "v",
+          "k6": "v",
+          "k7": "v",
+          "k8": "v",
+          "k9": "v"
+        }
+      }
+    }
+  }
+}

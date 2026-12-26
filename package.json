@@ -1,0 +1,33 @@
+{
+  "name": "aws-preflight-rules",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rules for AWS configurations that pass validation but fail at deploy time, shared by cdk-preflight and tfplan-preflight",
+  "license": "Apache-2.0",
+  "author": "Kazuho Cryer-Shinozuka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/badmintoncryer/aws-preflight-rules.git"
+  },
+  "files": [
+    "dist/rules.json"
+  ],
+  "main": "dist/rules.json",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "bundle": "tsx scripts/bundle.ts",
+    "typecheck": "tsc",
+    "test": "tsx scripts/check-rules.ts",
+    "compare": "tsx scripts/compare.ts",
+    "sync": "tsx scripts/sync.ts"
+  },
+  "devDependencies": {
+    "@aws/cloudformation-validate": "^1.18.0",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "Resources": {
+    "U": {
+      "Type": "AWS::ElastiCache::User",
+      "Properties": {
+        "Engine": "redis",
+        "UserId": "cdkpf-u-ua-a",
+        "UserName": "cdkpfu",
+        "AccessString": "on ~* +@all",
+        "Passwords": [
+          "cdkpfBenchPwxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "cdkpfBenchPwxxxx"
+        ]
+      }
+    }
+  }
+}
