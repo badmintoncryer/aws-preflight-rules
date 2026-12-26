@@ -4,7 +4,7 @@ Rules for AWS configurations that pass every static check but are rejected when 
 One rule set, two tools:
 
 - [cdk-preflight](https://github.com/badmintoncryer/cdk-preflight) runs them on `cdk synth`.
-- [tf-preflight](https://github.com/badmintoncryer/tf-preflight) runs them on `terraform plan`.
+- [tf-preflight](https://github.com/badmintoncryer/terraform-provider-preflight) runs them on `terraform plan`.
 
 A rule is fixed here once, and both tools pick it up. You normally use one of the tools, not this repository.
 
