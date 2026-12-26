@@ -2,7 +2,7 @@
   "name": "aws-preflight-rules",
   "version": "0.1.0",
   "private": true,
-  "description": "Rules for AWS configurations that pass validation but fail at deploy time, shared by cdk-preflight and tfplan-preflight",
+  "description": "Rules for AWS configurations that pass validation but fail at deploy time, shared by cdk-preflight and tf-preflight",
   "license": "Apache-2.0",
   "author": "Kazuho Cryer-Shinozuka",
   "repository": {

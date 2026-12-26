@@ -4,7 +4,7 @@ Rules for AWS configurations that pass every static check but are rejected when 
 One rule set, two tools:
 
 - [cdk-preflight](https://github.com/badmintoncryer/cdk-preflight) runs them on `cdk synth`.
-- [tfplan-preflight](https://github.com/badmintoncryer/tfplan-preflight) runs them on `terraform plan`.
+- [tf-preflight](https://github.com/badmintoncryer/tf-preflight) runs them on `terraform plan`.
 
 A rule is fixed here once, and both tools pick it up. You normally use one of the tools, not this repository.
 
@@ -26,7 +26,7 @@ rules/terraform/                 rules for resources that CloudFormation does no
 scripts/                         validation, bundling, tests
 ```
 
-Rules read the CloudFormation shape (`AWS::SQS::Queue`, `Properties.RedrivePolicy`). tfplan-preflight converts a plan to that
+Rules read the CloudFormation shape (`AWS::SQS::Queue`, `Properties.RedrivePolicy`). tf-preflight converts a plan to that
 shape, so most rules work for Terraform without a second version. Which ones do is decided by a test there, not declared here.
 
 `rules/terraform/` holds what cannot be said that way. Those rules read the Terraform type directly

@@ -1,6 +1,6 @@
 /**
  * rules/ を検査して、配布用の 1 ファイル dist/rules.json にまとめる。
- * cdk-preflight も tfplan-preflight も、読むのはこのファイルだけ。
+ * cdk-preflight も tf-preflight も、読むのはこのファイルだけ。
  */
 import * as fs from 'fs';
 import * as path from 'path';
