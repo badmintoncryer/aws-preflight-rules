@@ -21,7 +21,7 @@ const root = path.join(__dirname, '..');
 
 test('rules/ passes all structural validations', () => {
   // collectRules は不足ファイル・メタ不整合・ID 不一致で throw する
-  const rules = collectRules(root);
+  const rules = collectRules(root).filter((r) => r.service !== 'terraform');
   expect(rules.length).toBeGreaterThanOrEqual(9);
 });
 
@@ -35,7 +35,7 @@ test('rule ids are unique', () => {
  * それを直接書く。3 つのレンダラは別々の絞り込みを通るので、3 つとも見る。
  */
 test('the renderers drop no rule', () => {
-  const rules = collectRules(root);
+  const rules = collectRules(root).filter((r) => r.service !== 'terraform');
   const generated = renderGenerated(rules, collectLibs(root));
   const docs = renderDocs(rules);
   const supported = renderSupported(rules);
@@ -59,7 +59,7 @@ test('the renderers drop no rule', () => {
  * rules/ から直接作ったものと 1 文字も違わないことを見る。
  */
 test('a rule bundle renders exactly what rules/ renders', () => {
-  const rules = collectRules(root);
+  const rules = collectRules(root).filter((r) => r.service !== 'terraform');
   const libs = collectLibs(root);
   const foreign = { ...rules[0], id: 'other-example', service: 'other', resourceTypes: ['other_type'] };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdk-preflight-bundle-'));

@@ -22,7 +22,7 @@
     "test": "tsx scripts/check-rules.ts",
     "compare": "tsx scripts/compare.ts",
     "sync": "tsx scripts/sync.ts",
-    "bundle-rules": "tsx scripts/bundle-rules.ts",
+    "bundle-rules": "npm run -s bundle && CDKPF_RULES_BUNDLE=dist/rules.json tsx scripts/bundle-rules.ts",
     "jest": "jest",
     "bench-test": "for t in sweep verify-rule report leftovers; do bash bench/$t.test.sh || exit 1; done && python3 scripts/plan-services.py --self-test",
     "build": "npm run typecheck && npm run bundle && npm run bundle-rules && npm test && npm run jest && npm run bench-test",

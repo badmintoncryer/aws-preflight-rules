@@ -22,6 +22,12 @@ const STAYS: Record<string, string[]> = {
 /** How cdk-preflight runs a rule on a template. The tools use the same code, so that they judge what CDK users will see */
 const EVALUATOR = ['conditions.ts', 'enforce.ts', 'quota.ts'];
 
+/** rules/terraform is not in cdk-preflight, so what cdk-preflight generates has to leave it out */
+const structure = (s: string) => {
+  const from = 'const rules = collectRules(root);';
+  if (!s.includes(from)) throw new Error('test/structure.test.ts has changed');
+  return s.replaceAll(from, "const rules = collectRules(root).filter((r) => r.service !== 'terraform');");
+};
 /** Commands as they are typed in this repository */
 const here = (s: string) =>
   s
@@ -55,7 +61,7 @@ for (const [dir, stays] of Object.entries(STAYS)) {
     if (stays.includes(f.slice(dir.length + 1))) continue;
     // bundle-rules.ts stays as it is, because its text ends up in what cdk-preflight generates
     const code = /\.(ts|sh|py)$/.test(f) && f !== 'scripts/bundle-rules.ts';
-    copy(f, code ? here : undefined);
+    copy(f, f === 'test/structure.test.ts' ? structure : code ? here : undefined);
   }
 }
 for (const f of EVALUATOR) copy(`src/private/${f}`);
