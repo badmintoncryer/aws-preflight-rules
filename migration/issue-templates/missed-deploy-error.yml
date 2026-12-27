@@ -1,0 +1,48 @@
+name: Missed deploy error
+description: "The tool found nothing, but the deployment failed with a service-side validation error"
+title: "missed: <resource type>: <short error>"
+labels: ["missed-error"]
+body:
+  - type: checkboxes
+    attributes:
+      label: Qualification
+      options:
+        - label: "`cdk synth` with cdk-preflight, or `terraform plan` with terraform-provider-preflight, passed cleanly"
+          required: true
+        - label: "The failure is a validation rejection (400-class, e.g. `Invalid request provided: ...`) — not AccessDenied / permissions, a service quota (quotas belong to the opt-in `checkQuotas` of cdk-preflight), throttling, a name conflict with an existing resource, or a stabilization timeout"
+          required: true
+        - label: "All account-specific data below is redacted (account IDs → 123456789012, real ARNs/domains → placeholders)"
+          required: true
+  - type: dropdown
+    attributes:
+      label: Tool
+      options:
+        - cdk-preflight (cdk synth)
+        - terraform-provider-preflight or tfpf (terraform plan)
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Resource type
+      placeholder: "AWS::ECS::Service / aws_ecs_service"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Verbatim error message
+      description: The full message from the stack events or from `terraform apply`, redacted.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Minimal template or configuration
+      description: The smallest resource (synthesized template JSON, or `.tf`) that reproduces the failure.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      placeholder: "aws-cdk-lib 2.276.0, cdk-preflight 1.16.0 / Terraform 1.15, hashicorp/aws 6.75.0, tfpf 0.1.0"
+    validations:
+      required: true

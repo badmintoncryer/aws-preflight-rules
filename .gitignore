@@ -1,3 +1,10 @@
 node_modules/
 dist/
+src/rules.generated.ts
+bench/out/
+bench/logs/
+.corpus/
+.suspects/
+.terraform-provider-preflight/
+test-reports/
 .cdk-preflight/

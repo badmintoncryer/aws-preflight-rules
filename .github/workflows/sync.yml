@@ -1,4 +1,4 @@
-# Until the migration is over, copies the rules from main of cdk-preflight once a day.
+# Until the migration is over, copies the rules and what verifies them from main of cdk-preflight once a day.
 # They reach main only when the tests pass.
 name: sync
 on:
@@ -25,16 +25,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run sync -- .cdk-preflight
+      # The workflow files are not part of the copy. The token of this job could not push them either
       - id: diff
-        run: git diff --quiet HEAD -- rules scripts && [ -z "$(git ls-files --others --exclude-standard rules)" ] || echo "changed=true" >> "$GITHUB_OUTPUT"
+        run: |
+          git add -A -- . ':!.cdk-preflight' ':!.github'
+          git diff --cached --quiet -- . ':!cdk-preflight.ref' || echo "changed=true" >> "$GITHUB_OUTPUT"
       - if: steps.diff.outputs.changed == 'true'
         run: |
+          npm ci
           npm run typecheck
           npm run bundle
           npm run compare -- .cdk-preflight
           npm test
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add rules scripts cdk-preflight.ref
           git commit -m "sync rules from cdk-preflight $(cut -c1-8 cdk-preflight.ref)"
           git push

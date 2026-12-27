@@ -11,7 +11,7 @@ A rule is fixed here once, and both tools pick it up. You normally use one of th
 > **Status: in migration.** Until cdk-preflight switches over, `rules/` (except `rules/terraform/`) is a daily
 > copy of cdk-preflight, so please report and fix those rules
 > [there](https://github.com/badmintoncryer/cdk-preflight/issues) for now. CI proves that the bundle rebuilds
-> cdk-preflight's rules byte for byte.
+> cdk-preflight's rules byte for byte. [How the migration goes](migration/README.md).
 
 ## Layout
 
@@ -23,7 +23,8 @@ rules/<service>/<rule-id>/
   templates/pass.template.json   must not be flagged
 rules/_lib/                      helpers shared by rules
 rules/terraform/                 rules for resources that CloudFormation does not have
-scripts/                         validation, bundling, tests
+scripts/, test/                  validation, bundling, sweeps over the rules, and their tests
+bench/                           deploys the fail templates in a real account to prove them
 ```
 
 Rules read the CloudFormation shape (`AWS::SQS::Queue`, `Properties.RedrivePolicy`). tf-preflight converts a plan to that
@@ -54,6 +55,10 @@ $ npm ci
 $ npm run bundle              # validate the rules and write dist/rules.json
 $ npm test                    # every fail template fires, every pass template stays silent
 $ npm test -- sqs             # one service
+$ npm run build               # everything that needs no AWS account
+$ npm run terraform -- <id>   # what a rule does on Terraform (docs/terraform.md)
 ```
+
+[AGENTS.md](AGENTS.md) is the full guide to finding, writing and proving a rule. `.claude/skills/` has the same as steps for Claude Code.
 
 Apache-2.0

@@ -1,0 +1,140 @@
+# The full checks for a change to the rules or their tools. None of them uses AWS.
+# ci.yml has the quick ones, which also run on every push to main.
+name: build
+on:
+  push:
+    branches: [migration-prep]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  groups:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v6
+      - &node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - &install
+        run: npm ci
+      - id: groups
+        run: npx tsx scripts/service-groups.ts 4 >> "$GITHUB_OUTPUT"
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run bundle-rules
+      - run: npx tsc -p test
+      - run: npx jest
+      - run: npm run bench-test
+  # The number of shards has to match test/omission-table.ts, which test/structure.test.ts checks
+  omission:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 1
+          - shard: 2
+          - shard: 3
+          - shard: 4
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run bundle-rules
+      - run: npx jest --testPathIgnorePatterns=/node_modules/ --runTestsByPath test/omission.shard${{ matrix.shard }}.test.ts
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Rules over templates that were really deployed
+        run: npm run corpus
+  branch:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Branches the fail template never reaches
+        run: npm run branch-sweep
+  variant:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Kinds the fail template never measured
+        env:
+          CDKPF_SCHEMA_DIR: /tmp/cfn-schema
+          CDKPF_VARIANT_BASE: FETCH_HEAD
+        run: |
+          curl -sSfL -o /tmp/cfn-schema.zip https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip
+          unzip -q -d /tmp/cfn-schema /tmp/cfn-schema.zip
+          git fetch -q --depth=1 origin main
+          npm run variant-sweep
+  reference:
+    needs: groups
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        services: ${{ fromJSON(needs.groups.outputs.groups) }}
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Rules over references in place of literals
+        run: npm run reference-sweep -- ${{ matrix.services }}
+  # Reports only: every dead rule it found so far was a mistake of the scanner
+  satisfiability:
+    needs: groups
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        services: ${{ fromJSON(needs.groups.outputs.groups) }}
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Scan every rule for conditions that can never hold
+        run: |
+          mkdir -p bench/out
+          for s in ${{ matrix.services }}; do # a process each, because Z3 is limited to 2 GB
+            npm run -s satisfiability-scan -- --scan "rules/$s" --glob 'pf-*' --out "bench/out/satisfiability-$s.jsonl" || echo "::warning::satisfiability-scan failed for $s"
+          done
+          jq -r 'select(.verdict == "DEAD") | "- dead: \(.rule)"' bench/out/satisfiability-*.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
+  # What the rules that this change touches do on Terraform. Shown on the summary page, never a reason to fail
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - uses: actions/checkout@v6
+        with:
+          repository: badmintoncryer/terraform-provider-preflight
+          path: .terraform-provider-preflight
+          persist-credentials: false
+      - run: npm ci
+        working-directory: .terraform-provider-preflight
+      - run: |
+          git fetch -q --depth=1 origin main
+          ids=$(git diff --name-only --diff-filter=d FETCH_HEAD -- rules | cut -d/ -f3 | grep -E '^(pf|tf)-' | sort -u || true)
+          if [ -z "$ids" ]; then echo "no rule changed"; exit; fi
+          npm run -s terraform -- $ids | tee -a "$GITHUB_STEP_SUMMARY"

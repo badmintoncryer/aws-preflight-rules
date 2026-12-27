@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem of the CDK plugin itself (options, output, speed)
+    url: https://github.com/badmintoncryer/cdk-preflight/issues
+    about: Rules are kept here, the plugin there
+  - name: A problem of the Terraform provider or tfpf itself
+    url: https://github.com/badmintoncryer/terraform-provider-preflight/issues
+    about: Rules are kept here, the provider there

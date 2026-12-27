@@ -1,0 +1,52 @@
+# Looks for rules that overlap or contradict each other. Reports only, and never uses AWS.
+#
+# NOT RUNNING YET: cdk-preflight still does this every month. The schedule is added on the day of the switch (migration/README.md).
+name: monthly-crossrule
+on:
+  # MIGRATION schedule:
+  # MIGRATION   - cron: '0 18 8 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: monthly-crossrule
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v6
+      - &node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - &install
+        run: npm ci
+      - id: plan
+        run: npm run -s crossrule-scan -- --plan 6 | grep '^groups=' >> "$GITHUB_OUTPUT"
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - env:
+          SERVICES: ${{ matrix.group.services }}
+        run: |
+          npm run -s crossrule-scan -- $SERVICES
+          if [ -f bench/out/crossrule-summary.md ]; then cat bench/out/crossrule-summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: crossrule-${{ matrix.group.name }}
+          path: bench/out/
