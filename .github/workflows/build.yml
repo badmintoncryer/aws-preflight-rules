@@ -2,8 +2,6 @@
 # ci.yml has the quick ones, which also run on every push to main.
 name: build
 on:
-  push:
-    branches: [migration-prep]
   pull_request:
   workflow_dispatch:
 permissions:
