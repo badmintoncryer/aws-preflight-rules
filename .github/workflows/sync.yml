@@ -28,7 +28,7 @@ jobs:
       # The workflow files are not part of the copy. The token of this job could not push them either
       - id: diff
         run: |
-          git add -A -- . ':!.cdk-preflight' ':!.github'
+          git add -A -- . ':!.github'
           git diff --cached --quiet -- . ':!cdk-preflight.ref' || echo "changed=true" >> "$GITHUB_OUTPUT"
       - if: steps.diff.outputs.changed == 'true'
         run: |
