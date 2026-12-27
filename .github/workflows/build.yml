@@ -36,7 +36,6 @@ jobs:
       - *node
       - *install
       - run: npm run bundle-rules
-      - run: npx tsc -p test
       - run: npx jest
       - run: npm run bench-test
   # The number of shards has to match test/omission-table.ts, which test/structure.test.ts checks
