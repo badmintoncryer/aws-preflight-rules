@@ -5,3 +5,4 @@
 - A constraint on a setting that CloudFormation does not have, but Terraform does, goes in `rules/terraform/` with an id that starts with `tf-`.
 - To verify a branch without AWS credentials, dispatch on `main`: `gh api -X POST repos/badmintoncryer/aws-preflight-rules/actions/workflows/monthly-verify.yml/dispatches -f ref=main -f 'inputs[branch]=<branch>' -f 'inputs[rules]=<rule-id>'`.
 - Commit `rules/**` only. Nothing generated is committed here.
+- A number in the name of an old fixture (`pass.573.template.json`) is an issue of cdk-preflight. Name the fixture for an issue of this repository `pass.rules-<issue>.template.json`, so that the two cannot be mixed up.
