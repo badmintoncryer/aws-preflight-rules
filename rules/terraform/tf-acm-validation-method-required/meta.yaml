@@ -1,0 +1,13 @@
+id: tf-acm-validation-method-required
+service: terraform
+resourceTypes: [aws_acm_certificate]
+severity: ERROR
+title: "A requested certificate needs validation_method or certificate_authority_arn"
+constraintSource: https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/internal/service/acm/certificate.go#L401
+upstream: none
+rejectedBy: provider
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0, with a local stand-in for ACM because the provider stops before it calls AWS): aws_acm_certificate with only domain_name passes validate and plan -> apply failed with \"`certificate_authority_arn` or `validation_method` must be set when creating an ACM certificate\" and ACM got no request; the same with validation_method DNS -> RequestCertificate was sent"
+  expect: "must be set when creating an ACM certificate"
+addedOn: 2026-12-28
