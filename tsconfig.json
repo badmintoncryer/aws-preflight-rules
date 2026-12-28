@@ -16,6 +16,9 @@
     "scripts/bundle.ts",
     "scripts/check-rules.ts",
     "scripts/check-workflows.ts",
+    "scripts/extra-names.ts",
+    "scripts/model.ts",
+    "scripts/rejected-by.ts",
     "scripts/service-groups.ts",
     "scripts/terraform.ts"
   ]

@@ -20,6 +20,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { compareVersions, deployEnvironmentModule, engineVersion, loadEngine, mergeRuleModules, validateTemplate } from '../src/private/enforce';
 import { collectLibs, collectRules, failVariants, type Finding, uncoveredFindings } from './bundle-rules';
+import { isExtraName } from './extra-names';
 
 interface Diagnostic extends Finding {
   readonly message: string;
@@ -66,7 +67,7 @@ function diagnose(rule: (typeof rules)[number], file: string): Diagnostic[] {
     pseudoParameterOverrides: { accountId: '123456789012', region },
   }).diagnostics ?? []) as Diagnostic[];
 }
-const isBlocker = (d: Finding) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL');
+const isBlocker = (d: Finding) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL') && !isExtraName(d);
 
 const unrecorded: { rule: (typeof rules)[number]; own: { file: string; own: Finding[] }[]; engineRules: string[]; detail: string }[] = [];
 const partial: { rule: (typeof rules)[number]; uncovered: Finding[]; engineRules: string[]; detail: string }[] = [];
@@ -140,7 +141,7 @@ if (bisect && unrecorded.length) {
       const out = {};
       for (const f of files) {
         out[f] = (validate(new e.TemplateFile(f), {}).diagnostics ?? [])
-          .filter((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL'))
+          .filter((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL') && !isExtraName(d))
           .map((d) => ({ ruleId: d.ruleId, severity: d.severity, source: d.source, propertyPath: d.propertyPath,
             entity: { logicalId: d.entity && d.entity.logicalId } }));
       }

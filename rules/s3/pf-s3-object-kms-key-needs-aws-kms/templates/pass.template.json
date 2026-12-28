@@ -1,0 +1,44 @@
+{
+  "Resources": {
+    "Bucket": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Object": {
+      "Type": "AWS::S3::Object",
+      "Properties": {
+        "Bucket": {
+          "Ref": "Bucket"
+        },
+        "Key": "a.txt",
+        "Body": "a",
+        "ServerSideEncryption": "aws:kms",
+        "SSEKMSKeyId": {
+          "Fn::GetAtt": [
+            "Key",
+            "Arn"
+          ]
+        }
+      }
+    },
+    "Key": {
+      "Type": "AWS::KMS::Key",
+      "Properties": {
+        "KeyPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"
+                }
+              },
+              "Action": "kms:*",
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

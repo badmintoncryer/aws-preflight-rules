@@ -1,0 +1,41 @@
+{
+  "Resources": {
+    "Pool": {
+      "Type": "AWS::Cognito::UserPool"
+    },
+    "User": {
+      "Type": "AWS::Cognito::UserPoolUser",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "Pool"
+        },
+        "Username": "a",
+        "Password": "Abcdef1!"
+      }
+    },
+    "Other": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "Policies": {
+          "PasswordPolicy": {
+            "MinimumLength": 12,
+            "RequireSymbols": false,
+            "RequireNumbers": false,
+            "RequireUppercase": false,
+            "RequireLowercase": false
+          }
+        }
+      }
+    },
+    "OtherUser": {
+      "Type": "AWS::Cognito::UserPoolUser",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "Other"
+        },
+        "Username": "b",
+        "Password": "abcdefghijkl"
+      }
+    }
+  }
+}

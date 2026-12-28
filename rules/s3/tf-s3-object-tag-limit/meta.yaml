@@ -1,6 +1,6 @@
 id: tf-s3-object-tag-limit
-service: terraform
-resourceTypes: [aws_s3_object]
+service: s3
+resourceTypes: [AWS::S3::Object]
 severity: ERROR
 title: "An S3 object can have at most 10 tags"
 constraintSource: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html

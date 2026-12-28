@@ -1,0 +1,12 @@
+id: pf-s3-object-kms-key-needs-aws-kms
+service: s3
+resourceTypes: [AWS::S3::Object]
+severity: ERROR
+title: "A KMS key for an S3 object cannot go with ServerSideEncryption AES256"
+constraintSource: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_s3_object with kms_key_id and server_side_encryption = \"AES256\" -> apply failed with \"api error InvalidArgument: Server Side Encryption with AWS KMS managed key requires HTTP header x-amz-server-side-encryption : aws:kms\"; \"aws:kms\" -> created"
+  expect: "Server Side Encryption with AWS KMS managed key requires HTTP header x-amz-server-side-encryption"
+addedOn: 2026-12-28

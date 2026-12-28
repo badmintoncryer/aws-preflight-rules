@@ -1,0 +1,13 @@
+id: pf-iam-ssh-public-key-rsa
+service: iam
+resourceTypes: [AWS::IAM::SSHPublicKey]
+severity: ERROR
+title: "An SSH public key of an IAM user has to be an RSA key of at least 2,048 bits, not ed25519 or ECDSA"
+constraintSource: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UploadSSHPublicKey.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_iam_user_ssh_key with an ssh-ed25519 key -> apply failed with \"UnrecognizedPublicKeyEncoding: Invalid public key uploaded.\"; with an ecdsa-sha2-nistp256 key -> the same error; with a 1,024-bit ssh-rsa key -> \"InvalidPublicKey: Invalid body for public key\"; with a 2,048-bit ssh-rsa key -> created"
+  expect: "UnrecognizedPublicKeyEncoding: Invalid public key uploaded."
+  expect-rsa-1024: "InvalidPublicKey: Invalid body for public key"
+addedOn: 2026-12-28

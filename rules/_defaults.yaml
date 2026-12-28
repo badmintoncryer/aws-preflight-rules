@@ -516,3 +516,35 @@ pf-eks-accessentry-requires-api-auth-mode:
     value: "JSON"
     basis: docs
     source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ssm-document.html: DocumentFormat \"JSON is the default format.\""
+
+pf-cognito-user-password-policy:
+  "MinimumLength":
+    value: 8
+    basis: deploy
+    source: "rules/cognito/pf-cognito-user-password-policy/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_cognito_user in a pool without a password policy, 7 characters rejected as not long enough, 8 accepted"
+  "RequireSymbols":
+    value: true
+    basis: deploy
+    source: "rules/cognito/pf-cognito-user-password-policy/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_cognito_user in a pool without a password policy, rejected without a symbol"
+  "RequireNumbers":
+    value: true
+    basis: deploy
+    source: "rules/cognito/pf-cognito-user-password-policy/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_cognito_user in a pool without a password policy, rejected without a number"
+  "RequireUppercase":
+    value: true
+    basis: deploy
+    source: "rules/cognito/pf-cognito-user-password-policy/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_cognito_user in a pool without a password policy, rejected without an upper case letter"
+  "RequireLowercase":
+    value: true
+    basis: deploy
+    source: "rules/cognito/pf-cognito-user-password-policy/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_cognito_user in a pool without a password policy, rejected without a lower case letter"
+
+pf-ec2-spot-options-combination:
+  "InstanceInterruptionBehavior":
+    value: "terminate"
+    basis: deploy
+    source: "rules/ec2/pf-ec2-spot-options-combination/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_instance, persistent without a behavior rejected as terminate"
+  "SpotInstanceType":
+    value: "one-time"
+    basis: deploy
+    source: "rules/ec2/pf-ec2-spot-options-combination/meta.yaml repro.evidence: bench 2026-12-28 us-east-1, aws_instance, valid_until without a type rejected as one-time"

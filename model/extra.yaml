@@ -1,0 +1,41 @@
+# Names that CloudFormation does not have. See README.md.
+# commit of https://github.com/aws/api-models-aws, and the file of each service in it
+commit: 2db75858fb106a3570a7f936172e785c7b2f12c1
+services:
+  account: account/service/2021-02-01/account-2021-02-01.json
+  acm: acm/service/2015-12-08/acm-2015-12-08.json
+  auto-scaling: auto-scaling/service/2011-01-01/auto-scaling-2011-01-01.json
+  codecommit: codecommit/service/2015-04-13/codecommit-2015-04-13.json
+  cognito-identity-provider: cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
+  dynamodb: dynamodb/service/2012-08-10/dynamodb-2012-08-10.json
+  ec2: ec2/service/2016-11-15/ec2-2016-11-15.json
+  iam: iam/service/2010-05-08/iam-2010-05-08.json
+  kms: kms/service/2014-11-01/kms-2014-11-01.json
+  s3: s3/service/2006-03-01/s3-2006-03-01.json
+  sns: sns/service/2010-03-31/sns-2010-03-31.json
+  ssm: ssm/service/2014-11-06/ssm-2014-11-06.json
+types:
+  AWS::S3::Object:
+    "*": s3#PutObjectRequest
+    Tags: s3#Tagging$TagSet # PutObject takes them as one string
+  AWS::Account::AlternateContact: account#PutAlternateContactRequest
+  AWS::AutoScaling::AutoScalingGroup:
+    ScalingProcesses: auto-scaling#ScalingProcessQuery$ScalingProcesses # suspended when the group is created
+  AWS::CertificateManager::Certificate: # an imported certificate
+    Certificate: acm#ImportCertificateRequest$Certificate
+    CertificateChain: acm#ImportCertificateRequest$CertificateChain
+    PrivateKey: acm#ImportCertificateRequest$PrivateKey
+  AWS::CodeCommit::ApprovalRuleTemplate: codecommit#CreateApprovalRuleTemplateInput
+  AWS::Cognito::UserPoolUser:
+    Password: cognito-identity-provider#AdminSetUserPasswordRequest$Password
+  AWS::DynamoDB::Item: dynamodb#PutItemInput
+  AWS::EC2::Image: ec2#RegisterImageRequest
+  AWS::EC2::Instance:
+    InstanceMarketOptions: ec2#RunInstancesRequest$InstanceMarketOptions
+  AWS::IAM::AccountPasswordPolicy: iam#UpdateAccountPasswordPolicyRequest
+  AWS::IAM::SSHPublicKey: iam#UploadSSHPublicKeyRequest
+  AWS::KMS::Ciphertext: kms#EncryptRequest # the operation is Encrypt, so the noun is what it returns
+  AWS::KMS::Grant: kms#CreateGrantRequest
+  AWS::SNS::Topic:
+    DeliveryPolicy: sns#CreateTopicInput$Attributes[DeliveryPolicy]
+  AWS::SSM::Activation: ssm#CreateActivationRequest

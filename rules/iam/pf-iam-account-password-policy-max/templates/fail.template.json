@@ -1,0 +1,22 @@
+{
+  "Resources": {
+    "Long": {
+      "Type": "AWS::IAM::AccountPasswordPolicy",
+      "Properties": {
+        "MinimumPasswordLength": 129
+      }
+    },
+    "Old": {
+      "Type": "AWS::IAM::AccountPasswordPolicy",
+      "Properties": {
+        "MaxPasswordAge": 1096
+      }
+    },
+    "Reuse": {
+      "Type": "AWS::IAM::AccountPasswordPolicy",
+      "Properties": {
+        "PasswordReusePrevention": 25
+      }
+    }
+  }
+}

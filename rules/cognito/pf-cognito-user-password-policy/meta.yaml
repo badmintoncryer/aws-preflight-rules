@@ -1,0 +1,17 @@
+id: pf-cognito-user-password-policy
+service: cognito
+resourceTypes: [AWS::Cognito::UserPoolUser, AWS::Cognito::UserPool]
+severity: ERROR
+title: "The password of a user has to follow the password policy of the user pool, or the default one: 8 characters, with upper and lower case letters, numbers and symbols"
+constraintSource: https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_cognito_user in a pool without a password policy; the user was created each time, then the apply failed with \"InvalidPasswordException: Password does not conform to policy: ...\": password \"Abcdefg1\" -> \"Password must have symbol characters\", \"Abcdefg!\" -> \"Password must have numeric characters\", \"abcdef1!\" -> \"Password must have uppercase characters\", \"ABCDEF1!\" -> \"Password must have lowercase characters\", \"Abcde1!\" (7 characters) -> \"Password not long enough\"; \"Abcdef1!\" -> created. With a policy: 11 characters where minimum_length = 12 -> \"Password not long enough\", 12 -> created; \"abcdef\" where only require_symbols = true -> \"Password must have symbol characters\", \"abcde!\" -> created"
+  expect: "Password must have symbol characters"
+  expect-length: "Password not long enough"
+  expect-length-of-policy: "Password not long enough"
+addedOn: 2026-12-28
+omissionFails:
+  - "AWS::Cognito::UserPool.Policies"
+  - "AWS::Cognito::UserPool.Policies.PasswordPolicy"

@@ -1,0 +1,12 @@
+id: pf-s3-object-key-length
+service: s3
+resourceTypes: [AWS::S3::Object]
+severity: ERROR
+title: "The key of an S3 object can be at most 1,024 bytes"
+constraintSource: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_s3_object with a key of 1,025 bytes -> apply failed with \"api error KeyTooLongError: Your key is too long\"; 1,024 bytes -> created"
+  expect: "KeyTooLongError: Your key is too long"
+addedOn: 2026-12-28

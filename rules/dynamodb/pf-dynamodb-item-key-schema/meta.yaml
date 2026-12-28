@@ -1,0 +1,16 @@
+id: pf-dynamodb-item-key-schema
+service: dynamodb
+resourceTypes: [AWS::DynamoDB::Item, AWS::DynamoDB::Table]
+severity: ERROR
+title: "An item needs every key attribute of its table, with the type that the table declares"
+constraintSource: https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_dynamodb_table_item without the sort key of its table -> apply failed with \"api error ValidationException: One or more parameter values were invalid: Missing the key sk in the item\"; with both keys -> created; pk = { N = \"1\" } in a table that declares pk as S -> \"Type mismatch for key pk expected: S actual: N\". An item without the partition key was not tried; the service checks both keys in the same way"
+  expect: "One or more parameter values were invalid: Missing the key"
+  expect-type: "Type mismatch for key pk expected: S actual: N"
+addedOn: 2026-12-28
+omissionFails:
+  - "AWS::DynamoDB::Item.Item.pk"
+  - "AWS::DynamoDB::Item.Item.sk"

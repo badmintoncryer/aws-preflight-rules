@@ -1,0 +1,15 @@
+id: pf-s3-object-acl-disabled
+service: s3
+resourceTypes: [AWS::S3::Object, AWS::S3::Bucket]
+severity: ERROR
+title: "An S3 object cannot have the ACL public-read, public-read-write, authenticated-read or aws-exec-read in a bucket that has ACLs disabled"
+constraintSource: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_s3_object in a bucket with BucketOwnerEnforced, acl = \"public-read\" and \"aws-exec-read\" -> apply failed with \"api error AccessControlListNotSupported: The bucket does not allow ACLs\"; in a new bucket without ownership controls, \"public-read\", \"public-read-write\", \"authenticated-read\" and \"aws-exec-read\" -> the same error; \"private\", \"bucket-owner-read\" and \"bucket-owner-full-control\" -> created, also in that bucket; \"aws-exec-read\" with BucketOwnerPreferred -> created"
+  expect: "AccessControlListNotSupported: The bucket does not allow ACLs"
+  expect-default-ownership: "The bucket does not allow ACLs"
+addedOn: 2026-12-28
+omissionFails:
+  - "AWS::S3::Bucket.OwnershipControls"

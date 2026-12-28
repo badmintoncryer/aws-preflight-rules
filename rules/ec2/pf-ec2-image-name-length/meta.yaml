@@ -1,0 +1,12 @@
+id: pf-ec2-image-name-length
+service: ec2
+resourceTypes: [AWS::EC2::Image]
+severity: ERROR
+title: "The name of an AMI has 3 to 128 characters"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RegisterImage.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_ami with a name of 2 characters -> apply failed with \"api error InvalidAMIName.Malformed: AMI names must be between 3 and 128 characters long, and may contain letters, numbers, '(', ')', '.', '-', '/' and '_'\"; 129 characters -> the same error; 3 and 128 characters -> created"
+  expect: "AMI names must be between 3 and 128 characters long"
+addedOn: 2026-12-28

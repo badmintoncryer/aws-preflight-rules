@@ -1,0 +1,41 @@
+{
+  "Resources": {
+    "Bucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerPreferred"
+            }
+          ]
+        }
+      }
+    },
+    "Object": {
+      "Type": "AWS::S3::Object",
+      "Properties": {
+        "Bucket": {
+          "Ref": "Bucket"
+        },
+        "Key": "a.txt",
+        "Body": "a",
+        "ACL": "aws-exec-read"
+      }
+    },
+    "Private": {
+      "Type": "AWS::S3::Object",
+      "Properties": {
+        "Bucket": {
+          "Ref": "Plain"
+        },
+        "Key": "b.txt",
+        "Body": "b",
+        "ACL": "private"
+      }
+    },
+    "Plain": {
+      "Type": "AWS::S3::Bucket"
+    }
+  }
+}

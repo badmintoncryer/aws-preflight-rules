@@ -1,0 +1,13 @@
+id: pf-codecommit-approval-template-content
+service: codecommit
+resourceTypes: [AWS::CodeCommit::ApprovalRuleTemplate]
+severity: ERROR
+title: "In the content of an approval rule template, Version is 2018-11-08 and the Type of a statement is Approvers"
+constraintSource: https://docs.aws.amazon.com/codecommit/latest/APIReference/API_CreateApprovalRuleTemplate.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_codecommit_approval_rule_template with Version 2012-10-17 in content -> apply failed with \"InvalidApprovalRuleTemplateContentException: The provided version for the approval rule template is not valid.\"; 2018-11-08 -> created; Type Reviewers in a statement -> \"The specified approval rule template type is not valid.\""
+  expect: "The provided version for the approval rule template is not valid"
+  expect-type: "The specified approval rule template type is not valid"
+addedOn: 2026-12-28

@@ -1,0 +1,16 @@
+{
+  "Resources": {
+    "User": {
+      "Type": "AWS::IAM::User"
+    },
+    "PublicKey": {
+      "Type": "AWS::IAM::SSHPublicKey",
+      "Properties": {
+        "UserName": {
+          "Ref": "User"
+        },
+        "SSHPublicKeyBody": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFDz8FtiLvMYNZwA9Sgp+DANJ/CDOa6bN8hSd4529eKh"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Contact": {
+      "Type": "AWS::Account::AlternateContact",
+      "Properties": {
+        "AlternateContactType": "OPERATIONS",
+        "Name": "a",
+        "Title": "a",
+        "EmailAddress": "a@example.com",
+        "PhoneNumber": "+0000000000000000000000000"
+      }
+    }
+  }
+}

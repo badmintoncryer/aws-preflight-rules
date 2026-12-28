@@ -5,6 +5,7 @@ severity: ERROR
 title: "One LoggingConfiguration per web ACL in a template"
 constraintSource: https://docs.aws.amazon.com/waf/latest/APIReference/API_PutLoggingConfiguration.html
 upstream: retired
+rejectedBy: cloudformation
 supersededBy:
   engine: 1.8.0-beta
   cdk: 2.268.0

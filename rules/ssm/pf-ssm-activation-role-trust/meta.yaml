@@ -1,0 +1,12 @@
+id: pf-ssm-activation-role-trust
+service: ssm
+resourceTypes: [AWS::SSM::Activation, AWS::IAM::Role]
+severity: ERROR
+title: "The role of a hybrid activation has to trust ssm.amazonaws.com"
+constraintSource: https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateActivation.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_ssm_activation with a role that only ec2.amazonaws.com can assume -> apply failed after 2 minutes of retries with \"ValidationException: Nonexistent role or missing ssm service principal in trust policy\"; a role that ssm.amazonaws.com can assume -> created"
+  expect: "Nonexistent role or missing ssm service principal in trust policy"
+addedOn: 2026-12-28

@@ -17,16 +17,18 @@ rules/<service>/<rule-id>/
   templates/fail.template.json   must be flagged
   templates/pass.template.json   must not be flagged
 rules/_lib/                      helpers shared by rules
-rules/terraform/                 rules for resources that CloudFormation does not have
+rules/terraform/                 rules for what only the Terraform provider has or rejects
+model/                           the names that rules may use, beyond those of CloudFormation
 scripts/, test/                  validation, bundling, sweeps over the rules, and their tests
 bench/                           deploys the fail templates in a real account to prove them
 ```
 
-Rules read the CloudFormation shape (`AWS::SQS::Queue`, `Properties.RedrivePolicy`). tf-preflight converts a plan to that
-shape, so most rules work for Terraform without a second version. Which ones do is decided by a test there, not declared here.
+Rules are written against one model of AWS settings. A name is the one of CloudFormation if it has the setting (`AWS::SQS::Queue`,
+`Properties.RedrivePolicy`), and the one of the AWS API if it does not ([model/](model/README.md)). Each tool turns its input into that shape,
+so a rule is written once. Where it works is decided by a test, not declared here.
 
-`rules/terraform/` holds what cannot be said that way. Those rules read the Terraform type directly
-(`aws_s3_object`, `Properties.tags`), their ids start with `tf-`, and cdk-preflight skips them.
+A rule holds for every tool when the AWS service itself says no, which is nearly always. The exceptions carry `rejectedBy: cloudformation`
+or `rejectedBy: provider` in `meta.yaml`. The latter live in `rules/terraform/`, read the Terraform type directly (`aws_...`), and their ids start with `tf-`.
 
 ## The bundle
 
@@ -37,7 +39,9 @@ shape, so most rules work for Terraform without a second version. Which ones do 
   "schemaVersion": 1,
   "version": "0.1.0",
   "libs": [{ "name": "_lib/value", "rego": "..." }],   // load these first
-  "rules": [{ "id": "pf-...", "service": "sqs", "severity": "ERROR", "resourceTypes": ["AWS::SQS::Queue"], "rego": "...", ... }]
+  "rules": [{ "id": "pf-...", "service": "sqs", "severity": "ERROR", "resourceTypes": ["AWS::SQS::Queue"], "rego": "...", ... }],
+  // rules may also have "rejectedBy", and "cfn": false when CloudFormation has none of the types
+  "extra": { "AWS::S3::Object": { ... } }              // names that CloudFormation does not have, from model/extra.yaml
 }
 ```
 
@@ -47,6 +51,7 @@ Adding rules raises the minor version. An upgrade can therefore flag a configura
 
 ```console
 $ npm ci
+$ npm run model               # every name in the rules is one of CloudFormation or the AWS API
 $ npm run bundle              # validate the rules and write dist/rules.json
 $ npm test                    # every fail template fires, every pass template stays silent
 $ npm test -- sqs             # one service

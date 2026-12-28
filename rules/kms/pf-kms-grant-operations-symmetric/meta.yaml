@@ -1,0 +1,12 @@
+id: pf-kms-grant-operations-symmetric
+service: kms
+resourceTypes: [AWS::KMS::Grant, AWS::KMS::Key]
+severity: ERROR
+title: "A grant on a symmetric encryption key cannot allow the operations of signing, HMAC or key agreement keys"
+constraintSource: https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateGrant.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_kms_grant on a default key with operations = [\"Sign\"] -> apply failed with \"api error ValidationException: Operations [Sign] are not supported when creating a grant for a symmetric KMS key with key usage ENCRYPT_DECRYPT. Valid operations are [CreateGrant, RetireGrant, DescribeKey, Decrypt, Encrypt, ReEncryptFrom, ReEncryptTo, GenerateDataKey, GenerateDataKeyWithoutPlaintext, GenerateDataKeyPair, GenerateDataKeyPairWithoutPlaintext]\"; Verify, GetPublicKey, GenerateMac, VerifyMac and DeriveSharedSecret -> the same error with their own name; [\"Encrypt\"] -> created"
+  expect: "are not supported when creating a grant for a symmetric KMS key with key usage ENCRYPT_DECRYPT"
+addedOn: 2026-12-28

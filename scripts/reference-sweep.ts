@@ -26,6 +26,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { deployEnvironmentModule, loadEngine, mergeRuleModules, validateTemplate } from '../src/private/enforce';
 import { BUNDLED_LIBS, BUNDLED_RULES } from '../src/rules.generated';
+import { isExtraName } from './extra-names';
 
 const ROOT = path.join(__dirname, '..');
 export const BASELINE = path.join(ROOT, 'rules', '_reference-baseline.txt');
@@ -116,7 +117,7 @@ export function referenceHits(log: (s: string) => void = () => {}, kinds: readon
               engines.clear();
               continue;
             }
-            if (ds.some((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL'))) continue;
+            if (ds.some((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL') && !isExtraName(d))) continue;
             const hit = ds.find((d) => d.source === 'CUSTOM' && d.ruleId === rule.id);
             if (hit) {
               seen.add(`${kind} ${at}`);

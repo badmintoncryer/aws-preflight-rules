@@ -1,0 +1,12 @@
+id: pf-ec2-spot-max-price-min
+service: ec2
+resourceTypes: [AWS::EC2::Instance]
+severity: ERROR
+title: "The highest price of a spot instance is at least 0.001 dollars"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotMarketOptions.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_instance with spot_options max_price = \"0.0005\" -> apply failed with \"api error InvalidParameterValue: Value (0.000500) for parameter price is invalid. '0.000500' is an invalid spot instance price\"; \"0.0006\" and \"0.0009\" -> the same error; \"0.001\" -> created. The documentation says \"more than USD $0.001\", but 0.001 itself was accepted"
+  expect: "for parameter price is invalid"
+addedOn: 2026-12-28

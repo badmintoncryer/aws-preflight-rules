@@ -19,8 +19,9 @@ import * as YAML from 'yaml';
 import { deployEnvironmentModule, loadEngine, mergeRuleModules, validateTemplate } from '../src/private/enforce';
 import { BUNDLED_LIBS, BUNDLED_RULES } from '../src/rules.generated';
 import { loadRequiredSchemas, newShadowTally, predictsRequiredRejection, recordShadow, shadowSummary, ShadowTally } from './omission-prefilter';
+import { isExtraName } from './extra-names';
 
-interface Diagnostic { ruleId: string; severity: string; source?: string; message?: string; entity?: { logicalId?: string }; propertyPath?: string }
+interface Diagnostic { ruleId: string; severity: string; source?: string; message?: string; entity?: { logicalId?: string; resourceType?: string }; propertyPath?: string }
 
 const ROOT = path.join(__dirname, '..');
 const engine = loadEngine();
@@ -104,7 +105,7 @@ export function omissionClaims(
           const ds = (validateTemplate(engineFor(region), new engine.TemplateFile(file), {
             pseudoParameterOverrides: { accountId: '123456789012', region },
           }).diagnostics ?? []) as Diagnostic[];
-          const rejected = ds.some((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL'));
+          const rejected = ds.some((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL') && !isExtraName(d));
           const ruleFired = ds.some((d) => d.source === 'CUSTOM' && d.ruleId === rule.id);
           if (shadow) {
             const leaf = p.split('.').pop();

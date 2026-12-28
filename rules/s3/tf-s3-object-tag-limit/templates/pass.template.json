@@ -1,0 +1,54 @@
+{
+  "Resources": {
+    "Object": {
+      "Type": "AWS::S3::Object",
+      "Properties": {
+        "Bucket": "example-bucket",
+        "Key": "a.txt",
+        "Body": "a",
+        "Tags": [
+          {
+            "Key": "k0",
+            "Value": "v"
+          },
+          {
+            "Key": "k1",
+            "Value": "v"
+          },
+          {
+            "Key": "k2",
+            "Value": "v"
+          },
+          {
+            "Key": "k3",
+            "Value": "v"
+          },
+          {
+            "Key": "k4",
+            "Value": "v"
+          },
+          {
+            "Key": "k5",
+            "Value": "v"
+          },
+          {
+            "Key": "k6",
+            "Value": "v"
+          },
+          {
+            "Key": "k7",
+            "Value": "v"
+          },
+          {
+            "Key": "k8",
+            "Value": "v"
+          },
+          {
+            "Key": "k9",
+            "Value": "v"
+          }
+        ]
+      }
+    }
+  }
+}

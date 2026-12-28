@@ -1,0 +1,12 @@
+id: pf-account-alternate-contact-phone-length
+service: account
+resourceTypes: [AWS::Account::AlternateContact]
+severity: ERROR
+title: "The phone number of an alternate contact has at most 25 characters"
+constraintSource: https://docs.aws.amazon.com/accounts/latest/reference/API_PutAlternateContact.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_account_alternate_contact with a phone_number of 26 characters -> apply failed with \"ValidationException: [string ... is too long (length: 26, maximum allowed: 25)]\"; 25 characters -> created"
+  expect: "is too long (length: 26, maximum allowed: 25)"
+addedOn: 2026-12-28

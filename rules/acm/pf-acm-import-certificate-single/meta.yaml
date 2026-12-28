@@ -1,0 +1,12 @@
+id: pf-acm-import-certificate-single
+service: acm
+resourceTypes: [AWS::CertificateManager::Certificate]
+severity: ERROR
+title: "The body of an imported certificate holds one certificate; the others go in CertificateChain"
+constraintSource: https://docs.aws.amazon.com/acm/latest/APIReference/API_ImportCertificate.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_acm_certificate with two certificates in certificate_body -> apply failed with \"ValidationException: The certificate field contains more than one certificate. You can specify only one certificate in this field.\"; one certificate -> created"
+  expect: "The certificate field contains more than one certificate"
+addedOn: 2026-12-28
