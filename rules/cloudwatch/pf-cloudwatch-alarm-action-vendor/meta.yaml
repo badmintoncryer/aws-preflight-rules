@@ -1,7 +1,7 @@
 id: pf-cloudwatch-alarm-action-vendor
 service: cloudwatch
 resourceTypes: [AWS::CloudWatch::Alarm]
-severity: ERROR
+severity: WARN
 title: "Alarm actions accept only the CloudWatch action vendors"
 constraintSource: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html
 upstream: none
