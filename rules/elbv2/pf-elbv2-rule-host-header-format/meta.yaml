@@ -11,3 +11,5 @@ repro:
   evidence: "bench 2026-09-09 us-east-1: the fail template rolled back with \"Condition value 'example' contains a character that is not valid\"; the pass template reached CREATE_COMPLETE."
   expect: "Condition value 'example' contains a character that is not valid"
 addedOn: 2026-09-08
+regressions:
+  - issue: 4
