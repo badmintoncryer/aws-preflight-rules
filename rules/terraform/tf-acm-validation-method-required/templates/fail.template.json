@@ -1,0 +1,10 @@
+{
+  "Resources": {
+    "Certificate": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": "example.com"
+      }
+    }
+  }
+}

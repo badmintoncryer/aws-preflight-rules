@@ -1,0 +1,68 @@
+{
+  "Parameters": {
+    "Unknown": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "Validated": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": "example.com",
+        "validation_method": "DNS"
+      }
+    },
+    "PrivateCa": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": "example.com",
+        "certificate_authority_arn": "arn:aws:acm-pca:us-east-1:123456789012:certificate-authority/12345678-1234-1234-1234-123456789012"
+      }
+    },
+    "Imported": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "private_key": {
+          "Ref": "Unknown"
+        },
+        "certificate_body": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    "ImportedBefore": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": "example.com",
+        "private_key": {
+          "Ref": "Unknown"
+        },
+        "certificate_body": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    "UnknownMethod": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": "example.com",
+        "validation_method": {
+          "Ref": "Unknown"
+        }
+      }
+    },
+    "UnknownCa": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": "example.com",
+        "certificate_authority_arn": {
+          "Ref": "Unknown"
+        }
+      }
+    },
+    "UnknownDomain": {
+      "Type": "aws_acm_certificate",
+      "Properties": {
+        "domain_name": {
+          "Ref": "Unknown"
+        }
+      }
+    }
+  }
+}
