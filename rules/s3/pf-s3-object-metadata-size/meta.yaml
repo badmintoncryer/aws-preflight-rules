@@ -1,0 +1,12 @@
+id: pf-s3-object-metadata-size
+service: s3
+resourceTypes: [AWS::S3::Object]
+severity: ERROR
+title: "The user-defined metadata of an S3 object can be at most 2 KB, names and values together"
+constraintSource: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_s3_object with one metadata entry, name and value 2,049 bytes together -> apply failed with \"api error MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size\"; 2,048 bytes -> created"
+  expect: "MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size"
+addedOn: 2026-12-28

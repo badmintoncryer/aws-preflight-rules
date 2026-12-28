@@ -1,0 +1,16 @@
+id: pf-ec2-spot-options-combination
+service: ec2
+resourceTypes: [AWS::EC2::Instance]
+severity: ERROR
+title: "A persistent spot request cannot terminate on interruption, and a one-time request cannot have ValidUntil"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotMarketOptions.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_instance with spot_instance_type = \"persistent\" and instance_interruption_behavior = \"terminate\" -> apply failed with \"api error InvalidParameterCombination: The terminate InstanceInterruptionBehavior is not supported when requestType is set to persistent.\"; \"one-time\" with valid_until -> \"The parameter validUntil cannot be specified when the SpotRequestType is set to 'one-time'.\"; both also when the other setting is left out (\"persistent\" alone, valid_until alone); \"persistent\" with \"stop\" -> created"
+  expect: "The terminate InstanceInterruptionBehavior is not supported when requestType is set to persistent"
+  expect-one-time-valid-until: "The parameter validUntil cannot be specified when the SpotRequestType is set to 'one-time'"
+addedOn: 2026-12-28
+omissionFails:
+  - "AWS::EC2::Instance.InstanceMarketOptions.SpotOptions.InstanceInterruptionBehavior"
+  - "AWS::EC2::Instance.InstanceMarketOptions.SpotOptions.SpotInstanceType"

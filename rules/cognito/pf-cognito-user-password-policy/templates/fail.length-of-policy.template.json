@@ -1,0 +1,28 @@
+{
+  "Resources": {
+    "Pool": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "Policies": {
+          "PasswordPolicy": {
+            "MinimumLength": 12,
+            "RequireSymbols": false,
+            "RequireNumbers": false,
+            "RequireUppercase": false,
+            "RequireLowercase": false
+          }
+        }
+      }
+    },
+    "User": {
+      "Type": "AWS::Cognito::UserPoolUser",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "Pool"
+        },
+        "Username": "a",
+        "Password": "abcdefghijk"
+      }
+    }
+  }
+}

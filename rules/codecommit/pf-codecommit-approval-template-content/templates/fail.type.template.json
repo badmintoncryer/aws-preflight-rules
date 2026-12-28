@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Template": {
+      "Type": "AWS::CodeCommit::ApprovalRuleTemplate",
+      "Properties": {
+        "ApprovalRuleTemplateName": "a",
+        "ApprovalRuleTemplateContent": "{\"Version\": \"2018-11-08\", \"Statements\": [{\"Type\": \"Reviewers\", \"NumberOfApprovalsNeeded\": 1}]}"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "Resources": {
+    "User": {
+      "Type": "AWS::IAM::User"
+    },
+    "PublicKey": {
+      "Type": "AWS::IAM::SSHPublicKey",
+      "Properties": {
+        "UserName": {
+          "Ref": "User"
+        },
+        "SSHPublicKeyBody": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQDltGX9DhSg/PhrrAhzjm7yznDUnQT4XWFAGOec5lpwbEKRUYxLthKH8RjGOpzgwCGDOoz5eAyLB0pG6I6k3RG19j2VbOlLHZJ9LiqJStLkpv2SfVBXyOQkgaQJGtALlgH/+PYaXGmyEDoT1CKWpV03AIGgb2B9C7u3ufATNo/Pvw=="
+      }
+    }
+  }
+}

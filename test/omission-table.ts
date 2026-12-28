@@ -19,7 +19,7 @@ import { omissionProblemsForServices } from '../scripts/omission-sweep';
 
 export const OMISSION_SHARD_SERVICES: readonly (readonly string[])[] = [
   ['elbv2', 'lambda', 'autoscaling', 'firehose', 'wafv2', 'mediaconvert', 'elasticbeanstalk', 'events', 'apigatewayv2', 'iot', 'synthetics', 'sns', 'cloudtrail', 'xray', 'docdb', 'efs', 'route53profiles', 'neptune', 'cloudformation', 'transfer', 'transcribe', 'tags', 'chime'],
-  ['batch', 'bedrock', 'msk', 'eks', 'cognito', 'glue', 'rds', 'ec2', 'codedeploy', 'backup', 'aoss', 'aps', 'config', 'kinesisanalytics', 'athena', 'redshiftserverless', 'docdbelastic', 'kms', 'globalaccelerator', 'acm', 'fsx', 'mediaconnect'],
+  ['batch', 'bedrock', 'msk', 'eks', 'cognito', 'glue', 'rds', 'ec2', 'codedeploy', 'backup', 'aoss', 'aps', 'config', 'kinesisanalytics', 'athena', 'redshiftserverless', 'docdbelastic', 'kms', 'globalaccelerator', 'account', 'acm', 'fsx', 'mediaconnect'],
   ['ecs', 'cloudfront', 'dynamodb', 'vpclattice', 'cloudwatch', 'codebuild', 'networkfirewall', 'apigateway', 'route53resolver', 'servicediscovery', 'redshift', 'scheduler', 'ses', 'kinesis', 'codecommit', 'memorydb', 'sqs', 'secretsmanager', 'neptunegraph', 'eventschemas', 'codestarnotifications', 'storagegateway'],
   ['route53', 'opensearch', 'bedrock-agentcore', 's3', 'appsync', 'iam', 'applicationautoscaling', 'codepipeline', 'verifiedpermissions', 'cassandra', 'logs', 'elasticache', 'ssm', 'stepfunctions', 'directoryservice', 'ecr', 'grafana', 'pipes', 'mediatailor', 'budgets', 'bcm', 'dms'],
 ];

@@ -1,0 +1,893 @@
+{
+ "source": "{\"commit\":\"2db75858fb106a3570a7f936172e785c7b2f12c1\",\"services\":{\"account\":\"account/service/2021-02-01/account-2021-02-01.json\",\"acm\":\"acm/service/2015-12-08/acm-2015-12-08.json\",\"auto-scaling\":\"auto-scaling/service/2011-01-01/auto-scaling-2011-01-01.json\",\"codecommit\":\"codecommit/service/2015-04-13/codecommit-2015-04-13.json\",\"cognito-identity-provider\":\"cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json\",\"dynamodb\":\"dynamodb/service/2012-08-10/dynamodb-2012-08-10.json\",\"ec2\":\"ec2/service/2016-11-15/ec2-2016-11-15.json\",\"iam\":\"iam/service/2010-05-08/iam-2010-05-08.json\",\"kms\":\"kms/service/2014-11-01/kms-2014-11-01.json\",\"s3\":\"s3/service/2006-03-01/s3-2006-03-01.json\",\"sns\":\"sns/service/2010-03-31/sns-2010-03-31.json\",\"ssm\":\"ssm/service/2014-11-06/ssm-2014-11-06.json\"},\"types\":{\"AWS::S3::Object\":{\"*\":\"s3#PutObjectRequest\",\"Tags\":\"s3#Tagging$TagSet\"},\"AWS::Account::AlternateContact\":\"account#PutAlternateContactRequest\",\"AWS::AutoScaling::AutoScalingGroup\":{\"ScalingProcesses\":\"auto-scaling#ScalingProcessQuery$ScalingProcesses\"},\"AWS::CertificateManager::Certificate\":{\"Certificate\":\"acm#ImportCertificateRequest$Certificate\",\"CertificateChain\":\"acm#ImportCertificateRequest$CertificateChain\",\"PrivateKey\":\"acm#ImportCertificateRequest$PrivateKey\"},\"AWS::CodeCommit::ApprovalRuleTemplate\":\"codecommit#CreateApprovalRuleTemplateInput\",\"AWS::Cognito::UserPoolUser\":{\"Password\":\"cognito-identity-provider#AdminSetUserPasswordRequest$Password\"},\"AWS::DynamoDB::Item\":\"dynamodb#PutItemInput\",\"AWS::EC2::Image\":\"ec2#RegisterImageRequest\",\"AWS::EC2::Instance\":{\"InstanceMarketOptions\":\"ec2#RunInstancesRequest$InstanceMarketOptions\"},\"AWS::IAM::AccountPasswordPolicy\":\"iam#UpdateAccountPasswordPolicyRequest\",\"AWS::IAM::SSHPublicKey\":\"iam#UploadSSHPublicKeyRequest\",\"AWS::KMS::Ciphertext\":\"kms#EncryptRequest\",\"AWS::KMS::Grant\":\"kms#CreateGrantRequest\",\"AWS::SNS::Topic\":{\"DeliveryPolicy\":\"sns#CreateTopicInput$Attributes[DeliveryPolicy]\"},\"AWS::SSM::Activation\":\"ssm#CreateActivationRequest\"}}",
+ "types": {
+  "AWS::S3::Object": {
+   "cfn": false,
+   "props": {
+    "ACL": {
+     "k": "string"
+    },
+    "Body": {
+     "k": "blob"
+    },
+    "Bucket": {
+     "k": "string"
+    },
+    "CacheControl": {
+     "k": "string"
+    },
+    "ContentDisposition": {
+     "k": "string"
+    },
+    "ContentEncoding": {
+     "k": "string"
+    },
+    "ContentLanguage": {
+     "k": "string"
+    },
+    "ContentLength": {
+     "k": "integer"
+    },
+    "ContentMD5": {
+     "k": "string"
+    },
+    "ContentType": {
+     "k": "string"
+    },
+    "ChecksumAlgorithm": {
+     "k": "string"
+    },
+    "ChecksumCRC32": {
+     "k": "string"
+    },
+    "ChecksumCRC32C": {
+     "k": "string"
+    },
+    "ChecksumCRC64NVME": {
+     "k": "string"
+    },
+    "ChecksumSHA1": {
+     "k": "string"
+    },
+    "ChecksumSHA256": {
+     "k": "string"
+    },
+    "ChecksumSHA512": {
+     "k": "string"
+    },
+    "ChecksumMD5": {
+     "k": "string"
+    },
+    "ChecksumXXHASH64": {
+     "k": "string"
+    },
+    "ChecksumXXHASH3": {
+     "k": "string"
+    },
+    "ChecksumXXHASH128": {
+     "k": "string"
+    },
+    "Expires": {
+     "k": "string"
+    },
+    "IfMatch": {
+     "k": "string"
+    },
+    "IfNoneMatch": {
+     "k": "string"
+    },
+    "GrantFullControl": {
+     "k": "string"
+    },
+    "GrantRead": {
+     "k": "string"
+    },
+    "GrantReadACP": {
+     "k": "string"
+    },
+    "GrantWriteACP": {
+     "k": "string"
+    },
+    "Key": {
+     "k": "string"
+    },
+    "WriteOffsetBytes": {
+     "k": "integer"
+    },
+    "Metadata": {
+     "k": "map",
+     "el": {
+      "k": "string"
+     }
+    },
+    "ServerSideEncryption": {
+     "k": "string"
+    },
+    "StorageClass": {
+     "k": "string"
+    },
+    "WebsiteRedirectLocation": {
+     "k": "string"
+    },
+    "SSECustomerAlgorithm": {
+     "k": "string"
+    },
+    "SSECustomerKey": {
+     "k": "string"
+    },
+    "SSECustomerKeyMD5": {
+     "k": "string"
+    },
+    "SSEKMSKeyId": {
+     "k": "string"
+    },
+    "SSEKMSEncryptionContext": {
+     "k": "string"
+    },
+    "BucketKeyEnabled": {
+     "k": "boolean"
+    },
+    "RequestPayer": {
+     "k": "string"
+    },
+    "Tagging": {
+     "k": "string"
+    },
+    "ObjectLockMode": {
+     "k": "string"
+    },
+    "ObjectLockRetainUntilDate": {
+     "k": "date-time"
+    },
+    "ObjectLockLegalHoldStatus": {
+     "k": "string"
+    },
+    "ObjectLockEventHold": {
+     "k": "string"
+    },
+    "ObjectLockEventHoldDurationDays": {
+     "k": "integer"
+    },
+    "ObjectLockEventHoldDurationYears": {
+     "k": "integer"
+    },
+    "ExpectedBucketOwner": {
+     "k": "string"
+    },
+    "Tags": {
+     "k": "list",
+     "el": {
+      "k": "obj",
+      "props": {
+       "Key": {
+        "k": "string"
+       },
+       "Value": {
+        "k": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "AWS::Account::AlternateContact": {
+   "cfn": false,
+   "props": {
+    "Name": {
+     "k": "string"
+    },
+    "Title": {
+     "k": "string"
+    },
+    "EmailAddress": {
+     "k": "string"
+    },
+    "PhoneNumber": {
+     "k": "string"
+    },
+    "AlternateContactType": {
+     "k": "string"
+    },
+    "AccountId": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::AutoScaling::AutoScalingGroup": {
+   "cfn": true,
+   "props": {
+    "ScalingProcesses": {
+     "k": "list",
+     "el": {
+      "k": "string"
+     }
+    }
+   }
+  },
+  "AWS::CertificateManager::Certificate": {
+   "cfn": true,
+   "props": {
+    "Certificate": {
+     "k": "blob"
+    },
+    "CertificateChain": {
+     "k": "blob"
+    },
+    "PrivateKey": {
+     "k": "blob"
+    }
+   }
+  },
+  "AWS::CodeCommit::ApprovalRuleTemplate": {
+   "cfn": false,
+   "props": {
+    "ApprovalRuleTemplateName": {
+     "k": "string"
+    },
+    "ApprovalRuleTemplateContent": {
+     "k": "string"
+    },
+    "ApprovalRuleTemplateDescription": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::Cognito::UserPoolUser": {
+   "cfn": true,
+   "props": {
+    "Password": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::DynamoDB::Item": {
+   "cfn": false,
+   "props": {
+    "TableName": {
+     "k": "string"
+    },
+    "Item": {
+     "k": "map",
+     "el": {
+      "k": "obj",
+      "props": {
+       "S": {
+        "k": "string"
+       },
+       "N": {
+        "k": "string"
+       },
+       "B": {
+        "k": "blob"
+       },
+       "SS": {
+        "k": "list",
+        "el": {
+         "k": "string"
+        }
+       },
+       "NS": {
+        "k": "list",
+        "el": {
+         "k": "string"
+        }
+       },
+       "BS": {
+        "k": "list",
+        "el": {
+         "k": "blob"
+        }
+       },
+       "M": {
+        "k": "map",
+        "el": {
+         "k": "rec"
+        }
+       },
+       "L": {
+        "k": "list",
+        "el": {
+         "k": "rec"
+        }
+       },
+       "NULL": {
+        "k": "boolean"
+       },
+       "BOOL": {
+        "k": "boolean"
+       }
+      }
+     }
+    },
+    "Expected": {
+     "k": "map",
+     "el": {
+      "k": "obj",
+      "props": {
+       "Value": {
+        "k": "obj",
+        "props": {
+         "S": {
+          "k": "string"
+         },
+         "N": {
+          "k": "string"
+         },
+         "B": {
+          "k": "blob"
+         },
+         "SS": {
+          "k": "list",
+          "el": {
+           "k": "string"
+          }
+         },
+         "NS": {
+          "k": "list",
+          "el": {
+           "k": "string"
+          }
+         },
+         "BS": {
+          "k": "list",
+          "el": {
+           "k": "blob"
+          }
+         },
+         "M": {
+          "k": "map",
+          "el": {
+           "k": "rec"
+          }
+         },
+         "L": {
+          "k": "list",
+          "el": {
+           "k": "rec"
+          }
+         },
+         "NULL": {
+          "k": "boolean"
+         },
+         "BOOL": {
+          "k": "boolean"
+         }
+        }
+       },
+       "Exists": {
+        "k": "boolean"
+       },
+       "ComparisonOperator": {
+        "k": "string"
+       },
+       "AttributeValueList": {
+        "k": "list",
+        "el": {
+         "k": "obj",
+         "props": {
+          "S": {
+           "k": "string"
+          },
+          "N": {
+           "k": "string"
+          },
+          "B": {
+           "k": "blob"
+          },
+          "SS": {
+           "k": "list",
+           "el": {
+            "k": "string"
+           }
+          },
+          "NS": {
+           "k": "list",
+           "el": {
+            "k": "string"
+           }
+          },
+          "BS": {
+           "k": "list",
+           "el": {
+            "k": "blob"
+           }
+          },
+          "M": {
+           "k": "map",
+           "el": {
+            "k": "rec"
+           }
+          },
+          "L": {
+           "k": "list",
+           "el": {
+            "k": "rec"
+           }
+          },
+          "NULL": {
+           "k": "boolean"
+          },
+          "BOOL": {
+           "k": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "ReturnValues": {
+     "k": "string"
+    },
+    "ReturnConsumedCapacity": {
+     "k": "string"
+    },
+    "ReturnItemCollectionMetrics": {
+     "k": "string"
+    },
+    "ConditionalOperator": {
+     "k": "string"
+    },
+    "ConditionExpression": {
+     "k": "string"
+    },
+    "ExpressionAttributeNames": {
+     "k": "map",
+     "el": {
+      "k": "string"
+     }
+    },
+    "ExpressionAttributeValues": {
+     "k": "map",
+     "el": {
+      "k": "obj",
+      "props": {
+       "S": {
+        "k": "string"
+       },
+       "N": {
+        "k": "string"
+       },
+       "B": {
+        "k": "blob"
+       },
+       "SS": {
+        "k": "list",
+        "el": {
+         "k": "string"
+        }
+       },
+       "NS": {
+        "k": "list",
+        "el": {
+         "k": "string"
+        }
+       },
+       "BS": {
+        "k": "list",
+        "el": {
+         "k": "blob"
+        }
+       },
+       "M": {
+        "k": "map",
+        "el": {
+         "k": "rec"
+        }
+       },
+       "L": {
+        "k": "list",
+        "el": {
+         "k": "rec"
+        }
+       },
+       "NULL": {
+        "k": "boolean"
+       },
+       "BOOL": {
+        "k": "boolean"
+       }
+      }
+     }
+    },
+    "ReturnValuesOnConditionCheckFailure": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::EC2::Image": {
+   "cfn": false,
+   "props": {
+    "ImageLocation": {
+     "k": "string"
+    },
+    "BillingProducts": {
+     "k": "list",
+     "el": {
+      "k": "string"
+     }
+    },
+    "BootMode": {
+     "k": "string"
+    },
+    "TpmSupport": {
+     "k": "string"
+    },
+    "UefiData": {
+     "k": "string"
+    },
+    "ImdsSupport": {
+     "k": "string"
+    },
+    "TagSpecifications": {
+     "k": "list",
+     "el": {
+      "k": "obj",
+      "props": {
+       "ResourceType": {
+        "k": "string"
+       },
+       "Tags": {
+        "k": "list",
+        "el": {
+         "k": "obj",
+         "props": {
+          "Key": {
+           "k": "string"
+          },
+          "Value": {
+           "k": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "DryRun": {
+     "k": "boolean"
+    },
+    "Name": {
+     "k": "string"
+    },
+    "Description": {
+     "k": "string"
+    },
+    "Architecture": {
+     "k": "string"
+    },
+    "KernelId": {
+     "k": "string"
+    },
+    "RamdiskId": {
+     "k": "string"
+    },
+    "RootDeviceName": {
+     "k": "string"
+    },
+    "BlockDeviceMappings": {
+     "k": "list",
+     "el": {
+      "k": "obj",
+      "props": {
+       "Ebs": {
+        "k": "obj",
+        "props": {
+         "DeleteOnTermination": {
+          "k": "boolean"
+         },
+         "Iops": {
+          "k": "integer"
+         },
+         "SnapshotId": {
+          "k": "string"
+         },
+         "VolumeSize": {
+          "k": "integer"
+         },
+         "VolumeType": {
+          "k": "string"
+         },
+         "KmsKeyId": {
+          "k": "string"
+         },
+         "Throughput": {
+          "k": "integer"
+         },
+         "OutpostArn": {
+          "k": "string"
+         },
+         "AvailabilityZone": {
+          "k": "string"
+         },
+         "MultiAvailabilityZoneConfiguration": {
+          "k": "obj",
+          "props": {
+           "ConfigurationType": {
+            "k": "string"
+           },
+           "StandbyAvailabilityZones": {
+            "k": "list",
+            "el": {
+             "k": "obj",
+             "props": {
+              "AvailabilityZone": {
+               "k": "string"
+              },
+              "AvailabilityZoneId": {
+               "k": "string"
+              }
+             }
+            }
+           }
+          }
+         },
+         "Encrypted": {
+          "k": "boolean"
+         },
+         "VolumeInitializationRate": {
+          "k": "integer"
+         },
+         "AvailabilityZoneId": {
+          "k": "string"
+         },
+         "EbsCardIndex": {
+          "k": "integer"
+         },
+         "VolumePlacement": {
+          "k": "obj",
+          "props": {
+           "GroupId": {
+            "k": "string"
+           },
+           "PartitionNumber": {
+            "k": "integer"
+           }
+          }
+         }
+        }
+       },
+       "NoDevice": {
+        "k": "string"
+       },
+       "DeviceName": {
+        "k": "string"
+       },
+       "VirtualName": {
+        "k": "string"
+       }
+      }
+     }
+    },
+    "VirtualizationType": {
+     "k": "string"
+    },
+    "SriovNetSupport": {
+     "k": "string"
+    },
+    "EnaSupport": {
+     "k": "boolean"
+    }
+   }
+  },
+  "AWS::EC2::Instance": {
+   "cfn": true,
+   "props": {
+    "InstanceMarketOptions": {
+     "k": "obj",
+     "props": {
+      "MarketType": {
+       "k": "string"
+      },
+      "SpotOptions": {
+       "k": "obj",
+       "props": {
+        "MaxPrice": {
+         "k": "string"
+        },
+        "SpotInstanceType": {
+         "k": "string"
+        },
+        "BlockDurationMinutes": {
+         "k": "integer"
+        },
+        "ValidUntil": {
+         "k": "date-time"
+        },
+        "InstanceInterruptionBehavior": {
+         "k": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "AWS::IAM::AccountPasswordPolicy": {
+   "cfn": false,
+   "props": {
+    "MinimumPasswordLength": {
+     "k": "integer"
+    },
+    "RequireSymbols": {
+     "k": "boolean"
+    },
+    "RequireNumbers": {
+     "k": "boolean"
+    },
+    "RequireUppercaseCharacters": {
+     "k": "boolean"
+    },
+    "RequireLowercaseCharacters": {
+     "k": "boolean"
+    },
+    "AllowUsersToChangePassword": {
+     "k": "boolean"
+    },
+    "MaxPasswordAge": {
+     "k": "integer"
+    },
+    "PasswordReusePrevention": {
+     "k": "integer"
+    },
+    "HardExpiry": {
+     "k": "boolean"
+    }
+   }
+  },
+  "AWS::IAM::SSHPublicKey": {
+   "cfn": false,
+   "props": {
+    "UserName": {
+     "k": "string"
+    },
+    "SSHPublicKeyBody": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::KMS::Ciphertext": {
+   "cfn": false,
+   "props": {
+    "KeyId": {
+     "k": "string"
+    },
+    "Plaintext": {
+     "k": "blob"
+    },
+    "EncryptionContext": {
+     "k": "map",
+     "el": {
+      "k": "string"
+     }
+    },
+    "GrantTokens": {
+     "k": "list",
+     "el": {
+      "k": "string"
+     }
+    },
+    "EncryptionAlgorithm": {
+     "k": "string"
+    },
+    "DryRun": {
+     "k": "boolean"
+    }
+   }
+  },
+  "AWS::KMS::Grant": {
+   "cfn": false,
+   "props": {
+    "KeyId": {
+     "k": "string"
+    },
+    "GranteePrincipal": {
+     "k": "string"
+    },
+    "RetiringPrincipal": {
+     "k": "string"
+    },
+    "Operations": {
+     "k": "list",
+     "el": {
+      "k": "string"
+     }
+    },
+    "Constraints": {
+     "k": "obj",
+     "props": {
+      "EncryptionContextSubset": {
+       "k": "map",
+       "el": {
+        "k": "string"
+       }
+      },
+      "EncryptionContextEquals": {
+       "k": "map",
+       "el": {
+        "k": "string"
+       }
+      },
+      "SourceArn": {
+       "k": "string"
+      }
+     }
+    },
+    "GrantTokens": {
+     "k": "list",
+     "el": {
+      "k": "string"
+     }
+    },
+    "Name": {
+     "k": "string"
+    },
+    "DryRun": {
+     "k": "boolean"
+    },
+    "GranteeServicePrincipal": {
+     "k": "string"
+    },
+    "RetiringServicePrincipal": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::SNS::Topic": {
+   "cfn": true,
+   "props": {
+    "DeliveryPolicy": {
+     "k": "string"
+    }
+   }
+  },
+  "AWS::SSM::Activation": {
+   "cfn": false,
+   "props": {
+    "Description": {
+     "k": "string"
+    },
+    "DefaultInstanceName": {
+     "k": "string"
+    },
+    "IamRole": {
+     "k": "string"
+    },
+    "RegistrationLimit": {
+     "k": "integer"
+    },
+    "ExpirationDate": {
+     "k": "date-time"
+    },
+    "Tags": {
+     "k": "list",
+     "el": {
+      "k": "obj",
+      "props": {
+       "Key": {
+        "k": "string"
+       },
+       "Value": {
+        "k": "string"
+       }
+      }
+     }
+    },
+    "RegistrationMetadata": {
+     "k": "list",
+     "el": {
+      "k": "obj",
+      "props": {
+       "Key": {
+        "k": "string"
+       },
+       "Value": {
+        "k": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

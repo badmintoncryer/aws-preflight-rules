@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { acmFamily, fqdn, roundTripView, toApiInput } from '../scripts/emulator/acm';
 import { MapperError } from '../scripts/emulator/family';
+import { usesExtraName } from '../scripts/extra-names';
 
 const CERT = 'AWS::CertificateManager::Certificate';
 const t = (resources: Record<string, unknown>) => ({ Resources: resources });
@@ -82,6 +83,7 @@ describe('emulator-sweep ACM mapper', () => {
     expect(acmFamily.selectRules([...ids, 'pf-sns-x'])).toEqual([...ids].sort());
     for (const id of ids) {
       const read = (k: string) => JSON.parse(fs.readFileSync(path.join(root, id, 'templates', `${k}.template.json`), 'utf8'));
+      if (usesExtraName(read('fail'))) continue;
       const pass = read('pass');
       expect(() => toApiInput(pass)).not.toThrow();
       let n = 0;

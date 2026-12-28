@@ -1,0 +1,12 @@
+id: pf-asg-scaling-process-case
+service: autoscaling
+resourceTypes: [AWS::AutoScaling::AutoScalingGroup]
+severity: ERROR
+title: "The names of the scaling processes to suspend are case-sensitive"
+constraintSource: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendProcesses.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_autoscaling_group with suspended_processes = [\"AzRebalance\"] -> the group was created, then the apply failed with \"api error ValidationError: Request contained illegal suspendable process names: [AzRebalance].Valid names are :[AZRebalance, AddToLoadBalancer, AlarmNotification, HealthCheck, InstanceRefresh, Launch, ReplaceUnhealthy, ScheduledActions, Terminate].\"; [\"AZRebalance\"] -> created"
+  expect: "Request contained illegal suspendable process names"
+addedOn: 2026-12-28

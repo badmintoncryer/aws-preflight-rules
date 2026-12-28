@@ -50,6 +50,12 @@ for d in rules/"$SVC"/*/; do
   # meta.monthlySkip: 月次アカウントに無い機能が要るルール（#429）。理由つきで SKIPPED にする
   skip=$(sed -nE 's/^monthlySkip:[[:space:]]*"(.*)"[[:space:]]*$/\1/p' "$d/meta.yaml")
   if [ -n "$skip" ]; then emit "$rule" SKIPPED - "monthlySkip: $skip"; continue; fi
+  # A name that CloudFormation does not have (model/extra.json, aws_*) cannot be deployed as a template. Its proof is a terraform apply
+  if jq -e --slurpfile m model/extra.json '[.Resources[] | .Type as $t | ($t | startswith("aws_"))
+      or ($m[0].types[$t] as $x | $x != null and ($x.cfn == false or ((.Properties // {} | keys) - ($x.props | keys) | length) < (.Properties // {} | length)))] | any' \
+      "$d/templates/fail.template.json" > /dev/null; then
+    emit "$rule" SKIPPED - "not in CloudFormation: proved with terraform apply"; continue
+  fi
   region=$(grep -E '^benchRegion:' "$d/meta.yaml" | awk '{print $2}')
   region="${region:-ap-northeast-1}"
 

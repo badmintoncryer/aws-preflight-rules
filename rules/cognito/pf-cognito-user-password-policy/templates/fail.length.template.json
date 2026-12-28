@@ -1,0 +1,17 @@
+{
+  "Resources": {
+    "Pool": {
+      "Type": "AWS::Cognito::UserPool"
+    },
+    "User": {
+      "Type": "AWS::Cognito::UserPoolUser",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "Pool"
+        },
+        "Username": "a",
+        "Password": "Abcde1!"
+      }
+    }
+  }
+}

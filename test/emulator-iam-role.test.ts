@@ -5,6 +5,7 @@ import { MapperError } from '../scripts/emulator/family';
 import {
   ACCOUNT_TOKEN, arnToken, decodeDoc, docOfSize, docsOf, generatedName, iamRole, idToken, nameToken, plan, renameLiteral, substitute, withoutProbes,
 } from '../scripts/emulator/iam-role';
+import { usesExtraName } from '../scripts/extra-names';
 
 const trust = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Principal: { Service: 'lambda.amazonaws.com' }, Action: 'sts:AssumeRole' }] };
 const doc = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: 's3:GetObject', Resource: '*' }] };
@@ -167,6 +168,7 @@ describe('emulator-sweep IAM mapper', () => {
     const seen: string[] = [];
     for (const id of ids) {
       const read = (k: string) => JSON.parse(fs.readFileSync(path.join(dir, id, 'templates', `${k}.template.json`), 'utf8'));
+      if (usesExtraName(read('fail'))) continue;
       for (const k of ['pass', 'fail']) expect(() => iamRole.toApiInput(read(k))).not.toThrow();
       for (const [, t] of iamRole.mutants(id, read('pass'), read('fail'))) {
         try { seen.push(JSON.stringify(iamRole.toApiInput(t))); } catch (e) { if (!(e instanceof MapperError)) throw e; }

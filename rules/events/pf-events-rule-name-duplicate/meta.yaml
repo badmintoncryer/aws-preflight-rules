@@ -5,6 +5,7 @@ severity: ERROR
 title: Two rules in one template may not share a name
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-events-rule.html
 upstream: none
+rejectedBy: cloudformation
 benchRegion: us-east-1
 repro:
   method: real-deploy

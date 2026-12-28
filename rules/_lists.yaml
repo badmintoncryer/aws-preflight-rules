@@ -506,3 +506,7 @@ lists:
     name: _pf_cwav_vendors
     kind: allow
     growth: grows
+  - file: autoscaling/pf-asg-scaling-process-case/rule.rego
+    name: _pf_asgproc_names
+    kind: deny
+    growth: grows

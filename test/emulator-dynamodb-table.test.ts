@@ -5,6 +5,7 @@ import {
   ACCOUNT_TOKEN, describeView, dynamodbTable, expectedView, generatorsFor, mapTable, resolvePolicy, tableOf,
 } from '../scripts/emulator/dynamodb-table';
 import { canonicalJson, MapperError, subsetMismatches } from '../scripts/emulator/family';
+import { usesExtraName } from '../scripts/extra-names';
 
 const KEYS = {
   AttributeDefinitions: [{ AttributeName: 'pk', AttributeType: 'S' }],
@@ -112,6 +113,7 @@ describe('emulator-sweep DynamoDB table mapper', () => {
     for (const id of ids) {
       if (dynamodbTable.notApplicable?.[id]) continue;
       const read = (k: string) => JSON.parse(fs.readFileSync(path.join(dir, id, 'templates', `${k}.template.json`), 'utf8'));
+      if (usesExtraName(read('fail'))) continue;
       for (const k of ['pass', 'fail']) expect(() => dynamodbTable.toApiInput(read(k))).not.toThrow();
       expect(generatorsFor(id).length).toBeGreaterThan(1);
       for (const [, t] of dynamodbTable.mutants(id, read('pass'), read('fail'))) {

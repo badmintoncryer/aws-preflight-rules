@@ -31,10 +31,24 @@ A result that is not "works" never blocks a PR here. Do not bend a rule to make 
 - The message and the fix are shown to Terraform users with the property names replaced by the Terraform ones. Write the property path as it is
   (`RedrivePolicy.maxReceiveCount`), so that it can be replaced.
 
-## A setting that only Terraform has
+## A setting that CloudFormation does not have
 
-It goes in `rules/terraform/` with an id that starts with `tf-`, and reads the Terraform type directly (`aws_s3_object`). cdk-preflight skips it.
-The bar is the same as for every other rule: evidence from a real account, a fail and a pass template.
+If the AWS API has it, add its name to [model/extra.yaml](../model/README.md) and write the rule like any other, with an id that starts with `pf-`.
+The Terraform side finds most of the matching attributes by itself. What it does not find goes in `mapping/overrides.yaml` there.
+The templates use the names of the model, although CloudFormation could not deploy them. The proof is a `terraform apply`:
+
+```yaml
+repro:
+  method: real-deploy
+  evidence: "bench 2027-01-05 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): <what was applied> -> <the error>; <the passing case> -> created"
+```
+
+`monthly-verify` skips these rules, because it deploys templates.
+
+## Something that only the provider rejects
+
+It goes in `rules/terraform/` with `rejectedBy: provider` and an id that starts with `tf-`, and reads the Terraform type directly (`aws_db_instance`).
+cdk-preflight skips it. The bar is the same as for every other rule: evidence from a real run, a fail and a pass template.
 
 ## After the merge
 

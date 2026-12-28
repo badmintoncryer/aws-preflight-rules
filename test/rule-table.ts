@@ -21,6 +21,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { failVariants, readRegressions, regressionFile, uncoveredFindings } from '../scripts/bundle-rules';
+import { isExtraName } from '../scripts/extra-names';
 import {
   compareVersions, deployEnvironmentModule, engineVersion, isSuperseded, loadEngine, mergeRuleModules, prune, templateResourceTypes,
   validateTemplate,
@@ -33,7 +34,7 @@ export interface Diagnostic {
   message: string;
   source?: string;
   propertyPath?: string;
-  entity?: { logicalId?: string };
+  entity?: { logicalId?: string; resourceType?: string };
 }
 
 export const engine = loadEngine();
@@ -94,7 +95,7 @@ function fixturePath(rule: (typeof BUNDLED_RULES)[number], kind: 'fail' | 'pass'
 }
 
 const blockers = (ds: Diagnostic[]) =>
-  ds.filter((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL'));
+  ds.filter((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL') && !isExtraName(d));
 
 /** ルール表のうち `i % total === shard` のぶんを回す。 */
 export function describeRuleTable(shard: number, total: number): void {

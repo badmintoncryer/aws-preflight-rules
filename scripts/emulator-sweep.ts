@@ -157,6 +157,7 @@ import { acmFamily } from './emulator/acm';
 import { transcribe } from './emulator/transcribe';
 import { dms } from './emulator/dms';
 import { bcm } from './emulator/bcm';
+import { usesExtraName } from './extra-names';
 const FAMILIES: ApiFamily[] = [s3Lifecycle, s3Replication, s3Notification, s3Website, cloudwatchAlarm, dynamodbTable, route53HealthCheck, cognitoUserPool, sqsQueue, eventsRule, route53RecordSet, cognitoUserPoolClient, snsTopic, logs, ssmParameter, ssmDocument, kmsKey, sfnStateMachine, ecrRepository, secretsmanagerSecret, kinesisStream, lambdaFunction, ec2SecurityGroup, firehoseDeliveryStream, apigatewayv2Api, iamRole, ecsTaskDefinition, elbv2, apigatewayRestApi, appsync, batch, autoscaling, cloudfront, rds, codebuild, eks, opensearchDomain, vpclattice, glue, elasticache, efs, ec2Family, msk, networkfirewall, servicediscovery, route53resolver, verifiedpermissions, applicationautoscaling, backup, bedrock, wafv2, mediaconvert, bedrockagentcore, codepipeline, codedeploy, iotFamily, elasticbeanstalk, cloudwatchMisc, aoss, redshift, cassandra, cloudtrail, kinesisanalytics, aps, ses, config, synthetics, docdb, neptune, athena, memorydb, xray, pipes, globalaccelerator, grafana, route53profiles, docdbelastic, transfer, mediatailor, directoryservice, eventschemas, neptunegraph, codestarnotifications, budgets, acmFamily, transcribe, dms, bcm];
 /** この実行で回すファミリー（--family <name>[,<name>] で絞る。既定は全部）。 */
 let ACTIVE: ApiFamily[] = FAMILIES;
@@ -352,7 +353,7 @@ async function qualify(conn: EmulatorConnection, version: string): Promise<Quali
           return (e as Error).message;
         }
       };
-      const notApplicable = fam.notApplicable?.[ruleId];
+      const notApplicable = fam.notApplicable?.[ruleId] ?? (usesExtraName(failTpl) ? 'CloudFormation does not have the name' : undefined);
       const mapErr = notApplicable ? undefined : mapperError(failTpl) ?? mapperError(passTpl);
       if (notApplicable) {
         row = { ...base, qualification: 'out-of-scope', reason: `not applicable: ${notApplicable}` };

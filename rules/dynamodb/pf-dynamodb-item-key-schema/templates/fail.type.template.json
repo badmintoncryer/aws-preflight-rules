@@ -1,0 +1,46 @@
+{
+  "Resources": {
+    "Table": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "sk",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "sk",
+            "KeyType": "RANGE"
+          }
+        ]
+      }
+    },
+    "Item": {
+      "Type": "AWS::DynamoDB::Item",
+      "Properties": {
+        "TableName": {
+          "Ref": "Table"
+        },
+        "Item": {
+          "pk": {
+            "N": "1"
+          },
+          "sk": {
+            "S": "b"
+          }
+        }
+      }
+    }
+  }
+}

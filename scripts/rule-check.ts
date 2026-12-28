@@ -21,6 +21,7 @@ import * as YAML from 'yaml';
 import { deployEnvironmentModule, engineVersion, isSuperseded, loadEngine, validateTemplate } from '../src/private/enforce';
 import type { BundledRuleData } from '../src/rules.generated';
 import { collectLibs, readRegressions, regressionFile, type SupersededBy, uncoveredFindings } from './bundle-rules';
+import { isExtraName } from './extra-names';
 
 interface Diagnostic {
   readonly ruleId: string;
@@ -28,7 +29,7 @@ interface Diagnostic {
   readonly source?: string;
   readonly message?: string;
   readonly propertyPath?: string;
-  readonly entity?: { readonly logicalId?: string };
+  readonly entity?: { readonly logicalId?: string; readonly resourceType?: string };
 }
 
 const ROOT = path.join(__dirname, '..');
@@ -40,7 +41,7 @@ const VERSION = engineVersion();
 if (!engine) throw new Error('engine not resolvable (needs aws-cdk-lib >= 2.267.0)');
 
 const blockers = (ds: Diagnostic[]) =>
-  ds.filter((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL'));
+  ds.filter((d) => d.source !== 'CUSTOM' && (d.severity === 'ERROR' || d.severity === 'FATAL') && !isExtraName(d));
 
 function evaluate(inst: any, file: string, region: string = REGION): Diagnostic[] {
   const report = validateTemplate(inst, new engine.TemplateFile(file), {

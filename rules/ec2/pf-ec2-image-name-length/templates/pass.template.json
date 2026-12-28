@@ -1,0 +1,18 @@
+{
+  "Resources": {
+    "Short": {
+      "Type": "AWS::EC2::Image",
+      "Properties": {
+        "Name": "pfc",
+        "ImageLocation": "example-bucket/a.manifest.xml"
+      }
+    },
+    "Long": {
+      "Type": "AWS::EC2::Image",
+      "Properties": {
+        "Name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ImageLocation": "example-bucket/a.manifest.xml"
+      }
+    }
+  }
+}

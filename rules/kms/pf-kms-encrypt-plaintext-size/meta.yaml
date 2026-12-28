@@ -1,0 +1,12 @@
+id: pf-kms-encrypt-plaintext-size
+service: kms
+resourceTypes: [AWS::KMS::Ciphertext]
+severity: ERROR
+title: "KMS encrypts at most 4,096 bytes at once"
+constraintSource: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_kms_ciphertext with a plaintext of 4,097 bytes -> apply failed with \"api error ValidationException: 1 validation error detected: Value at 'plaintext' failed to satisfy constraint: Member must have length less than or equal to 4096\"; 4,096 bytes -> created"
+  expect: "Value at 'plaintext' failed to satisfy constraint: Member must have length less than or equal to 4096"
+addedOn: 2026-12-28

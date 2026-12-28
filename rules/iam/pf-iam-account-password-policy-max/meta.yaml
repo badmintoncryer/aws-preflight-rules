@@ -1,0 +1,12 @@
+id: pf-iam-account-password-policy-max
+service: iam
+resourceTypes: [AWS::IAM::AccountPasswordPolicy]
+severity: ERROR
+title: "The password policy of an account allows a minimum length up to 128, an age up to 1,095 days and up to 24 remembered passwords"
+constraintSource: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccountPasswordPolicy.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-28 us-east-1 (Terraform 1.17.3, hashicorp/aws 6.75.0): aws_iam_account_password_policy with minimum_password_length = 129 -> \"Value at 'minimumPasswordLength' failed to satisfy constraint: Member must have value less than or equal to 128\"; max_password_age = 1096 -> \"Value at 'maxPasswordAge' failed to satisfy constraint: Member must have value less than or equal to 1095\"; password_reuse_prevention = 25 -> \"Value at 'passwordReusePrevention' failed to satisfy constraint: Member must have value less than or equal to 24\"; 128, 1095 and 24 together -> created"
+  expect: "Value at 'minimumPasswordLength' failed to satisfy constraint: Member must have value less than or equal to 128"
+addedOn: 2026-12-28
