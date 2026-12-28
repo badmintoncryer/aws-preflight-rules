@@ -26,15 +26,26 @@ jobs:
         run: npm ci
       - id: groups
         run: npx tsx scripts/service-groups.ts 4 >> "$GITHUB_OUTPUT"
+  # Jest itself divides the files, so none is left out when one is added
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - *checkout
       - *node
       - *install
       - run: npm run bundle-rules
-      - run: npx jest
+      - run: npx jest --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *node
+      - *install
       - run: npm run bench-test
   # The number of shards has to match test/omission-table.ts, which test/structure.test.ts checks
   omission:

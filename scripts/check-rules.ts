@@ -32,7 +32,7 @@ function checkService(b: RuleBundle, rules: BundledRule[]): string[] {
   /** The ids of the rules in this pack that fired on the template. */
   const fired = (file: string, region: string): string[] => {
     const content = new engine.TemplateContent(fs.readFileSync(file, 'utf8'), file);
-    const report = engineFor(region).validateTemplate(content, { pseudoParameterOverrides: { accountId: ACCOUNT, region } });
+    const report = engineFor(region).validateTemplate(content, { pseudoParameterOverrides: { accountId: ACCOUNT, region }, disableBuiltinRules: true });
     return report.diagnostics.map((d) => d.ruleId).filter((id) => /^(pf|tf)-/.test(id));
   };
   const problems: string[] = [];
