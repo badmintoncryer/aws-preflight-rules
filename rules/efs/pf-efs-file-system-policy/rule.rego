@@ -46,8 +46,11 @@ violation contains make_diag_full("pf-efs-file-system-policy", "ERROR", name,
 	contains(r, ":file-system/fs-")
 }
 
+# A Deny with a condition, such as the usual one for requests without TLS, does
+# not lock out the callers that the condition leaves alone.
 _pf_efspol_locks(s) if {
 	_pf_oval(s, "Effect") == "Deny"
+	not "Condition" in object.keys(s)
 	some a in _pf_efspol_list(object.get(s, "Action", []))
 	a in {"*", "elasticfilesystem:*", "elasticfilesystem:PutFileSystemPolicy"}
 }

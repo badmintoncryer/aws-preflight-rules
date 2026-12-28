@@ -3,7 +3,7 @@ package cdk_preflight
 import rego.v1
 
 # Pairwise uniqueness within one document; separate documents may reuse
-# ids freely.
+# ids freely. An empty Sid is like none, so any number of statements may have it.
 _pf_ids_docs contains [name, path, d] if {
 	some name in resources_of_type("AWS::IAM::Role")
 	_pf_static_list(name, "Properties.Policies")
@@ -50,5 +50,6 @@ violation contains make_diag_full("pf-iam-policy-duplicate-sid", "ERROR", name,
 	is_object(b)
 	sid := object.get(a, "Sid", "__pf_absent")
 	is_string(sid)
+	sid != ""
 	sid == object.get(b, "Sid", "__pf_other")
 }

@@ -502,3 +502,7 @@ lists:
     name: _pf_dmslib_target_engines
     kind: allow
     growth: grows
+  - file: cloudwatch/pf-cloudwatch-alarm-action-vendor/rule.rego
+    name: _pf_cwav_vendors
+    kind: allow
+    growth: grows
