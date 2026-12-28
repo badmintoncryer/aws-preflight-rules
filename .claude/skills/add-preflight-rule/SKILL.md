@@ -62,7 +62,6 @@ API コストは **`往復回数 × 平均コンテキスト長`** でほぼ決�
 - **実機ゲートは 1 本ずつ対話で回さない**。`pending.txt` を回す 1 スクリプトをバックグラウンドで走らせ、ログは `bench-out/<rule-id>.log` に書かせて、戻すのは 1 行のサマリだけにする。完了待ちのポーリングを 1 往復 1 回やらない（1 往復 ≒ 平均コンテキスト長ぶんの再読み込み）
 - ⑤ で候補が数十本あるなら、ジェネレータの入力（`candidates.json`）を直すサイクルに寄せる。個別ルールのデバッグは失敗した数本に絞る
 
-<!-- Added in aws-preflight-rules (migration/skill-footer.md). The text above is copied from cdk-preflight. -->
 ## In aws-preflight-rules
 
 - The rules serve cdk-preflight and terraform-provider-preflight. Before the PR, run `npm run terraform -- <rule-id> ...` and put its table in the PR body. [docs/terraform.md](../../../docs/terraform.md) says how to read it and what to do for each result.
