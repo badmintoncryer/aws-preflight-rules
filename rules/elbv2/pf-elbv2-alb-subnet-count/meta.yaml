@@ -15,3 +15,6 @@ repro:
   evidence: "bench 2026-09-03 ap-northeast-1: application LB with one subnet (e09) -> \"At least two subnets in two different Availability Zones must be specified\" ROLLBACK_COMPLETE. Only the count is claimed - AZ distinctness of the listed subnets is account state. Type defaults to application per the CFN reference; SubnetMappings-based ALBs are out of scope."
   expect: "At least two subnets in two different Availability Zones must be specified"
 addedOn: 2026-09-03
+regressions:
+  - issue: 4
+    region: us-west-2

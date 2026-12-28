@@ -6,10 +6,11 @@ _pf_elbrhh_fix := "Write a host name with at least one dot, ending in an alphabe
 
 _pf_elbrhh_url := "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_RuleCondition.html"
 
+# The last label may start with a wildcard ("app.*").
 _pf_elbrhh_ok(v) if {
 	parts := split(v, ".")
 	count(parts) > 1
-	regex.match("^[A-Za-z][A-Za-z0-9*?-]*$", parts[count(parts) - 1])
+	regex.match("^[A-Za-z*?][A-Za-z0-9*?-]*$", parts[count(parts) - 1])
 }
 
 violation contains make_diag_full("pf-elbv2-rule-host-header-format", "ERROR", name,

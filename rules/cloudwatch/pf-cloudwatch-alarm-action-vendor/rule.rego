@@ -2,11 +2,12 @@ package cdk_preflight
 
 import rego.v1
 
-# The set is the documented action list: EC2 (automate), SNS, Auto Scaling,
-# Systems Manager OpsItems and Incidents, and Lambda.
+# The set is the documented action list: EC2 (automate, and swf in the older
+# form), SNS, Auto Scaling, Systems Manager OpsItems and Incidents, Lambda, and
+# CloudWatch investigations (aiops).
 # ponytail: an allowlist, so a newly supported vendor would false-positive
 # until this set is updated.
-_pf_cwav_vendors := {"automate", "sns", "autoscaling", "ssm", "ssm-incidents", "lambda"}
+_pf_cwav_vendors := {"automate", "sns", "autoscaling", "ssm", "ssm-incidents", "lambda", "swf", "aiops"}
 
 violation contains make_diag_full("pf-cloudwatch-alarm-action-vendor", "ERROR", name,
 	sprintf("Properties.%s", [key]),
