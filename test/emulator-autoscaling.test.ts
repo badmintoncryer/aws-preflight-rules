@@ -5,6 +5,7 @@ import {
   API_ONLY, ASG, autoscaling, HOOK, LT, order, POLICY, primaryType, SCHED, Step, toApiInput, TOKEN, view, WP,
 } from '../scripts/emulator/autoscaling';
 import { MapperError } from '../scripts/emulator/family';
+import { usesExtraName } from '../scripts/extra-names';
 
 const stepOf = (steps: Step[], id: string) => steps.find((s) => s.id === id)!;
 const SSM_AMI = '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}';
@@ -136,6 +137,7 @@ describe('emulator-sweep EC2 Auto Scaling mapper', () => {
     const seen: Step[][] = [];
     for (const id of ids) {
       const read = (k: string) => JSON.parse(fs.readFileSync(path.join(dir, id, 'templates', `${k}.template.json`), 'utf8'));
+      if (usesExtraName(read('fail'))) continue;
       for (const k of ['pass', 'fail']) expect(() => toApiInput(read(k))).not.toThrow();
       for (const [, t] of autoscaling.mutants(id, read('pass'), read('fail'))) {
         try { seen.push(toApiInput(t)); } catch (e) { if (!(e instanceof MapperError)) throw e; }

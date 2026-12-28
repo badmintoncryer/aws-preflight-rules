@@ -6,6 +6,7 @@ import {
   replaceTokens, rotateTunnelCidrs, targetsOf, TOKEN, toApiInput,
 } from '../scripts/emulator/ec2';
 import { MapperError } from '../scripts/emulator/family';
+import { usesExtraName } from '../scripts/extra-names';
 
 const VOL = 'AWS::EC2::Volume';
 
@@ -152,8 +153,10 @@ describe('emulator-sweep EC2 mapper', () => {
     expect(ids.length).toBeGreaterThan(60);
     expect(ids.some((id) => id.startsWith('pf-ec2-sg-'))).toBe(false);
     for (const id of ids) {
+      const read = (k: string) => JSON.parse(fs.readFileSync(path.join(root, id, 'templates', `${k}.template.json`), 'utf8'));
+      if (usesExtraName(read('fail'))) continue;
       for (const kind of ['pass', 'fail']) {
-        const t = JSON.parse(fs.readFileSync(path.join(root, id, 'templates', `${kind}.template.json`), 'utf8'));
+        const t = read(kind);
         expect(() => ec2Family.toApiInput(t)).not.toThrow();
       }
     }

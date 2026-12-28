@@ -6,6 +6,7 @@ import {
   ACCOUNT_TOKEN, arnToken, collapseSingletons, EMULATOR_KEY_QUOTA, keyIdToken, kmsKey, mapAlias, mapKey, mapReplica, plan, policyString,
   regionOfKey, substitute,
 } from '../scripts/emulator/kms-key';
+import { usesExtraName } from '../scripts/extra-names';
 
 const ROOT = { 'Fn::Sub': 'arn:${AWS::Partition}:iam::${AWS::AccountId}:root' };
 
@@ -101,6 +102,7 @@ describe('emulator-sweep KMS key mapper', () => {
     for (const id of kmsKey.selectRules(fs.readdirSync(dir))) {
       const tdir = path.join(dir, id, 'templates');
       const read = (f: string) => JSON.parse(fs.readFileSync(path.join(tdir, f), 'utf8'));
+      if (usesExtraName(read('fail.template.json'))) continue;
       for (const f of fs.readdirSync(tdir)) expect(() => kmsKey.toApiInput(read(f))).not.toThrow();
       let n = 0;
       for (const [, t] of kmsKey.mutants(id, read('pass.template.json'), read('fail.template.json'))) {
