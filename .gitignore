@@ -7,4 +7,3 @@ bench/logs/
 .suspects/
 .terraform-provider-preflight/
 test-reports/
-.cdk-preflight/

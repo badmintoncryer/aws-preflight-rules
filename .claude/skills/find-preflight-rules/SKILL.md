@@ -152,7 +152,6 @@ EOL ランタイム、廃止インスタンスタイプ、リージョン非対�
 
 逆に、**やっていいことを狭めない**。L2 と被る、地味な制約、ニッチなプロパティ — どれも不採用理由にならない。落とせるのは 2 つのゲートだけ。
 
-<!-- Added in aws-preflight-rules (migration/skill-footer.md). The text above is copied from cdk-preflight. -->
 ## In aws-preflight-rules
 
 - The rules serve cdk-preflight and terraform-provider-preflight. Before the PR, run `npm run terraform -- <rule-id> ...` and put its table in the PR body. [docs/terraform.md](../../../docs/terraform.md) says how to read it and what to do for each result.

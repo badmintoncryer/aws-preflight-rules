@@ -137,7 +137,6 @@ B の後は課金物の実在確認も回す（例 `aws athena list-capacity-res
   実験するなら B から（`Agent` の `model` 引数）
 - **人間の判断待ちで全体を止める**。ハード関門（push/PR・課金・permission）以外は台帳に溜めて先へ進む
 
-<!-- Added in aws-preflight-rules (migration/skill-footer.md). The text above is copied from cdk-preflight. -->
 ## In aws-preflight-rules
 
 - The rules serve cdk-preflight and terraform-provider-preflight. Before the PR, run `npm run terraform -- <rule-id> ...` and put its table in the PR body. [docs/terraform.md](../../../docs/terraform.md) says how to read it and what to do for each result.

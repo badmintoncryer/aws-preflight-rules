@@ -16,9 +16,7 @@
     "scripts/bundle.ts",
     "scripts/check-rules.ts",
     "scripts/check-workflows.ts",
-    "scripts/compare.ts",
     "scripts/service-groups.ts",
-    "scripts/sync.ts",
     "scripts/terraform.ts"
   ]
 }

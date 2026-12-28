@@ -1,11 +1,8 @@
 # Deploys the fail template of every rule in a real account, to notice when AWS changed a constraint. Files an issue.
-#
-# NOT RUNNING YET: cdk-preflight still does this every month. The schedule below is added on the day of the switch
-# (migration/README.md), so that the two never use the same account at the same time.
 name: monthly-verify
 on:
-  # MIGRATION schedule:
-  # MIGRATION   - cron: '0 18 1 * *' # 3:00 on the 2nd in Japan
+  schedule:
+    - cron: '0 18 1 * *' # 3:00 on the 2nd in Japan
   workflow_dispatch:
     inputs:
       service:

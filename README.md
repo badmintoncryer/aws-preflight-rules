@@ -8,11 +8,6 @@ One rule set, two tools:
 
 A rule is fixed here once, and both tools pick it up. You normally use one of the tools, not this repository.
 
-> **Status: in migration.** Until cdk-preflight switches over, `rules/` (except `rules/terraform/`) is a daily
-> copy of cdk-preflight, so please report and fix those rules
-> [there](https://github.com/badmintoncryer/cdk-preflight/issues) for now. CI proves that the bundle rebuilds
-> cdk-preflight's rules byte for byte. [How the migration goes](migration/README.md).
-
 ## Layout
 
 ```

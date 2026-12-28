@@ -1,10 +1,8 @@
 # Deletes what a verification left behind in the AWS account, and keeps one issue open while something remains.
-#
-# NOT RUNNING YET: cdk-preflight still does this every day. The schedule is added on the day of the switch (migration/README.md).
 name: leftover-check
 on:
-  # MIGRATION schedule:
-  # MIGRATION   - cron: '0 21 * * *' # 6:00 in Japan
+  schedule:
+    - cron: '0 21 * * *' # 6:00 in Japan
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,10 +1,8 @@
 # Looks for rules that overlap or contradict each other. Reports only, and never uses AWS.
-#
-# NOT RUNNING YET: cdk-preflight still does this every month. The schedule is added on the day of the switch (migration/README.md).
 name: monthly-crossrule
 on:
-  # MIGRATION schedule:
-  # MIGRATION   - cron: '0 18 8 * *'
+  schedule:
+    - cron: '0 18 8 * *'
   workflow_dispatch:
 permissions:
   contents: read
