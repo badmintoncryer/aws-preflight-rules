@@ -1,0 +1,15 @@
+{"operations":{"InvokeInferenceRouter":0,"InvokeInferenceRouterAsync":6},
+"shapes":[
+{"s":{"InferenceRouterName":1,"RoutingTargetName":1,"ContentType":2,"Accept":2,"InferenceId":3,"PrefixAwareId":3,"CustomAttributes":4,"Body":5},"r":["InferenceRouterName","RoutingTargetName","Body"]},
+{"t":"string","pattern":"^[a-zA-Z0-9](-*[a-zA-Z0-9])*$","min":1,"max":63},
+{"t":"string","pattern":"^\\p{ASCII}*$","max":1024},
+{"t":"string","min":1,"max":64},
+{"t":"string","pattern":"^\\p{ASCII}*$","max":1024},
+{"t":"any"},
+{"s":{"InferenceRouterName":1,"RoutingTargetName":1,"ContentType":2,"Accept":2,"CustomAttributes":4,"InferenceId":3,"InputLocation":7,"S3OutputPathExtension":8,"Filename":9,"RequestTTLSeconds":10,"InvocationTimeoutSeconds":11},"r":["InferenceRouterName","RoutingTargetName","InputLocation"]},
+{"t":"string","pattern":"^(https|s3)://([^/]+)/?(.*)$","min":1,"max":1024},
+{"t":"string","pattern":"^(?!s3:|https:)[a-zA-Z0-9!_.*'()/-]+$","min":1,"max":512},
+{"t":"string","pattern":"^(?!.*\\..*\\.)[a-zA-Z0-9][a-zA-Z0-9-_\\.]*$","min":1,"max":64},
+{"t":"number","min":60,"max":21600},
+{"t":"number","min":1,"max":3600}
+]}

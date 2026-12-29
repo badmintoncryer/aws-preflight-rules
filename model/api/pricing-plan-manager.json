@@ -1,0 +1,17 @@
+{"operations":{"ApprovePaidSubscription":0,"AssociateResourcesToSubscription":4,"CancelSubscription":6,"CancelSubscriptionChange":7,"CreateSubscription":8,"DisassociateResourcesFromSubscription":10,"GetSubscription":11,"ListSubscriptions":12,"UpdateSubscription":13},
+"shapes":[
+{"s":{"arn":1,"ifMatch":2,"clientToken":3},"r":["arn","ifMatch"]},
+{"t":"string","min":1,"max":2048},
+{"t":"string"},
+{"t":"string","min":1,"max":64},
+{"s":{"arn":1,"resourceArns":5,"ifMatch":2,"clientToken":3},"r":["arn","resourceArns","ifMatch"]},
+{"l":2,"min":1,"max":10},
+{"s":{"arn":1,"ifMatch":2,"clientToken":3},"r":["arn","ifMatch"]},
+{"s":{"arn":1,"ifMatch":2,"clientToken":3},"r":["arn","ifMatch"]},
+{"s":{"planFamily":2,"planTier":2,"usageLevel":2,"resourceArns":5,"approvalMode":9,"clientToken":3},"r":["planFamily","planTier","resourceArns"]},
+{"t":"string","enum":["MANUAL","IMMEDIATE"]},
+{"s":{"arn":1,"resourceArns":5,"ifMatch":2,"clientToken":3},"r":["arn","resourceArns","ifMatch"]},
+{"s":{"arn":1},"r":["arn"]},
+{"s":{"nextToken":2}},
+{"s":{"arn":1,"planTier":2,"usageLevel":2,"ifMatch":2,"clientToken":3},"r":["arn","planTier","ifMatch"]}
+]}

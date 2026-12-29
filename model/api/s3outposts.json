@@ -1,0 +1,16 @@
+{"operations":{"CreateEndpoint":0,"DeleteEndpoint":6,"ListEndpoints":8,"ListOutpostsWithS3":11,"ListSharedEndpoints":12},
+"shapes":[
+{"s":{"OutpostId":1,"SubnetId":2,"SecurityGroupId":3,"AccessType":4,"CustomerOwnedIpv4Pool":5},"r":["OutpostId","SubnetId","SecurityGroupId"]},
+{"t":"string","pattern":"^(op-[a-f0-9]{17}|\\d{12}|ec2)$"},
+{"t":"string","pattern":"^subnet-([0-9a-f]{8}|[0-9a-f]{17})$"},
+{"t":"string","pattern":"^sg-([0-9a-f]{8}|[0-9a-f]{17})$"},
+{"t":"string","enum":["Private","CustomerOwnedIp"]},
+{"t":"string","pattern":"^ipv4pool-coip-([0-9a-f]{17})$"},
+{"s":{"EndpointId":7,"OutpostId":1},"r":["EndpointId","OutpostId"]},
+{"t":"string","pattern":"^[a-zA-Z0-9]{19}$"},
+{"s":{"NextToken":9,"MaxResults":10}},
+{"t":"string","min":1,"max":1024},
+{"t":"number","min":0,"max":100},
+{"s":{"NextToken":9,"MaxResults":10}},
+{"s":{"NextToken":9,"MaxResults":10,"OutpostId":1},"r":["OutpostId"]}
+]}

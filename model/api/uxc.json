@@ -1,0 +1,13 @@
+{"operations":{"GetAccountCustomizations":0,"ListServices":1,"UpdateAccountCustomizations":4},
+"shapes":[
+{"s":{}},
+{"s":{"nextToken":2,"maxResults":3}},
+{"t":"string","pattern":"^[-A-Za-z0-9+/_]+=*$","min":32,"max":512},
+{"t":"number","min":1,"max":1000},
+{"s":{"accountColor":5,"visibleServices":6,"visibleRegions":8}},
+{"t":"string","enum":["none","pink","purple","darkBlue","lightBlue","teal","green","yellow","orange","red"]},
+{"l":7,"max":500},
+{"t":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","min":1,"max":64},
+{"l":9,"max":100},
+{"t":"string","pattern":"^[a-z]{2}(-[a-z]{1,10}){1,2}-[1-9]$"}
+]}

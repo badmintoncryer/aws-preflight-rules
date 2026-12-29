@@ -1,0 +1,16 @@
+{"operations":{"GetExport":0,"ListExports":2,"StartDomainExport":6},
+"shapes":[
+{"s":{"exportArn":1},"r":["exportArn"]},
+{"t":"string","min":20,"max":2048},
+{"s":{"domainName":3,"maxResults":4,"nextToken":5}},
+{"t":"string","min":1},
+{"t":"number","min":1},
+{"t":"string","min":1,"max":2048},
+{"s":{"clientToken":7,"domainName":3,"s3Bucket":8,"s3KeyPrefix":9,"s3SseAlgorithm":10,"s3SseKmsKeyId":11,"s3BucketOwner":12},"r":["domainName","s3Bucket"]},
+{"t":"string","min":1},
+{"t":"string","pattern":"^[a-z0-9A-Z]+[\\.\\-\\w]*[a-z0-9A-Z]+$","min":3,"max":255},
+{"t":"string","min":1,"max":850},
+{"t":"string","enum":["AES256","KMS"]},
+{"t":"string","min":1,"max":2048},
+{"t":"string","pattern":"^[0-9]{12}$"}
+]}

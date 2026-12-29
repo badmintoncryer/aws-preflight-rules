@@ -1,0 +1,10 @@
+{"operations":{"InvokeGlobalInferenceGateway":0,"InvokeGlobalInferenceGatewayWithResponseStream":6},
+"shapes":[
+{"s":{"GatewayId":1,"Accept":2,"ContentType":3,"CustomerIdentityToken":4,"Body":5},"r":["GatewayId","ContentType","Body"]},
+{"t":"string","pattern":"^[a-z0-9]+$","min":1,"max":64},
+{"t":"string"},
+{"t":"string","min":1,"max":1024},
+{"t":"string"},
+{"t":"any"},
+{"s":{"GatewayId":1,"Accept":2,"ContentType":3,"CustomerIdentityToken":4,"Body":5},"r":["GatewayId","ContentType","Body"]}
+]}

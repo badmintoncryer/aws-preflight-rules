@@ -1,0 +1,14 @@
+{"operations":{"CompleteRollout":0,"Sample":5,"SampleWithResponseStream":7,"UpdateReward":8},
+"shapes":[
+{"s":{"JobArn":1,"TrajectoryId":2,"Status":3,"ClientToken":4},"r":["JobArn","TrajectoryId"]},
+{"t":"string","pattern":"^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:job/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$","min":1,"max":256},
+{"t":"string","min":1,"max":256},
+{"t":"string","enum":["ready","failed"]},
+{"t":"string"},
+{"s":{"JobArn":1,"TrajectoryId":2,"Body":6},"r":["JobArn","TrajectoryId","Body"]},
+{"t":"any"},
+{"s":{"JobArn":1,"TrajectoryId":2,"Body":6},"r":["JobArn","TrajectoryId","Body"]},
+{"s":{"JobArn":1,"TrajectoryId":2,"Rewards":9,"ClientToken":4},"r":["JobArn","TrajectoryId","Rewards"]},
+{"l":10},
+{"t":"number"}
+]}

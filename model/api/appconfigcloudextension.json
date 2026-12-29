@@ -1,0 +1,11 @@
+{"operations":{"GetConfiguration":0,"GetFlag":3},
+"shapes":[
+{"s":{"application":1,"environment":1,"configuration":2},"r":["application","environment","configuration"]},
+{"t":"string","min":1,"max":64},
+{"t":"string","min":1,"max":128},
+{"s":{"application":1,"environment":1,"configuration":2,"flag":4,"context":5},"r":["application","environment","configuration","flag"]},
+{"t":"string","pattern":"^[a-z][a-zA-Z\\d_-]{0,63}$","min":1,"max":64},
+{"m":[6,7],"max":100},
+{"t":"string","max":1024},
+{"t":"string","max":1024}
+]}

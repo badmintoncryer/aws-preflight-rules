@@ -1,0 +1,11 @@
+{"operations":{"GetEntitlements":0},
+"shapes":[
+{"s":{"ProductCode":1,"Filter":2,"NextToken":6,"MaxResults":7},"r":["ProductCode"]},
+{"t":"string","min":1,"max":255},
+{"m":[3,4]},
+{"t":"string","enum":["CUSTOMER_IDENTIFIER","DIMENSION","CUSTOMER_AWS_ACCOUNT_ID","LICENSE_ARN"]},
+{"l":5,"min":1},
+{"t":"string"},
+{"t":"string","pattern":"^\\S+$"},
+{"t":"number","min":1,"max":25}
+]}

@@ -1,0 +1,12 @@
+{"operations":{"QueryForecast":0,"QueryWhatIfForecast":7},
+"shapes":[
+{"s":{"ForecastArn":1,"StartDate":2,"EndDate":2,"Filters":3,"NextToken":6},"r":["ForecastArn","Filters"]},
+{"t":"string","pattern":"^arn:([a-z\\d-]+):forecast:.*:.*:.+$","min":0,"max":256},
+{"t":"string"},
+{"m":[4,5],"min":1,"max":50},
+{"t":"string","min":0,"max":256},
+{"t":"string","min":0,"max":256},
+{"t":"string","min":1,"max":3000},
+{"s":{"WhatIfForecastArn":8,"StartDate":2,"EndDate":2,"Filters":3,"NextToken":6},"r":["WhatIfForecastArn","Filters"]},
+{"t":"string","pattern":"^arn:([a-z\\d-]+):forecast:.*:.*:.+$","min":0,"max":300}
+]}

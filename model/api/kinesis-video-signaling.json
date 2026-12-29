@@ -1,0 +1,10 @@
+{"operations":{"GetIceServerConfig":0,"SendAlexaOfferToMaster":5},
+"shapes":[
+{"s":{"ChannelARN":1,"ClientId":2,"Service":3,"Username":4},"r":["ChannelARN"]},
+{"t":"string","pattern":"^arn:aws:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+$","min":1,"max":1024},
+{"t":"string","pattern":"^[a-zA-Z0-9_.-]+$","min":1,"max":256},
+{"t":"string","enum":["TURN"]},
+{"t":"string","pattern":"^[a-zA-Z0-9_.-]+$","min":1,"max":256},
+{"s":{"ChannelARN":1,"SenderClientId":2,"MessagePayload":6},"r":["ChannelARN","SenderClientId","MessagePayload"]},
+{"t":"string","pattern":"^[a-zA-Z0-9+/=]+$","min":1,"max":10000}
+]}

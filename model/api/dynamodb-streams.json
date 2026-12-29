@@ -1,0 +1,17 @@
+{"operations":{"DescribeStream":0,"GetRecords":6,"GetShardIterator":8,"ListStreams":12},
+"shapes":[
+{"s":{"StreamArn":1,"Limit":2,"ExclusiveStartShardId":3,"ShardFilter":4},"r":["StreamArn"]},
+{"t":"string","min":37,"max":1024},
+{"t":"number","min":1},
+{"t":"string","min":28,"max":65},
+{"s":{"Type":5,"ShardId":3}},
+{"t":"string","enum":["CHILD_SHARDS"]},
+{"s":{"ShardIterator":7,"Limit":2},"r":["ShardIterator"]},
+{"t":"string","min":1,"max":2048},
+{"s":{"StreamArn":1,"ShardId":3,"ShardIteratorType":9,"SequenceNumber":10,"Timestamp":11},"r":["StreamArn","ShardId","ShardIteratorType"]},
+{"t":"string","enum":["TRIM_HORIZON","LATEST","AT_SEQUENCE_NUMBER","AFTER_SEQUENCE_NUMBER","AT_TIMESTAMP"]},
+{"t":"string","min":21,"max":40},
+{"t":"any"},
+{"s":{"TableName":13,"Limit":2,"ExclusiveStartStreamArn":1}},
+{"t":"string","pattern":"^[a-zA-Z0-9_.-]+$","min":3,"max":255}
+]}

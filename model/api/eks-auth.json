@@ -1,0 +1,7 @@
+{"operations":{"AssumeRoleForPodIdentity":0},
+"shapes":[
+{"s":{"clusterName":1,"token":2,"eksNodeName":3,"instanceId":3,"zone":3},"r":["clusterName","token"]},
+{"t":"string","pattern":"^[0-9A-Za-z][A-Za-z0-9\\-_]*$","min":1,"max":100},
+{"t":"string","pattern":"^[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+$","min":1},
+{"t":"string"}
+]}

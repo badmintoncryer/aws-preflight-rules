@@ -1,0 +1,12 @@
+{"operations":{"GetRoleCredentials":0,"ListAccountRoles":4,"ListAccounts":7,"Logout":8},
+"shapes":[
+{"s":{"roleName":1,"accountId":2,"accessToken":3},"r":["roleName","accountId","accessToken"]},
+{"t":"string"},
+{"t":"string"},
+{"t":"string"},
+{"s":{"nextToken":5,"maxResults":6,"accessToken":3,"accountId":2},"r":["accessToken","accountId"]},
+{"t":"string"},
+{"t":"number","min":1,"max":100},
+{"s":{"nextToken":5,"maxResults":6,"accessToken":3},"r":["accessToken"]},
+{"s":{"accessToken":3},"r":["accessToken"]}
+]}

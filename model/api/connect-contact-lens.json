@@ -1,0 +1,17 @@
+{"operations":{"ListRealtimeContactAnalysisSegments":0},
+"shapes":[
+{"s":{"InstanceId":1,"ContactId":2,"MaxResults":3,"NextToken":4,"ListFilter":5},"r":["InstanceId","ContactId"]},
+{"t":"string","pattern":"\\S","min":1,"max":256},
+{"t":"string","pattern":"\\S","min":1,"max":256},
+{"t":"number","min":1,"max":100},
+{"t":"string","pattern":"\\S","min":1,"max":131070},
+{"s":{"CategoriesAttributeFilter":6}},
+{"s":{"OrConditions":7,"AndCondition":8,"TagCondition":10}},
+{"l":8,"min":0,"max":25},
+{"s":{"TagConditions":9}},
+{"l":10,"min":0,"max":25},
+{"s":{"TagKey":11,"TagValue":12,"ComparisonType":13}},
+{"t":"string","min":1,"max":128},
+{"t":"string","min":0,"max":256},
+{"t":"string","enum":["EQUALS","NOT_EQUALS"]}
+]}

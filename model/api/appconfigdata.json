@@ -1,0 +1,8 @@
+{"operations":{"GetLatestConfiguration":0,"StartConfigurationSession":2},
+"shapes":[
+{"s":{"ConfigurationToken":1},"r":["ConfigurationToken"]},
+{"t":"string","pattern":"^\\S{1,8192}$"},
+{"s":{"ApplicationIdentifier":3,"EnvironmentIdentifier":3,"ConfigurationProfileIdentifier":3,"RequiredMinimumPollIntervalInSeconds":4},"r":["ApplicationIdentifier","EnvironmentIdentifier","ConfigurationProfileIdentifier"]},
+{"t":"string","min":1,"max":128},
+{"t":"number","min":15,"max":86400}
+]}

@@ -1,0 +1,10 @@
+{"operations":{"PutAuditEvents":0},
+"shapes":[
+{"s":{"auditEvents":1,"channelArn":5,"externalId":6},"r":["auditEvents","channelArn"]},
+{"l":2,"min":1,"max":100},
+{"s":{"id":3,"eventData":4,"eventDataChecksum":4},"r":["id","eventData"]},
+{"t":"string","pattern":"^[-_A-Za-z0-9]+$","min":1,"max":128},
+{"t":"string"},
+{"t":"string","pattern":"^arn:.*$"},
+{"t":"string","pattern":"^[\\w+=,.@:\\/-]*$","min":2,"max":1224}
+]}

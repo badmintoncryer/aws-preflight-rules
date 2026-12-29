@@ -1,0 +1,11 @@
+{"operations":{"GetMedia":0},
+"shapes":[
+{"s":{"StreamName":1,"StreamARN":2,"StartSelector":3},"r":["StartSelector"]},
+{"t":"string","pattern":"^[a-zA-Z0-9_.-]+$","min":1,"max":256},
+{"t":"string","pattern":"^arn:aws:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+$","min":1,"max":1024},
+{"s":{"StartSelectorType":4,"AfterFragmentNumber":5,"StartTimestamp":6,"ContinuationToken":7},"r":["StartSelectorType"]},
+{"t":"string","enum":["FRAGMENT_NUMBER","SERVER_TIMESTAMP","PRODUCER_TIMESTAMP","NOW","EARLIEST","CONTINUATION_TOKEN"]},
+{"t":"string","pattern":"^[0-9]+$","min":1,"max":128},
+{"t":"any"},
+{"t":"string","pattern":"^[a-zA-Z0-9_\\.\\-]+$","min":1,"max":128}
+]}

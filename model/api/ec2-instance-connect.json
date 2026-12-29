@@ -1,0 +1,10 @@
+{"operations":{"SendSSHPublicKey":0,"SendSerialConsoleSSHPublicKey":5},
+"shapes":[
+{"s":{"InstanceId":1,"InstanceOSUser":2,"SSHPublicKey":3,"AvailabilityZone":4},"r":["InstanceId","InstanceOSUser","SSHPublicKey"]},
+{"t":"string","pattern":"^i-[a-f0-9]+$","min":10,"max":32},
+{"t":"string","min":1,"max":32},
+{"t":"string","min":80,"max":4096},
+{"t":"string","pattern":"^(\\w+-){2,3}\\d+\\w+$","min":6,"max":32},
+{"s":{"InstanceId":1,"SerialPort":6,"SSHPublicKey":3},"r":["InstanceId","SSHPublicKey"]},
+{"t":"number","min":0,"max":0}
+]}
