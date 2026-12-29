@@ -192,7 +192,7 @@
 {"l":190},
 {"s":{"Name":191,"Value":192},"r":["Name","Value"]},
 {"t":"string","pattern":"^[a-zA-Z0-9-/. _]*$","min":1,"max":255},
-{"t":"string","pattern":"^[a-zA-Z0-9_]*$","min":1,"max":255},
+{"t":"string","pattern":"^[a-zA-Z0-9_ ;,.=\\-\\[\\]\"]*$","min":1,"max":255},
 {"s":{"TrustId":70,"SelectiveAuth":62},"r":["TrustId"]},
 {"s":{"TrustId":70},"r":["TrustId"]}
 ]}

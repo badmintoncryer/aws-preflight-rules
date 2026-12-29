@@ -51,7 +51,11 @@ inputs with it that no rule looks at, such as the calls of a custom resource in 
 - **pattern** has to be found in the value. Patterns that AWS matches against the whole value got `^` and `$` here.
 - **enum** is the list of that day. AWS adds values, so one that is missing is not proof of an error.
 
-Some limits in the models are not what AWS does. [api-wrong.yaml](api-wrong.yaml) names them, with the reason, and they are left out. Two checks find them:
+Some limits in the models are not what AWS does. [api-wrong.yaml](api-wrong.yaml) names them, with the reason, and they are left out, or replaced
+by the pattern that AWS itself names when it turns a value down. Two checks find them:
 
 - `npm run api -- --update`, which makes the files again after changing the commit, tries every example input in the models (about 3,500).
 - `test/api.test.ts` tries the values of all pass templates, which AWS has created.
+
+Other limits are missing from the models, mostly for EC2, RDS, ElastiCache and other services with an old API. [api-more.yaml](api-more.yaml) adds
+them. Each one was tried on AWS, so the schema of CloudFormation or a page of the documentation alone is not enough: some of those limits are not kept.

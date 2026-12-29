@@ -27,7 +27,7 @@
 {"t":"string","enum":["CSV"]},
 {"s":{"ReportS3Configuration":26}},
 {"s":{"BucketName":17,"ObjectKeyPrefix":27,"EncryptionOption":28,"KmsKeyId":29},"r":["BucketName"]},
-{"t":"string","pattern":"^[a-zA-Z0-9|!\\-_*'\\(\\)]([a-zA-Z0-9]|[!\\-_*'\\(\\)\\/.])+$","min":1,"max":928},
+{"t":"string","pattern":"^[a-zA-Z0-9|!\\-_*'\\(\\)=]([a-zA-Z0-9]|[!\\-_*'\\(\\)\\/.=])+$","min":1,"max":928},
 {"t":"string","enum":["SSE_S3","SSE_KMS"]},
 {"t":"string","min":1,"max":2048},
 {"t":"string","pattern":"^[a-zA-Z0-9_.-]+$"},

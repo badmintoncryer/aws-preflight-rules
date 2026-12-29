@@ -1,7 +1,7 @@
 {"operations":{"CreateGroup":0,"CreateGroupMembership":4,"CreateUser":7,"DeleteGroup":24,"DeleteGroupMembership":26,"DeleteUser":27,"DescribeGroup":28,"DescribeGroupMembership":29,"DescribeIdentityStore":30,"DescribeUser":31,"GetGroupId":33,"GetGroupMembershipId":40,"GetUserId":41,"IsMemberInGroups":42,"ListGroupMemberships":44,"ListGroupMembershipsForMember":47,"ListGroups":48,"ListIdentityStores":51,"ListUsers":52,"UpdateGroup":53,"UpdateIdentityStore":56,"UpdateUser":62},
 "shapes":[
 {"s":{"IdentityStoreId":1,"DisplayName":2,"Description":3},"r":["IdentityStoreId"]},
-{"t":"string","pattern":"^(arn:aws[a-z-]*:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$","min":1,"max":93},
+{"t":"string","pattern":"^(arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$","min":1,"max":93},
 {"t":"string","pattern":"^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  　]+$","min":1,"max":1024},
 {"t":"string","pattern":"^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  　]+$","min":1,"max":1024},
 {"s":{"IdentityStoreId":1,"GroupId":5,"MemberId":6},"r":["IdentityStoreId","GroupId","MemberId"]},

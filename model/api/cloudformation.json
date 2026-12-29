@@ -112,7 +112,7 @@
 {"s":{"StackName":19,"TemplateBody":28,"TemplateURL":29}},
 {"s":{"StackSetName":85,"Description":54,"TemplateBody":28,"TemplateURL":29,"StackId":111,"Parameters":31,"Capabilities":36,"Tags":48,"AdministrationRoleARN":23,"ExecutionRoleName":112,"PermissionModel":113,"AutoDeployment":114,"CallAs":102,"ClientRequestToken":20,"ManagedExecution":119,"ExecutionRoleTemplateBody":28,"ExecutionRoleTemplateUrl":29,"StackSetOutputBucket":121},"r":["StackSetName"]},
 {"t":"string"},
-{"t":"string","pattern":"^[a-zA-Z_0-9+=,.@-]+$","min":1,"max":64},
+{"t":"string","pattern":"^(([\\w+=,.@-]+)|(\\u002F[\\w+=,.@-]+)|((?:\\u002F)?[\\u0021-\\u007F]+\\u002F[\\w+=,.@-]+))$"},
 {"t":"string","enum":["SERVICE_MANAGED","SELF_MANAGED"]},
 {"s":{"Enabled":115,"RetainStacksOnAccountRemoval":116,"DependsOn":117}},
 {"t":"boolean"},

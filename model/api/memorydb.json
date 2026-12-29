@@ -1,4 +1,4 @@
-{"operations":{"BatchUpdateCluster":0,"CopySnapshot":4,"CreateACL":9,"CreateCluster":12,"CreateMultiRegionCluster":20,"CreateParameterGroup":21,"CreateSnapshot":22,"CreateSubnetGroup":23,"CreateUser":25,"DeleteACL":30,"DeleteCluster":31,"DeleteMultiRegionCluster":32,"DeleteParameterGroup":33,"DeleteSnapshot":34,"DeleteSubnetGroup":35,"DeleteUser":36,"DescribeACLs":37,"DescribeClusters":38,"DescribeEngineVersions":39,"DescribeEvents":41,"DescribeMultiRegionClusters":44,"DescribeMultiRegionParameterGroups":45,"DescribeMultiRegionParameters":46,"DescribeParameterGroups":47,"DescribeParameters":48,"DescribeReservedNodes":49,"DescribeReservedNodesOfferings":50,"DescribeServiceUpdates":51,"DescribeSnapshots":54,"DescribeSubnetGroups":55,"DescribeUsers":56,"FailoverShard":62,"ListAllowedMultiRegionClusterUpdates":63,"ListAllowedNodeTypeUpdates":64,"ListTags":65,"PurchaseReservedNodesOffering":66,"ResetParameterGroup":67,"TagResource":69,"UntagResource":70,"UpdateACL":72,"UpdateCluster":73,"UpdateMultiRegionCluster":77,"UpdateParameterGroup":79,"UpdateSubnetGroup":82,"UpdateUser":83},
+{"operations":{"BatchUpdateCluster":0,"CopySnapshot":4,"CreateACL":9,"CreateCluster":12,"CreateMultiRegionCluster":20,"CreateParameterGroup":84,"CreateSnapshot":22,"CreateSubnetGroup":86,"CreateUser":25,"DeleteACL":30,"DeleteCluster":31,"DeleteMultiRegionCluster":32,"DeleteParameterGroup":33,"DeleteSnapshot":34,"DeleteSubnetGroup":35,"DeleteUser":36,"DescribeACLs":37,"DescribeClusters":38,"DescribeEngineVersions":39,"DescribeEvents":41,"DescribeMultiRegionClusters":44,"DescribeMultiRegionParameterGroups":45,"DescribeMultiRegionParameters":46,"DescribeParameterGroups":47,"DescribeParameters":48,"DescribeReservedNodes":49,"DescribeReservedNodesOfferings":50,"DescribeServiceUpdates":51,"DescribeSnapshots":54,"DescribeSubnetGroups":55,"DescribeUsers":56,"FailoverShard":62,"ListAllowedMultiRegionClusterUpdates":63,"ListAllowedNodeTypeUpdates":64,"ListTags":65,"PurchaseReservedNodesOffering":66,"ResetParameterGroup":67,"TagResource":69,"UntagResource":70,"UpdateACL":72,"UpdateCluster":73,"UpdateMultiRegionCluster":77,"UpdateParameterGroup":79,"UpdateSubnetGroup":82,"UpdateUser":83},
 "shapes":[
 {"s":{"ClusterNames":1,"ServiceUpdate":3},"r":["ClusterNames"]},
 {"l":2,"min":0,"max":20},
@@ -83,5 +83,9 @@
 {"l":81},
 {"s":{"ParameterName":2,"ParameterValue":2}},
 {"s":{"SubnetGroupName":2,"Description":2,"SubnetIds":24},"r":["SubnetGroupName"]},
-{"s":{"UserName":11,"AuthenticationMode":26,"AccessString":29},"r":["UserName"]}
+{"s":{"UserName":11,"AuthenticationMode":26,"AccessString":29},"r":["UserName"]},
+{"s":{"ParameterGroupName":2,"Family":2,"Description":85,"Tags":7},"r":["ParameterGroupName","Family"]},
+{"t":"string","max":255,"pattern":"^[\\t\\n\\r\\u0020-\\u00FF]*$"},
+{"s":{"SubnetGroupName":2,"Description":87,"SubnetIds":24,"Tags":7},"r":["SubnetGroupName","SubnetIds"]},
+{"t":"string","max":255,"pattern":"^[\\t\\n\\r\\u0020-;=?-\\u00FF]*$"}
 ]}

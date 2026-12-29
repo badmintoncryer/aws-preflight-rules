@@ -1,8 +1,69 @@
 # Limits in aws/api-models-aws that AWS itself does not keep to. npm run api -- --update leaves them out of model/api.
-# service#Shape: which of min, max and pattern is wrong, and how we know
+# service#Shape: which of min, max and pattern is wrong, and how we know. pattern: is the one to use in its place.
+# AWS names the pattern that it uses when it turns a value down. Those below take more than the one in the model.
 bedrock-agent#PromptVariantList:
   drop: [max]
   why: The model says 1. Prompts with two variants deployed on 2026-09-06 (rules/bedrock/pf-bedrock-prompt-variant-name-unique)
 cognito-identity-provider#DomainType:
   drop: [pattern]
   why: The pattern is for a prefix. A custom domain has dots (rules/cognito/pf-cognito-custom-domain-fqdn wants them)
+cognito-identity-provider#PasswordType:
+  drop: [pattern]
+  why: The model wants no spaces. AdminCreateUser took "Ab 12345!" as TemporaryPassword on 2026-12-29
+bedrock-agent#ModelIdentifier:
+  pattern: '^(arn:aws(-cn|-us-gov|-eusc|-iso(-[b-f])?)?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?$'
+  why: The answer of AWS to CreateAgent (2026-12-29)
+bedrock-agent#PromptModelIdentifier:
+  pattern: '^(arn:aws(-cn|-us-gov|-eusc|-iso(-[b-f])?)?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9][a-zA-Z0-9_+=,@.:-]*)(/[a-z0-9]{1,12})?$'
+  why: The answer of AWS to CreatePrompt (2026-12-29)
+bedrock-agent#S3BucketUri:
+  drop: [min, max]
+  pattern: '^s3://.{1,2043}$'
+  why: The answer of AWS to CreateDataSource (2026-12-29)
+bedrock-agentcore-control#RuntimeContainerUri:
+  pattern: '^(([0-9]{12})\.dkr\.ecr\.([a-z0-9-]+)\.([a-z0-9-]+(?:\.[a-z0-9-]+)+)|public\.ecr\.aws)/((?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*)(?::([^:@]{1,300}))?(?:@(.+))?$'
+  why: The answer of AWS to CreateAgentRuntime (2026-12-29)
+bedrock#InferenceProfileModelSourceArn:
+  pattern: '^arn:aws(-[^:]+)?:bedrock:(|[0-9a-z-]{0,20}):(|[0-9]{12}):(inference-profile|foundation-model)/[a-zA-Z0-9_+=,@.:-]+$'
+  why: The answer of AWS to CreateInferenceProfile (2026-12-29)
+bedrock#InferenceProfileName:
+  pattern: '^([0-9a-zA-Z][ _+=,@.:-]?)+$'
+  why: The answer of AWS to CreateInferenceProfile (2026-12-29)
+cloudformation#ExecutionRoleName:
+  drop: [min, max]
+  pattern: '^(([\w+=,.@-]+)|(\u002F[\w+=,.@-]+)|((?:\u002F)?[\u0021-\u007F]+\u002F[\w+=,.@-]+))$'
+  why: The answer of AWS to CreateStackSet. A path makes it longer than 64, and 65 characters were not turned down (2026-12-29)
+cognito-identity-provider#ClientNameType:
+  pattern: '^[\w\s+=,.@()-]+$'
+  why: The answer of AWS to CreateUserPoolClient. Parentheses are fine (2026-12-29)
+datazone#UserIdentifier:
+  pattern: '(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|^[a-zA-Z_0-9+=,.@-]+$|^arn:aws[^:]*:iam::\d{12}:.+$)'
+  why: The answer of AWS to AddPolicyGrant (2026-12-29)
+directory-service#DirectoryConfigurationSettingValue:
+  pattern: '^[a-zA-Z0-9_ ;,.=\-\[\]"]*$'
+  why: The answer of AWS to UpdateSettings (2026-12-29)
+fsx#IpAddressRange:
+  drop: [max]
+  pattern: '^[^\u0000\u0085\u2028\u2029\r\n]{9,18}$'
+  why: The answer of AWS to CreateFileSystemFromBackup. A range such as 198.19.255.0/24 has 15, and 255.255.255.255/32 has 18 (2026-12-29)
+identitystore#IdentityStoreId:
+  pattern: '^(arn:aws(-[a-z]{1,5}){0,3}:identitystore::\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$'
+  why: The answer of AWS to CreateGroup (2026-12-29)
+lex-models-v2#KendraIndexArn:
+  pattern: '^arn:aws[a-zA-Z-]*:kendra:[a-z]+-[a-z]+-[0-9]:[0-9]{12}:index\/[a-zA-Z0-9][a-zA-Z0-9_-]*$'
+  why: The answer of AWS to CreateIntent (2026-12-29)
+resource-groups#GroupConfigurationParameterValue:
+  pattern: '^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$'
+  why: The answer of AWS to CreateGroup (2026-12-29)
+ssm#TargetKey:
+  pattern: '^[\p{L}\p{Z}\p{N}_.:/=+\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$'
+  why: The answer of AWS to RegisterTaskWithMaintenanceWindow (2026-12-29)
+timestream-write#S3ObjectKeyPrefix:
+  pattern: '^[a-zA-Z0-9|!\-_*''\(\)=]([a-zA-Z0-9]|[!\-_*''\(\)\/.=])+$'
+  why: The answer of AWS to CreateTable (2026-12-29)
+wafv2#LabelName:
+  pattern: '^[0-9A-Za-z_\-:.]+$'
+  why: The answer of AWS to UpdateWebACL (2026-12-29)
+wafv2#LabelNamespace:
+  pattern: '^[0-9A-Za-z_\-:.]+:$'
+  why: The answer of AWS to UpdateWebACL (2026-12-29)

@@ -136,7 +136,7 @@
 {"t":"string","enum":["NO_CACHE","USER_PROVISIONED","PROPORTIONAL_TO_THROUGHPUT_CAPACITY"]},
 {"s":{"AutomaticBackupRetentionDays":109,"DailyAutomaticBackupStartTime":108,"DeploymentType":135,"EndpointIpAddressRange":136,"FsxAdminPassword":137,"DiskIopsConfiguration":113,"PreferredSubnetId":78,"RouteTableIds":138,"ThroughputCapacity":107,"WeeklyMaintenanceStartTime":85,"HAPairs":140,"ThroughputCapacityPerHAPair":141,"EndpointIpv6AddressRange":142},"r":["DeploymentType"]},
 {"t":"string","enum":["MULTI_AZ_1","SINGLE_AZ_1","SINGLE_AZ_2","MULTI_AZ_2","SINGLE_AZ_3","MULTI_AZ_3"]},
-{"t":"string","pattern":"^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{9,17}$","min":9,"max":17},
+{"t":"string","pattern":"^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{9,18}$","min":9},
 {"t":"string","pattern":"^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{8,50}$","min":8,"max":50},
 {"l":139,"min":0,"max":50},
 {"t":"string","pattern":"^(rtb-[0-9a-f]{8,})$","min":12,"max":21},

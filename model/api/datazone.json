@@ -30,7 +30,7 @@
 {"t":"string","enum":["DOMAIN_UNIT"]},
 {"s":{"user":29,"group":31}},
 {"s":{"userIdentifier":30},"r":["userIdentifier"]},
-{"t":"string","pattern":"^(?:(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|^[a-zA-Z_0-9+=,.@-]+$|^arn:aws:iam::\\d{12}:.+$))$"},
+{"t":"string","pattern":"(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|^[a-zA-Z_0-9+=,.@-]+$|^arn:aws[^:]*:iam::\\d{12}:.+$)"},
 {"s":{"groupIdentifier":32},"r":["groupIdentifier"]},
 {"t":"string","pattern":"^(?:(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  ]+))$"},
 {"s":{"domainIdentifier":1,"entityType":34,"entityIdentifier":9,"policyType":35,"principal":36,"detail":52,"clientToken":12},"r":["domainIdentifier","entityType","entityIdentifier","policyType","principal","detail"]},
