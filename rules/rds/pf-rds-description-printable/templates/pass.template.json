@@ -3,7 +3,7 @@
     "G": {
       "Type": "AWS::RDS::DBParameterGroup",
       "Properties": {
-        "Description": "probe parameter group",
+        "Description": "probe parameter group (d\u00e9mo)",
         "Family": "postgres16"
       }
     }
