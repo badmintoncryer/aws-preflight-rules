@@ -140,7 +140,7 @@
 {"s":{"TableArn":22,"ExportTime":138,"ClientToken":139,"S3Bucket":140,"S3BucketOwner":141,"S3Prefix":142,"S3SseAlgorithm":143,"S3SseKmsKeyId":144,"ExportFormat":145,"ExportType":146,"IncrementalExportSpecification":147,"FilterSpecification":151},"r":["TableArn","S3Bucket"]},
 {"t":"any"},
 {"t":"string","pattern":"^[^\\$]+$"},
-{"t":"string","pattern":"^[a-z0-9A-Z]+[\\.\\-\\w]*[a-z0-9A-Z]+$","min":0,"max":255},
+{"t":"string","min":0,"max":255},
 {"t":"string","pattern":"^[0-9]{12}$"},
 {"t":"string","min":0,"max":1024},
 {"t":"string","enum":["AES256","KMS"]},

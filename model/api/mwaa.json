@@ -13,7 +13,7 @@
 {"t":"string","pattern":"^sg-[a-zA-Z0-9\\-._]+$","min":1,"max":1024},
 {"t":"string","min":0,"max":1024},
 {"m":[13,14]},
-{"t":"string","pattern":"^[a-z]+([a-z0-9._]*[a-z0-9_]+)?$","min":1,"max":64},
+{"t":"string","min":1,"max":64},
 {"t":"string","pattern":"^[ -~]+$","min":1,"max":65536},
 {"t":"string","min":1,"max":1024},
 {"t":"number","min":1},

@@ -43,7 +43,7 @@
 {"t":"string","enum":["USD","EUR"]},
 {"s":{"userIdentifier":42,"sessionUri":45},"r":["userIdentifier","sessionUri"]},
 {"s":{"userToken":43,"userId":44}},
-{"t":"string","pattern":"^[A-Za-z0-9-_=]+.[A-Za-z0-9-_=]+.[A-Za-z0-9-_=]+$","min":1,"max":131072},
+{"t":"string","min":1,"max":131072},
 {"t":"string","min":1,"max":128},
 {"t":"string","pattern":"^urn:ietf:params:oauth:request_uri:[a-zA-Z0-9-._~]+$","min":1,"max":1024},
 {"s":{"name":47,"description":48,"gatewayArn":49,"variants":50,"gatewayFilter":60,"evaluationConfig":63,"roleArn":67,"enableOnCreate":68,"clientToken":6,"tags":69},"r":["name","gatewayArn","variants","evaluationConfig","roleArn"]},

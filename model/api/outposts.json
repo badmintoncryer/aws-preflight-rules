@@ -120,7 +120,7 @@
 {"l":118},
 {"t":"string","enum":["EBS","S3"]},
 {"l":120},
-{"t":"string","pattern":"^[a-z0-9]+[a-z0-9-]*[a-z0-9]+$","min":1,"max":10},
+{"t":"string","min":1,"max":10},
 {"s":{"OutpostGenerationFilter":122,"MaxResults":84,"NextToken":83}},
 {"t":"string","enum":["GENERATION_2","GENERATION_1"]},
 {"s":{"OutpostIdentifierFilter":2,"NextToken":83,"MaxResults":84}},

@@ -23,7 +23,7 @@
 {"t":"string","min":1,"max":1024},
 {"l":19,"min":1,"max":25},
 {"s":{"eventAttributionSource":23},"r":["eventAttributionSource"]},
-{"t":"string","pattern":"^[\\x20-\\x7E]*[\\x21-\\x7E]+[\\x20-\\x7E]*$","min":0,"max":1024},
+{"t":"string","min":0,"max":1024},
 {"s":{"datasetArn":11,"items":25},"r":["datasetArn","items"]},
 {"l":26,"min":1,"max":10},
 {"s":{"itemId":1,"properties":27},"r":["itemId"]},

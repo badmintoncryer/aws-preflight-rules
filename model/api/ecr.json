@@ -122,7 +122,7 @@
 {"t":"string","enum":["SCAN_ON_PUSH","CONTINUOUS_SCAN","MANUAL"]},
 {"l":121,"min":0,"max":100},
 {"s":{"filter":122,"filterType":123},"r":["filter","filterType"]},
-{"t":"string","pattern":"^[a-z0-9*](?:[._\\-/a-z0-9*]?[a-z0-9*]+)*$","min":1,"max":255},
+{"t":"string","min":1,"max":255},
 {"t":"string","enum":["WILDCARD"]},
 {"s":{"replicationConfiguration":125},"r":["replicationConfiguration"]},
 {"s":{"rules":126},"r":["rules"]},

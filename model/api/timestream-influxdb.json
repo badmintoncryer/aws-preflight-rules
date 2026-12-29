@@ -35,7 +35,7 @@
 {"t":"string","enum":["AUTOMATIC","NO_FAILOVER"]},
 {"s":{"s3Configuration":34},"r":["s3Configuration"]},
 {"s":{"bucketName":35,"enabled":19},"r":["bucketName","enabled"]},
-{"t":"string","pattern":"^[0-9a-z]+[0-9a-z\\.\\-]*[0-9a-z]+$","min":3,"max":63},
+{"t":"string","min":3,"max":63},
 {"s":{"timezone":37,"preferredMaintenanceWindow":38},"r":["timezone","preferredMaintenanceWindow"]},
 {"t":"string","pattern":"^(UTC|[A-Za-z_]+/[A-Za-z0-9_]+(/[A-Za-z0-9_]+)?)$","min":1,"max":64},
 {"t":"string","pattern":"^$|^(Mon|Tue|Wed|Thu|Fri|Sat|Sun):([01]\\d|2[0-3]):[0-5]\\d-(Mon|Tue|Wed|Thu|Fri|Sat|Sun):([01]\\d|2[0-3]):[0-5]\\d$","min":0,"max":19},

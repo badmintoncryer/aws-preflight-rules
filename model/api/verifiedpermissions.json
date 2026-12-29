@@ -38,7 +38,7 @@
 {"s":{"contextMap":36,"cedarJson":29}},
 {"m":[13,14]},
 {"s":{"policyStoreId":3,"identityToken":38,"accessToken":38,"entities":6,"requests":39},"r":["policyStoreId","requests"]},
-{"t":"string","pattern":"^[A-Za-z0-9-_=]+.[A-Za-z0-9-_=]+.[A-Za-z0-9-_=]+$","min":1,"max":131072},
+{"t":"string","min":1,"max":131072},
 {"l":40,"min":1},
 {"s":{"action":32,"resource":9,"context":35}},
 {"s":{"clientToken":42,"policyStoreId":3,"configuration":43,"principalEntityType":60},"r":["policyStoreId","configuration"]},

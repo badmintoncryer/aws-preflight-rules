@@ -33,7 +33,7 @@
 {"s":{"Key":1,"Value":1}},
 {"l":1},
 {"t":"string","enum":["enabled","disabled","auto"]},
-{"t":"string","pattern":"^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$","min":1,"max":64},
+{"t":"string","min":1,"max":64},
 {"s":{"IdentityFederation":35,"SystemRolesFederation":37}},
 {"s":{"Mode":36,"Inherited":8}},
 {"t":"string","enum":["DEFAULT","FEDERATED","FEDERATED_WITH_GROUPS"]},

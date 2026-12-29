@@ -134,7 +134,7 @@
 {"t":"string","enum":["workgroup","account"]},
 {"s":{"namespaceName":18,"lakehouseRegistration":133,"catalogName":134,"lakehouseIdcRegistration":135,"lakehouseIdcApplicationArn":1,"dryRun":25},"r":["namespaceName"]},
 {"t":"string","enum":["Register","Deregister"]},
-{"t":"string","pattern":"^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$","min":1,"max":64},
+{"t":"string","min":1,"max":64},
 {"t":"string","enum":["Associate","Disassociate"]},
 {"s":{"namespaceName":18,"adminUserPassword":20,"adminUsername":19,"kmsKeyId":1,"defaultIamRoleArn":1,"iamRoles":21,"logExports":23,"manageAdminPassword":25,"adminPasswordSecretKmsKeyId":26,"logDestinationType":127,"s3TableAction":128,"s3TableNames":129,"s3TableKmsKeyId":26,"s3TableGranularity":137,"identityConfiguration":28},"r":["namespaceName"]},
 {"t":"string","enum":["namespace","account"]},

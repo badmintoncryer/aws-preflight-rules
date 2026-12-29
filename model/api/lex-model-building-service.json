@@ -91,7 +91,7 @@
 {"s":{"name":4,"description":59,"slots":89,"sampleUtterances":102,"confirmationPrompt":64,"rejectionStatement":72,"followUpPrompt":103,"conclusionStatement":72,"dialogCodeHook":104,"fulfillmentActivity":107,"parentIntentSignature":31,"checksum":2,"createVersion":62,"kendraConfiguration":109,"inputContexts":113,"outputContexts":116},"r":["name"]},
 {"l":90,"min":0,"max":100},
 {"s":{"name":91,"description":59,"slotConstraint":92,"slotType":93,"slotTypeVersion":41,"valueElicitationPrompt":64,"priority":94,"sampleUtterances":95,"responseCard":71,"obfuscationSetting":97,"defaultValueSpec":98},"r":["name","slotConstraint"]},
-{"t":"string","pattern":"^([A-Za-z](-|_|.)?)+$","min":1,"max":100},
+{"t":"string","min":1,"max":100},
 {"t":"string","enum":["Required","Optional"]},
 {"t":"string","pattern":"^((AMAZON\\.)_?|[A-Za-z]_?)+$","min":1,"max":100},
 {"t":"number","min":0,"max":100},

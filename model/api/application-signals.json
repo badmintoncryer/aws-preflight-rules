@@ -55,7 +55,7 @@
 {"s":{"KeyAttributes":53,"OperationName":56,"MetricType":57,"MetricName":58,"Statistic":59,"PeriodSeconds":60,"MetricSource":61,"MetricDataQueries":62,"DependencyConfig":79,"CompositeSliConfig":80}},
 {"m":[54,55],"min":1,"max":4},
 {"t":"string","pattern":"^[a-zA-Z]{1,50}$"},
-{"t":"string","pattern":"^[ -~]*[!-~]+[ -~]*$","min":1,"max":1024},
+{"t":"string","min":1,"max":1024},
 {"t":"string","min":1,"max":255},
 {"t":"string","enum":["LATENCY","AVAILABILITY"]},
 {"t":"string","min":1,"max":255},

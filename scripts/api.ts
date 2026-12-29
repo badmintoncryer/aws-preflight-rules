@@ -11,6 +11,7 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import * as vm from 'vm';
 import * as YAML from 'yaml';
 
 const ROOT = path.join(__dirname, '..');
@@ -57,19 +58,30 @@ const PLAIN: Record<string, ApiShape['t']> = {
   boolean: 'boolean',
 };
 
+const PROBES = ['a', 'A', '0', 'a-', 'a.', 'a/', 'a:', '-', ' ', 'a ', '_', 'a,', 'a+', '1.', 'a1']
+  .flatMap((c) => [28, 2000].map((n) => `${c.repeat(n).slice(0, n)}\u0001`));
+/** JavaScript goes back and tries again, so a pattern such as ^([a-z]+)*$ may not end on a long value that does not match */
+function endless(re: RegExp): boolean {
+  try {
+    vm.runInNewContext('for (const p of probes) re.test(p)', { re, probes: PROBES }, { timeout: 600 });
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 /**
  * AWS matches most patterns against the whole value, although they have no ^ and $: "my group" is turned down for [0-9a-zA-Z-_.]+.
  * A pattern without a repeat, such as \S or \{####\}, stands for something that has to be in the value,
  * and so does one with only one end marked, such as ^arn:. The examples in the models show it (see problemsInExamples).
- * Left out: a pattern that JavaScript cannot read, and one that was escaped twice (\\d for \d) or written with slashes around it.
+ * Left out: a pattern that JavaScript cannot read or that takes it too long, and one that was escaped twice (\\d for \d) or written with slashes around it.
  * Those turn down what AWS takes.
  */
 export function patternOf(p: string): string | undefined {
   if (/^\/\^.*\$\/$/s.test(p) || [...p.matchAll(/\\(.)(.?)/gsu)].some(([, c, next]) => c === '\\' && /[pPdDsSwW+]/.test(next))) return undefined;
   const out = /^\^|\$$/.test(p) || !/[*+{]/.test(p.replace(/\\./g, '')) ? p : `^(?:${p})$`;
   try {
-    new RegExp(out, 'su');
-    return out;
+    return endless(new RegExp(out, 'su')) ? undefined : out;
   } catch {
     return undefined;
   }

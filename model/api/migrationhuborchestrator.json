@@ -29,7 +29,7 @@
 {"t":"string","enum":["MANUAL","AUTOMATED"]},
 {"t":"string","pattern":"^[-a-zA-Z0-9_.+, ]*$","min":0,"max":500},
 {"s":{"scriptLocationS3Bucket":29,"scriptLocationS3Key":30,"command":32,"runEnvironment":34,"targetType":35}},
-{"t":"string","pattern":"^[0-9a-z]+[0-9a-z\\.\\-]*[0-9a-z]+$","min":0,"max":63},
+{"t":"string","min":0,"max":63},
 {"s":{"linux":31,"windows":31}},
 {"t":"string","min":0,"max":1024},
 {"s":{"linux":33,"windows":33}},
