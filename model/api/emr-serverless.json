@@ -44,7 +44,7 @@
 {"t":"string","pattern":"^.*\\S.*$","min":0,"max":1024},
 {"s":{"s3MonitoringConfiguration":43,"managedPersistenceMonitoringConfiguration":46,"cloudWatchLoggingConfiguration":47,"prometheusMonitoringConfiguration":53}},
 {"s":{"logUri":44,"encryptionKeyArn":45}},
-{"t":"string","pattern":"^(?:[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\r\\n\\t]*)$","min":1,"max":10280},
+{"t":"string","pattern":"^(?:[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*)$","min":1,"max":10280},
 {"t":"string","pattern":"^arn:(aws[a-zA-Z0-9-]*):kms:[a-zA-Z0-9\\-]*:([0-9]{12}):key\\/[a-zA-Z0-9-]+$","min":20,"max":2048},
 {"s":{"enabled":23,"encryptionKeyArn":45}},
 {"s":{"enabled":23,"logGroupName":48,"logStreamNamePrefix":49,"encryptionKeyArn":45,"logTypes":50},"r":["enabled"]},

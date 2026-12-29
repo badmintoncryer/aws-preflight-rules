@@ -79,6 +79,8 @@ function endless(re: RegExp): boolean {
  */
 export function patternOf(p: string): string | undefined {
   if (/^\/\^.*\$\/$/s.test(p) || [...p.matchAll(/\\(.)(.?)/gsu)].some(([, c, next]) => c === '\\' && /[pPdDsSwW+]/.test(next))) return undefined;
+  // Characters beyond U+FFFF, with the middle two halves the wrong way round. JavaScript would turn an emoji down
+  p = p.replace(/\\uD800\\uDBFF-\\uDC00\\uDFFF/gi, '\\uD800\\uDC00-\\uDBFF\\uDFFF');
   const out = /^\^|\$$/.test(p) || !/[*+{]/.test(p.replace(/\\./g, '')) ? p : `^(?:${p})$`;
   try {
     return endless(new RegExp(out, 'su')) ? undefined : out;

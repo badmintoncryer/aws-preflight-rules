@@ -39,6 +39,7 @@ test('a model becomes operations and shapes', () => {
 test('a pattern is for the whole value, unless it stands for a part', () => {
   expect(patternOf('[0-9a-zA-Z-_.]+')).toBe('^(?:[0-9a-zA-Z-_.]+)$');
   for (const part of ['\\S', '\\{####\\}', '^arn:', '^[a-z]+$']) expect(patternOf(part)).toBe(part);
+  expect(new RegExp(patternOf('[\\u0020-\\uD7FF\\uD800\\uDBFF-\\uDC00\\uDFFF]*')!, 'su').test('\u{1F600}')).toBe(true);
   // Not for JavaScript, without an end there, escaped twice, with slashes around it
   for (const bad of ['^([a-z]+)*$', '\\p{Alnum}+', '\\\\+[1-9]\\\\d{1,14}$', '/^[a-z]+$/']) expect(patternOf(bad)).toBeUndefined();
   expect(patternOf('[^/\\\\\\p{Cc}]+')).toBeDefined(); // a backslash, and then \\p

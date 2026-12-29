@@ -18,7 +18,7 @@
 {"s":{"logGroupName":14,"logStreamNamePrefix":16}},
 {"t":"string","pattern":"\\S","min":1,"max":256},
 {"s":{"logUri":18}},
-{"t":"string","pattern":"^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\r\\n\\t]*$","min":1,"max":10280},
+{"t":"string","pattern":"^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$","min":1,"max":10280},
 {"s":{"sparkSubmitJobDriver":20,"sparkSqlJobDriver":25}},
 {"s":{"entryPoint":21,"entryPointArguments":22,"sparkSubmitParameters":24},"r":["entryPoint"]},
 {"t":"string","pattern":"\\S","min":1,"max":256},
