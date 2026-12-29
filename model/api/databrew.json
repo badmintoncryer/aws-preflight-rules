@@ -78,7 +78,7 @@
 {"s":{"Selectors":71,"Statistics":63},"r":["Statistics"]},
 {"s":{"EntityTypes":77,"AllowedStatistics":79},"r":["EntityTypes"]},
 {"l":78,"min":1},
-{"t":"string","pattern":"^[A-Z_][A-Z\\\\d_]*$","min":1,"max":128},
+{"t":"string","min":1,"max":128},
 {"l":80,"min":1},
 {"s":{"Statistics":64},"r":["Statistics"]},
 {"l":82,"min":1},

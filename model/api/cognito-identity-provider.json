@@ -253,7 +253,7 @@
 {"t":"string","enum":["ENABLED","DISABLED"]},
 {"t":"number","min":0,"max":60},
 {"s":{"Domain":253,"UserPoolId":1,"ManagedLoginVersion":254,"CustomDomainConfig":255,"Routing":257},"r":["Domain","UserPoolId"]},
-{"t":"string","pattern":"^[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?$","min":1,"max":63},
+{"t":"string","min":1,"max":63},
 {"t":"number"},
 {"s":{"CertificateArn":109,"SecurityPolicy":256},"r":["CertificateArn"]},
 {"t":"string","enum":["TLS_V1","TLS_V1_2_2021","TLS_V1_3_2025"]},

@@ -59,11 +59,13 @@ const PLAIN: Record<string, ApiShape['t']> = {
 
 /**
  * AWS matches most patterns against the whole value, although they have no ^ and $: "my group" is turned down for [0-9a-zA-Z-_.]+.
- * A pattern without a repeat, such as \\S or \\{####\\}, stands for something that has to be in the value,
+ * A pattern without a repeat, such as \S or \{####\}, stands for something that has to be in the value,
  * and so does one with only one end marked, such as ^arn:. The examples in the models show it (see problemsInExamples).
- * A pattern that JavaScript cannot read is left out.
+ * Left out: a pattern that JavaScript cannot read, and one that was escaped twice (\\d for \d) or written with slashes around it.
+ * Those turn down what AWS takes.
  */
 export function patternOf(p: string): string | undefined {
+  if (/^\/\^.*\$\/$/s.test(p) || [...p.matchAll(/\\(.)(.?)/gsu)].some(([, c, next]) => c === '\\' && /[pPdDsSwW+]/.test(next))) return undefined;
   const out = /^\^|\$$/.test(p) || !/[*+{]/.test(p.replace(/\\./g, '')) ? p : `^(?:${p})$`;
   try {
     new RegExp(out, 'su');
@@ -73,8 +75,11 @@ export function patternOf(p: string): string | undefined {
   }
 }
 
+/** Which limits of which shapes are wrong (model/api-wrong.yaml) */
+type Wrong = Record<string, { drop: ('min' | 'max' | 'pattern')[]; why: string }>;
+
 /** Turns the model of one service into the short form. Returns the name of its package too */
-export function convert(model: { shapes: Record<string, Smithy> }): { name: string; api: ApiService } {
+export function convert(model: { shapes: Record<string, Smithy> }, wrong: Wrong = {}): { name: string; api: ApiService } {
   const all = model.shapes;
   const service = Object.values(all).find((s) => s.type === 'service');
   const name = String(service?.traits?.['aws.api#service']?.sdkId ?? '').toLowerCase().replace(/ /g, '-');
@@ -117,6 +122,7 @@ export function convert(model: { shapes: Record<string, Smithy> }): { name: stri
     const { min, max } = traits['smithy.api#length'] ?? traits['smithy.api#range'] ?? {};
     if (min !== undefined) out.min = Number(min);
     if (max !== undefined) out.max = Number(max);
+    for (const limit of wrong[`${name}#${m.target.split('#')[1]}`]?.drop ?? []) delete out[limit];
     return at;
   };
 
@@ -190,6 +196,7 @@ function checkout(): string {
 }
 
 function update(): void {
+  const wrong = YAML.parse(fs.readFileSync(path.join(ROOT, 'model', 'api-wrong.yaml'), 'utf8')) as Wrong;
   const from = path.join(checkout(), 'models');
   fs.rmSync(DIR, { recursive: true, force: true });
   fs.mkdirSync(DIR, { recursive: true });
@@ -198,9 +205,9 @@ function update(): void {
     const newest = fs.readdirSync(versions).sort().pop()!;
     const file = fs.readdirSync(path.join(versions, newest)).find((f) => f.endsWith('.json'))!;
     const model = JSON.parse(fs.readFileSync(path.join(versions, newest, file), 'utf8')) as { shapes: Record<string, Smithy> };
-    const { name, api } = convert(model);
-    const wrong = problemsInExamples(model, api);
-    if (wrong.length > 0) throw new Error(`${name}: the limits turn down an example of AWS\n  ${wrong.join('\n  ')}`);
+    const { name, api } = convert(model, wrong);
+    const problems = problemsInExamples(model, api);
+    if (problems.length > 0) throw new Error(`${name}: the limits turn down an example of AWS\n  ${problems.join('\n  ')}`);
     const to = path.join(DIR, `${name}.json`);
     if (fs.existsSync(to)) throw new Error(`${s}: there is a ${name} already`);
     fs.writeFileSync(to, print(api));

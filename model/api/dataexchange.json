@@ -54,7 +54,7 @@
 {"s":{"KmsKeyArn":52},"r":["KmsKeyArn"]},
 {"t":"string","min":1,"max":2048},
 {"s":{"CatalogId":54,"Database":55,"Table":62,"RoleArn":65,"DataSetId":3,"RevisionId":3},"r":["CatalogId","RoleArn","DataSetId","RevisionId"]},
-{"t":"string","pattern":"^(?:/^[\\d]{12}$/)$","min":12,"max":12},
+{"t":"string","min":12,"max":12},
 {"s":{"Expression":56,"Permissions":60},"r":["Expression","Permissions"]},
 {"l":57},
 {"s":{"TagKey":58,"TagValues":59},"r":["TagKey","TagValues"]},

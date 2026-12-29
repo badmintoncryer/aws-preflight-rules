@@ -2,10 +2,10 @@
 "shapes":[
 {"s":{"AwsAccountId":1,"TopicId":2,"Answers":3},"r":["AwsAccountId","TopicId","Answers"]},
 {"t":"string","pattern":"^[0-9]{12}$","min":12,"max":12},
-{"t":"string","pattern":"^[A-Za-z0-9-_.\\\\+]*$","min":0,"max":256},
+{"t":"string","min":0,"max":256},
 {"l":4,"min":0,"max":100},
 {"s":{"AnswerId":5,"DatasetArn":6,"Question":7,"Mir":8,"PrimaryVisual":62,"Template":65},"r":["AnswerId","DatasetArn","Question"]},
-{"t":"string","pattern":"^[A-Za-z0-9-_.\\\\+]*$","min":0,"max":256},
+{"t":"string","min":0,"max":256},
 {"t":"string"},
 {"t":"string","min":0,"max":256},
 {"s":{"Metrics":9,"GroupByList":32,"Filters":36,"Sort":34,"ContributionAnalysis":55,"Visual":61}},

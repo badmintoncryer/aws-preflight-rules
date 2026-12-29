@@ -51,5 +51,7 @@ inputs with it that no rule looks at, such as the calls of a custom resource in 
 - **pattern** has to be found in the value. Patterns that AWS matches against the whole value got `^` and `$` here.
 - **enum** is the list of that day. AWS adds values, so one that is missing is not proof of an error.
 
-`npm run api -- --update` makes the files again, after changing the commit. It tries every example input in the models (about 3,500) and stops
-when a limit turns one down.
+Some limits in the models are not what AWS does. [api-wrong.yaml](api-wrong.yaml) names them, with the reason, and they are left out. Two checks find them:
+
+- `npm run api -- --update`, which makes the files again after changing the commit, tries every example input in the models (about 3,500).
+- `test/api.test.ts` tries the values of all pass templates, which AWS has created.

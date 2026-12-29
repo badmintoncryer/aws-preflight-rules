@@ -42,7 +42,7 @@
 {"t":"number","min":0,"max":100},
 {"t":"number","min":1,"max":65535},
 {"t":"string","enum":["TCP","HTTP","HTTPS"]},
-{"t":"string","pattern":"^/[-a-zA-Z0-9@:%_\\\\+.~#?&/=]*$","min":0,"max":255},
+{"t":"string","min":0,"max":255},
 {"t":"number","min":10,"max":30},
 {"t":"number","min":1,"max":10},
 {"l":46,"min":0,"max":10},

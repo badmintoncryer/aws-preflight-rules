@@ -39,7 +39,9 @@ test('a model becomes operations and shapes', () => {
 test('a pattern is for the whole value, unless it stands for a part', () => {
   expect(patternOf('[0-9a-zA-Z-_.]+')).toBe('^(?:[0-9a-zA-Z-_.]+)$');
   for (const part of ['\\S', '\\{####\\}', '^arn:', '^[a-z]+$']) expect(patternOf(part)).toBe(part);
-  expect(patternOf('\\p{Alnum}+')).toBeUndefined();
+  // Not for JavaScript, escaped twice, with slashes around it
+  for (const bad of ['\\p{Alnum}+', '\\\\+[1-9]\\\\d{1,14}$', '/^[a-z]+$/']) expect(patternOf(bad)).toBeUndefined();
+  expect(patternOf('[^/\\\\\\p{Cc}]+')).toBeDefined(); // a backslash, and then \\p
 });
 
 // What AWS did with each of these on 2026-12-29
@@ -57,4 +59,54 @@ test.each([
   const found = breaks(api, api.operations[operation], input);
   if (expected) expect(found.join('\n')).toContain(expected);
   else expect(found).toEqual([]);
+});
+
+/**
+ * AWS created everything in the pass templates. A limit that turns one of their values down is wrong: see model/api-wrong.yaml.
+ * CloudFormation spells most settings as the API does, so the values are looked up by name.
+ */
+test('the limits take what was deployed', () => {
+  const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const files = fs.readdirSync(path.join(__dirname, '..', 'model', 'api')).map((f) => f.slice(0, -5));
+  const other: Record<string, string> = {
+    applicationautoscaling: 'application-auto-scaling', autoscaling: 'auto-scaling', bedrock: 'bedrock-agent', bedrockagentcore: 'bedrock-agentcore-control',
+    cassandra: 'keyspaces', certificatemanager: 'acm', cognito: 'cognito-identity-provider', config: 'config-service', dms: 'database-migration-service',
+    events: 'eventbridge', kinesisfirehose: 'firehose', logs: 'cloudwatch-logs', msk: 'kafka', opensearchservice: 'opensearch', ses: 'sesv2', stepfunctions: 'sfn',
+  };
+  const known = new Map<string, ApiService | undefined>();
+  const api = (name: string) => {
+    const file = other[name] ?? files.find((f) => plain(f) === name);
+    if (!known.has(name)) known.set(name, file ? service(file) : undefined);
+    return known.get(name);
+  };
+  let seen = 0;
+  const wrong = new Set<string>();
+  const walk = (a: ApiService, at: number, v: any, where: string) => {
+    const s = a.shapes[at];
+    if (v && typeof v === 'object' && !Array.isArray(v) && /^(Ref$|Fn::)/.test(Object.keys(v)[0] ?? '')) return;
+    if (s.s && v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        const name = Object.keys(s.s).find((n) => plain(n) === plain(k));
+        if (name) walk(a, s.s[name], x, `${where}.${name}`);
+      }
+    } else if (s.l !== undefined && Array.isArray(v)) {
+      if (v.length < (s.min ?? 0) || v.length > (s.max ?? Infinity)) wrong.add(`${where}: ${v.length} items`);
+      for (const x of v) walk(a, s.l, x, `${where}[]`);
+    } else if ((s.t === 'string' || s.t === 'number') && typeof v === s.t && !s.enum && !String(v).startsWith('{{resolve')) {
+      seen += 1;
+      for (const b of breaks(a, at, v, where)) wrong.add(b);
+    }
+  };
+  const rules = path.join(__dirname, '..', 'rules');
+  for (const f of (fs.readdirSync(rules, { recursive: true }) as string[]).filter((x) => /[\\/]pass[^\\/]*\.template\.json$/.test(x))) {
+    const { Resources } = JSON.parse(fs.readFileSync(path.join(rules, f), 'utf8')) as { Resources: Record<string, { Type: string; Properties?: object }> };
+    for (const { Type, Properties } of Object.values(Resources)) {
+      const [, svc, noun] = Type.split('::').map((x) => plain(x));
+      const a = Type.startsWith('AWS::') ? api(svc) : undefined;
+      const operation = a && ['create', 'put', 'register', 'request', 'run'].flatMap((verb) => Object.keys(a.operations).filter((o) => o.toLowerCase() === verb + noun))[0];
+      if (operation && a.operations[operation] >= 0) walk(a, a.operations[operation], Properties, `${svc} ${operation}`);
+    }
+  }
+  expect([...wrong]).toEqual([]);
+  expect(seen).toBeGreaterThan(10_000);
 });
