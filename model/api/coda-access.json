@@ -1,0 +1,6 @@
+{"operations":{"IssueGrantContext":0},
+"shapes":[
+{"s":{"AccessGroupArn":1,"CapabilityGrantArn":2},"r":["AccessGroupArn","CapabilityGrantArn"]},
+{"t":"string","pattern":"^arn:aws[a-z0-9-]*:coda::[0-9]{12}:access-group/[a-z0-9]{1,64}$","min":1,"max":1011},
+{"t":"string","pattern":"^arn:aws[a-z0-9-]*:coda::[0-9]{12}:capability-grant/[a-z0-9]{1,64}$","min":1,"max":1011}
+]}

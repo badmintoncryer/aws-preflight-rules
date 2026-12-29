@@ -1,0 +1,9 @@
+{"operations":{"GetRevocationStatus":0},
+"shapes":[
+{"s":{"signatureTimestamp":1,"platformId":2,"profileVersionArn":3,"jobArn":3,"certificateHashes":4},"r":["signatureTimestamp","platformId","profileVersionArn","jobArn","certificateHashes"]},
+{"t":"any"},
+{"t":"string","pattern":"^[a-zA-Z0-9_-]+$"},
+{"t":"string","min":20,"max":2048},
+{"l":5},
+{"t":"string","min":1,"max":2048}
+]}

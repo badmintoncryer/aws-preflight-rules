@@ -1,0 +1,9 @@
+{"operations":{"ScanSbom":0},
+"shapes":[
+{"s":{"sbom":1,"outputFormat":2,"truncated":3,"scanDuplicates":4,"useVendorAdvisories":5},"r":["sbom"]},
+{"t":"any"},
+{"t":"string","enum":["CYCLONE_DX_1_5","INSPECTOR","INSPECTOR_ALT"]},
+{"t":"boolean"},
+{"t":"boolean"},
+{"t":"boolean"}
+]}

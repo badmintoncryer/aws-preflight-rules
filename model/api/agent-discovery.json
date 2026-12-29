@@ -1,0 +1,8 @@
+{"operations":{"SearchPublicRecords":0},
+"shapes":[
+{"s":{"searchQuery":1,"filters":2,"maxResults":3,"nextToken":4}},
+{"t":"string","min":0,"max":1024},
+{"t":"any"},
+{"t":"number","min":1,"max":100},
+{"t":"string","min":1,"max":2048}
+]}

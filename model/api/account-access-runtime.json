@@ -1,0 +1,11 @@
+{"operations":{"GetRoleCredentials":0,"ListRoles":6},
+"shapes":[
+{"s":{"tenantId":1,"roleArn":2,"accessType":3,"sessionName":4,"sessionDuration":5},"r":["tenantId","roleArn","accessType"]},
+{"t":"string","pattern":"^[a-z0-9-]+$","min":3,"max":24},
+{"t":"string"},
+{"t":"string","enum":["PROGRAMMATIC_ACCESS"]},
+{"t":"string","pattern":"^[a-zA-Z0-9_+=,.@-]{2,64}$"},
+{"t":"number"},
+{"s":{"tenantId":1,"maxResults":5,"nextToken":7},"r":["tenantId"]},
+{"t":"string"}
+]}

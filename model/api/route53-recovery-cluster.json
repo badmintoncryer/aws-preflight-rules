@@ -1,0 +1,14 @@
+{"operations":{"GetRoutingControlState":0,"ListRoutingControls":2,"UpdateRoutingControlState":5,"UpdateRoutingControlStates":8},
+"shapes":[
+{"s":{"RoutingControlArn":1},"r":["RoutingControlArn"]},
+{"t":"string","pattern":"^[A-Za-z0-9:.\\/_-]*$","min":1,"max":255},
+{"s":{"ControlPanelArn":1,"NextToken":3,"MaxResults":4}},
+{"t":"string","pattern":"^[\\S]*$","min":1,"max":8096},
+{"t":"number","min":1},
+{"s":{"RoutingControlArn":1,"RoutingControlState":6,"SafetyRulesToOverride":7},"r":["RoutingControlArn","RoutingControlState"]},
+{"t":"string","enum":["On","Off"]},
+{"l":1},
+{"s":{"UpdateRoutingControlStateEntries":9,"SafetyRulesToOverride":7},"r":["UpdateRoutingControlStateEntries"]},
+{"l":10},
+{"s":{"RoutingControlArn":1,"RoutingControlState":6},"r":["RoutingControlArn","RoutingControlState"]}
+]}

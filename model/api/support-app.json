@@ -1,0 +1,21 @@
+{"operations":{"CreateSlackChannelConfiguration":0,"DeleteAccountAlias":7,"DeleteSlackChannelConfiguration":8,"DeleteSlackWorkspaceConfiguration":9,"GetAccountAlias":10,"ListSlackChannelConfigurations":11,"ListSlackWorkspaceConfigurations":13,"PutAccountAlias":14,"RegisterSlackWorkspaceForOrganization":16,"UpdateSlackChannelConfiguration":17},
+"shapes":[
+{"s":{"teamId":1,"channelId":2,"channelName":3,"notifyOnCreateOrReopenCase":4,"notifyOnAddCorrespondenceToCase":4,"notifyOnResolveCase":4,"notifyOnCaseSeverity":5,"channelRoleArn":6},"r":["teamId","channelId","notifyOnCaseSeverity","channelRoleArn"]},
+{"t":"string","pattern":"^\\S+$","min":1,"max":256},
+{"t":"string","pattern":"^\\S+$","min":1,"max":256},
+{"t":"string","pattern":"^.+$","min":1,"max":256},
+{"t":"boolean"},
+{"t":"string","enum":["none","all","high"]},
+{"t":"string","pattern":"^arn:aws:iam::[0-9]{12}:role/(.+)$","min":31,"max":2048},
+{"s":{}},
+{"s":{"teamId":1,"channelId":2},"r":["teamId","channelId"]},
+{"s":{"teamId":1},"r":["teamId"]},
+{"s":{}},
+{"s":{"nextToken":12}},
+{"t":"string","pattern":"^\\S+$","min":1,"max":256},
+{"s":{"nextToken":12}},
+{"s":{"accountAlias":15},"r":["accountAlias"]},
+{"t":"string","pattern":"^[\\w\\- ]+$","min":1,"max":30},
+{"s":{"teamId":1},"r":["teamId"]},
+{"s":{"teamId":1,"channelId":2,"channelName":3,"notifyOnCreateOrReopenCase":4,"notifyOnAddCorrespondenceToCase":4,"notifyOnResolveCase":4,"notifyOnCaseSeverity":5,"channelRoleArn":6},"r":["teamId","channelId"]}
+]}

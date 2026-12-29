@@ -13,6 +13,7 @@
     "skipLibCheck": true
   },
   "files": [
+    "scripts/api.ts",
     "scripts/bundle.ts",
     "scripts/check-rules.ts",
     "scripts/check-workflows.ts",

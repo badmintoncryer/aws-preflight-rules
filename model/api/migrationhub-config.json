@@ -1,0 +1,15 @@
+{"operations":{"CreateHomeRegionControl":0,"DeleteHomeRegionControl":6,"DescribeHomeRegionControls":8,"GetHomeRegion":11},
+"shapes":[
+{"s":{"HomeRegion":1,"Target":2,"DryRun":5},"r":["HomeRegion","Target"]},
+{"t":"string","pattern":"^([a-z]+)-([a-z]+)-([0-9]+)$","min":1,"max":50},
+{"s":{"Type":3,"Id":4},"r":["Type"]},
+{"t":"string","enum":["ACCOUNT"]},
+{"t":"string","pattern":"^\\d{12}$","min":12,"max":12},
+{"t":"boolean"},
+{"s":{"ControlId":7},"r":["ControlId"]},
+{"t":"string","pattern":"^hrc-[a-z0-9]{12}$","min":1,"max":50},
+{"s":{"ControlId":7,"HomeRegion":1,"Target":2,"MaxResults":9,"NextToken":10}},
+{"t":"number","min":1,"max":100},
+{"t":"string","min":0,"max":2048},
+{"s":{}}
+]}

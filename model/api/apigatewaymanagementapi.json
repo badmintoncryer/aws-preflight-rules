@@ -1,0 +1,8 @@
+{"operations":{"DeleteConnection":0,"GetConnection":2,"PostToConnection":3},
+"shapes":[
+{"s":{"ConnectionId":1},"r":["ConnectionId"]},
+{"t":"string"},
+{"s":{"ConnectionId":1},"r":["ConnectionId"]},
+{"s":{"Data":4,"ConnectionId":1},"r":["Data","ConnectionId"]},
+{"t":"any"}
+]}

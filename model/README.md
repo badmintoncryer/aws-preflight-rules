@@ -30,3 +30,28 @@ CloudFormation has caught up.
 
 `npm run model` says which name it is. If CloudFormation uses the same name, delete the line in `extra.yaml`. If it uses another one, also rename it
 in the rules that it lists. Then deploy the fail template as for any other rule: from now on the rule stops CDK users too.
+
+## The limits of the AWS API
+
+`api/` has what aws/api-models-aws says about the input of every operation, at the commit in `extra.yaml`: the members, which of them are needed,
+and their length, range, pattern and values. There is a file per service, named as its package in the AWS SDK for JavaScript. The tools check
+inputs with it that no rule looks at, such as the calls of a custom resource in CDK. It is not a rule: nothing in it was tried one by one.
+
+```jsonc
+{"operations": {"PutParameter": 512},                        // where the input is in shapes; -1 takes nothing
+"shapes": [
+{"s":{"Name":513,"Value":515},"r":["Name","Value"]},        // s: a structure, r: what it needs
+{"l":7,"max":50},                                           // l: a list of shape 7
+{"m":[8,9]},                                                // m: a map, its key and its value
+{"t":"string","min":1,"max":1024,"pattern":"^[a-z]+$"}      // t: a plain value. "any" is not checked
+]}
+```
+
+- **min and max** count characters or items, or are the number itself.
+- **pattern** has to be found in the value. Patterns that AWS matches against the whole value got `^` and `$` here.
+- **enum** is the list of that day. AWS adds values, so one that is missing is not proof of an error.
+
+Some limits in the models are not what AWS does. [api-wrong.yaml](api-wrong.yaml) names them, with the reason, and they are left out. Two checks find them:
+
+- `npm run api -- --update`, which makes the files again after changing the commit, tries every example input in the models (about 3,500).
+- `test/api.test.ts` tries the values of all pass templates, which AWS has created.

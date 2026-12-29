@@ -1,0 +1,8 @@
+# Limits in aws/api-models-aws that AWS itself does not keep to. npm run api -- --update leaves them out of model/api.
+# service#Shape: which of min, max and pattern is wrong, and how we know
+bedrock-agent#PromptVariantList:
+  drop: [max]
+  why: The model says 1. Prompts with two variants deployed on 2026-09-06 (rules/bedrock/pf-bedrock-prompt-variant-name-unique)
+cognito-identity-provider#DomainType:
+  drop: [pattern]
+  why: The pattern is for a prefix. A custom domain has dots (rules/cognito/pf-cognito-custom-domain-fqdn wants them)

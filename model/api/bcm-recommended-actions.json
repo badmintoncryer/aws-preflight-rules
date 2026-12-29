@@ -1,0 +1,13 @@
+{"operations":{"ListRecommendedActions":0},
+"shapes":[
+{"s":{"filter":1,"maxResults":8,"nextToken":9}},
+{"s":{"actions":2}},
+{"l":3},
+{"s":{"key":4,"matchOption":5,"values":6},"r":["key","matchOption","values"]},
+{"t":"string","enum":["FEATURE","SEVERITY","TYPE"]},
+{"t":"string","enum":["EQUALS","NOT_EQUALS"]},
+{"l":7,"min":1},
+{"t":"string","pattern":"^(?:[\\S\\s]*)$","min":1,"max":1024},
+{"t":"number","min":1,"max":1000},
+{"t":"string","pattern":"^[\\S\\s]*$","min":1,"max":8192}
+]}

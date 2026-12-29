@@ -1,0 +1,13 @@
+{"operations":{"InvokeEndpointWithBidirectionalStream":0},
+"shapes":[
+{"s":{"EndpointName":1,"Body":2,"TargetVariant":1,"ModelInvocationPath":8,"ModelQueryString":9},"r":["EndpointName","Body"]},
+{"t":"string","pattern":"^[a-zA-Z0-9](-*[a-zA-Z0-9])*","max":63},
+{"s":{"PayloadPart":3}},
+{"s":{"Bytes":4,"DataType":5,"CompletionState":6,"P":7}},
+{"t":"any"},
+{"t":"string","pattern":"^(UTF8)$|^(BINARY)$"},
+{"t":"string","pattern":"^(PARTIAL)$|^(COMPLETE)$"},
+{"t":"string"},
+{"t":"string","pattern":"^[A-Za-z0-9\\-._]+(?:/[A-Za-z0-9\\-._]+)*$","max":100},
+{"t":"string","pattern":"^[a-zA-Z0-9][A-Za-z0-9_-]*=(?:[A-Za-z0-9._~\\-]|%[0-9A-Fa-f]{2})+(?:&[a-zA-Z0-9][A-Za-z0-9_-]*=(?:[A-Za-z0-9._~\\-]|%[0-9A-Fa-f]{2})+)*$","max":2048}
+]}

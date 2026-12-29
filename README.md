@@ -52,6 +52,7 @@ Adding rules raises the minor version. An upgrade can therefore flag a configura
 ```console
 $ npm ci
 $ npm run model               # every name in the rules is one of CloudFormation or the AWS API
+$ npm run api                 # model/api, the limits of the AWS API, is whole
 $ npm run bundle              # validate the rules and write dist/rules.json
 $ npm test                    # every fail template fires, every pass template stays silent
 $ npm test -- sqs             # one service
