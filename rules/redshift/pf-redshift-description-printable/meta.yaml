@@ -1,0 +1,16 @@
+id: pf-redshift-description-printable
+service: redshift
+benchRegion: us-east-1
+resourceTypes: [AWS::Redshift::ClusterParameterGroup, AWS::Redshift::ClusterSubnetGroup, AWS::Redshift::ScheduledAction, AWS::Redshift::SnapshotSchedule]
+severity: ERROR
+title: Redshift descriptions must be printable Latin-1
+constraintSource: https://docs.aws.amazon.com/redshift/latest/APIReference/API_CreateClusterParameterGroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::Redshift::ClusterParameterGroup) -> \"The parameter DBParameterGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::Redshift::ClusterSubnetGroup) -> \"The parameter DBSubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.action (AWS::Redshift::ScheduledAction) -> \"The parameter Description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.schedule (AWS::Redshift::SnapshotSchedule) -> \"Schedule description %s must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 and 2026-12-30 us-east-1: the groups took \u00e9, \u00ff, a tab and a newline, and turned down \u2014. CreateScheduledAction went on to its next check with \u00e9"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+  expect-action: "must not contain non-printable control characters"
+  expect-schedule: "must not contain non-printable control characters"
+addedOn: 2026-12-30

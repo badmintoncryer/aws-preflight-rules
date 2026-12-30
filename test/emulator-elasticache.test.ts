@@ -117,7 +117,7 @@ describe('emulator-sweep ElastiCache mapper', () => {
     expect(roundTrip('sng', { SubnetIds: ['b', 'a'] }, { Subnets: [{ SubnetIdentifier: 'a' }, { SubnetIdentifier: 'b' }] })).toEqual([]);
   });
 
-  test('every pass and fail template of the ElastiCache rules maps, except the handler-only branch', () => {
+  test('every pass and fail template of the ElastiCache rules maps, except the handler-only branch and a type the emulator sweep does not call', () => {
     const dir = path.join(__dirname, '..', 'rules', 'elasticache');
     const errors: string[] = [];
     for (const id of fs.readdirSync(dir)) {
@@ -129,7 +129,10 @@ describe('emulator-sweep ElastiCache mapper', () => {
         }
       }
     }
-    expect(errors).toEqual([expect.stringMatching(/^pf-elasticache-replication-group-clusters\/fail\.clusters-and-node-groups.*CloudFormation handler/)]);
+    expect(errors).toEqual([
+      'pf-elasticache-description-printable/fail.global.template.json: Target: resource type AWS::ElastiCache::GlobalReplicationGroup is not mapped',
+      expect.stringMatching(/^pf-elasticache-replication-group-clusters\/fail\.clusters-and-node-groups.*CloudFormation handler/),
+    ]);
   });
 
   test('mutants change the resource that differs between pass and fail', () => {

@@ -1,0 +1,17 @@
+id: pf-elasticache-description-printable
+service: elasticache
+benchRegion: us-east-1
+resourceTypes: [AWS::ElastiCache::ParameterGroup, AWS::ElastiCache::SubnetGroup, AWS::ElastiCache::ReplicationGroup, AWS::ElastiCache::ServerlessCache, AWS::ElastiCache::GlobalReplicationGroup]
+severity: ERROR
+title: ElastiCache descriptions must be printable Latin-1
+constraintSource: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheParameterGroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::ElastiCache::ParameterGroup) -> \"The parameter CacheParameterGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::ElastiCache::SubnetGroup) -> \"The parameter CacheSubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.rg (AWS::ElastiCache::ReplicationGroup) -> \"The parameter description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.serverless (AWS::ElastiCache::ServerlessCache) -> \"The parameter description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.global (AWS::ElastiCache::GlobalReplicationGroup) -> \"The parameter description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 and 2026-12-30 us-east-1: the groups took \u00e9, \u00ff, a tab and a newline, and turned down \u2014. CreateReplicationGroup, CreateServerlessCache and CreateGlobalReplicationGroup went on to their next check with \u00e9"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+  expect-rg: "must not contain non-printable control characters"
+  expect-serverless: "must not contain non-printable control characters"
+  expect-global: "must not contain non-printable control characters"
+addedOn: 2026-12-30

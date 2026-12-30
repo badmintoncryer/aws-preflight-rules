@@ -1,0 +1,15 @@
+id: pf-ec2-eni-description
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::NetworkInterface]
+severity: ERROR
+title: A network interface description takes at most 255 characters from a limited ASCII set
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::EC2::NetworkInterface) -> \"Invalid interface description. Valid descriptions are strings less than 256 characters from the following set:  a-zA-Z0-9. _-:/()#,@[]+=&;{}!$*\" (ROLLBACK_COMPLETE); fail.ja (AWS::EC2::NetworkInterface) -> \"Value (description) for parameter ???? is invalid. Character sets beyond ASCII are not supported.\" (ROLLBACK_COMPLETE); fail.long (AWS::EC2::NetworkInterface) -> \"Value (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) for parameter description is invalid. It exceeds 255 characters\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 us-east-1: CreateNetworkInterface turned down an apostrophe and 256 characters, and took 255"
+  expect: "Invalid interface description"
+  expect-ja: "Character sets beyond ASCII are not supported"
+  expect-long: "It exceeds 255 characters"
+addedOn: 2026-12-30

@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::DAX::ParameterGroup",
+      "Properties": {
+        "Description": "cdkpf Ā",
+        "ParameterGroupName": "cdkpf-desc-pg",
+        "ParameterNameValues": {
+          "query-ttl-millis": "300000"
+        }
+      }
+    }
+  }
+}

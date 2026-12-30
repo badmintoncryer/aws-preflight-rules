@@ -1,10 +1,82 @@
 {
   "Resources": {
-    "G": {
+    "Target0": {
       "Type": "AWS::RDS::DBParameterGroup",
       "Properties": {
-        "Description": "probe parameter group (d\u00e9mo)",
+        "Description": "Démonstration ÿ",
         "Family": "postgres16"
+      }
+    },
+    "V": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "S1": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "V"
+        },
+        "CidrBlock": "10.0.0.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        }
+      }
+    },
+    "S2": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "V"
+        },
+        "CidrBlock": "10.0.1.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        }
+      }
+    },
+    "Target1": {
+      "Type": "AWS::RDS::DBSubnetGroup",
+      "Properties": {
+        "DBSubnetGroupDescription": "Démonstration ÿ",
+        "SubnetIds": [
+          {
+            "Ref": "S1"
+          },
+          {
+            "Ref": "S2"
+          }
+        ]
+      }
+    },
+    "Target2": {
+      "Type": "AWS::RDS::DBClusterParameterGroup",
+      "Properties": {
+        "Description": "Démonstration ÿ",
+        "Family": "aurora-postgresql16",
+        "Parameters": {
+          "log_statement": "ddl"
+        }
+      }
+    },
+    "Target3": {
+      "Type": "AWS::RDS::OptionGroup",
+      "Properties": {
+        "OptionGroupDescription": "Démonstration ÿ",
+        "EngineName": "mysql",
+        "MajorEngineVersion": "8.0"
       }
     }
   }

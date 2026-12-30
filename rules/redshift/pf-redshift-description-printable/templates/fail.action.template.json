@@ -1,0 +1,41 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "scheduler.redshift.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::Redshift::ScheduledAction",
+      "Properties": {
+        "ScheduledActionDescription": "テスト用",
+        "ScheduledActionName": "cdkpf-desc-action",
+        "Enable": false,
+        "Schedule": "rate(1 day)",
+        "IamRole": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "TargetAction": {
+          "PauseCluster": {
+            "ClusterIdentifier": "cdkpf-nonexistent"
+          }
+        }
+      }
+    }
+  }
+}

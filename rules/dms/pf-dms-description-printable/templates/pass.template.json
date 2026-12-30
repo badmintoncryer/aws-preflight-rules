@@ -1,0 +1,18 @@
+{
+  "Resources": {
+    "Target0": {
+      "Type": "AWS::DMS::DataProvider",
+      "Properties": {
+        "Description": "Démonstration ÿ",
+        "Engine": "mysql",
+        "Settings": {
+          "MySqlSettings": {
+            "ServerName": "db.example.com",
+            "Port": 3306,
+            "SslMode": "none"
+          }
+        }
+      }
+    }
+  }
+}

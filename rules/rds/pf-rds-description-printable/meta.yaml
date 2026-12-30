@@ -1,13 +1,16 @@
 id: pf-rds-description-printable
 service: rds
 benchRegion: us-east-1
-resourceTypes: [AWS::RDS::DBSubnetGroup, AWS::RDS::DBParameterGroup]
+resourceTypes: [AWS::RDS::DBParameterGroup, AWS::RDS::DBSubnetGroup, AWS::RDS::DBClusterParameterGroup, AWS::RDS::OptionGroup]
 severity: ERROR
-title: RDS group descriptions must be printable Latin-1
+title: RDS descriptions must be printable Latin-1
 constraintSource: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSubnetGroup.html
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-04 us-east-1: DBSubnetGroupDescription '\u30c6\u30b9\u30c8\u7528' -> \"The parameter DBSubnetGroupDescription must not contain non-printable control characters.\"; DBParameterGroup Description '\u30c6\u30b9\u30c8\u7528' -> the same message for Description. Both ROLLBACK_COMPLETE - RDS classifies non-ASCII text as non-printable. The engine has no pattern for either property. api-probe 2026-12-29 us-east-1: CreateDBParameterGroup and CreateDBSubnetGroup took \u00e9, \u00ff, \u00a0 and \u0080, and turned down \u0100, \u2014, \u201c, a tab and a newline"
-  expect: "Description must not contain non-printable control characters"
+  evidence: "bench 2026-09-04 us-east-1: DBSubnetGroupDescription '\u30c6\u30b9\u30c8\u7528' -> \"The parameter DBSubnetGroupDescription must not contain non-printable control characters.\"; DBParameterGroup Description '\u30c6\u30b9\u30c8\u7528' -> the same message for Description. Both ROLLBACK_COMPLETE - RDS classifies non-ASCII text as non-printable. The engine has no pattern for either property. api-probe 2026-12-29 us-east-1: CreateDBParameterGroup and CreateDBSubnetGroup took \u00e9, \u00ff, \u00a0 and \u0080, and turned down \u0100, \u2014, \u201c, a tab and a newline; bench 2026-12-30 us-east-1: fail (AWS::RDS::DBParameterGroup) -> \"The parameter Description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::RDS::DBSubnetGroup) -> \"The parameter DBSubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.cpg (AWS::RDS::DBClusterParameterGroup) -> \"The parameter Description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.og (AWS::RDS::OptionGroup) -> \"The parameter OptionGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 us-east-1: CreateDBClusterParameterGroup and CreateOptionGroup took \u00e9 and \u00ff, and turned down \u2014"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+  expect-cpg: "must not contain non-printable control characters"
+  expect-og: "must not contain non-printable control characters"
 addedOn: 2026-09-04

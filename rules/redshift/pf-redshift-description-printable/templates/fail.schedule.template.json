@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::Redshift::SnapshotSchedule",
+      "Properties": {
+        "ScheduleDescription": "テスト用",
+        "ScheduleIdentifier": "cdkpf-desc-schedule",
+        "ScheduleDefinitions": [
+          "rate(12 hours)"
+        ]
+      }
+    }
+  }
+}

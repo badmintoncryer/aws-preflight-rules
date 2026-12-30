@@ -1,0 +1,15 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ElastiCache::ReplicationGroup",
+      "Properties": {
+        "ReplicationGroupDescription": "テスト用",
+        "ReplicationGroupId": "cdkpf-desc-rg",
+        "Engine": "redis",
+        "CacheNodeType": "cache.t4g.micro",
+        "NumCacheClusters": 1,
+        "AutomaticFailoverEnabled": false
+      }
+    }
+  }
+}
