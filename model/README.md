@@ -59,3 +59,36 @@ by the pattern that AWS itself names when it turns a value down. Two checks find
 
 Other limits are missing from the models, mostly for EC2, RDS, ElastiCache and other services with an old API. [api-more.yaml](api-more.yaml) adds
 them. Each one was tried on AWS, so the schema of CloudFormation or a page of the documentation alone is not enough: some of those limits are not kept.
+
+## Calls from Step Functions and EventBridge Scheduler
+
+A state machine (`arn:aws:states:::aws-sdk:ssm:putParameter`) and a schedule (`arn:aws:scheduler:::aws-sdk:ssm:putParameter`) call the same APIs, so
+`api/` holds for them too. They go through the AWS SDK for Java, which writes some names another way, and they check a call before it runs.
+[integrations.json](integrations.json) has what follows neither from `api/` nor from the rule below:
+
+| Key | What it is | Where it comes from |
+|---|---|---|
+| `services` | services whose name is not the file name without its hyphens | tried |
+| `names` | arguments with a name of their own | tried |
+| `types` | arguments that take text where the API says a number, or the reverse | tried |
+| `unsupported` | APIs that cannot be called | [the documentation](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html), and AWS turned them down |
+| `required` | arguments needed although the API can do without, such as a client token | tried |
+| `optimized` | the services with an integration of their own (`arn:aws:states:::ecs:runTask`), and the arguments that it does not take | [the documentation](https://docs.aws.amazon.com/step-functions/latest/dg/integrate-optimized.html), and tried |
+| `readOnly` | APIs that a schedule cannot call because they only read. Names such as `Get`, `Describe`, `List`, `Search` and `Validate` are not listed | tried |
+
+**Names.** The first letter is a capital and the capitals after it become small, up to the one that starts the next word: `DBClusterIdentifier` is
+`DbClusterIdentifier`, `kmsKeyId` is `KmsKeyId`, and `ResourceARN` stays. Words that Java has taken, such as `Default` and `Package`, get `Value` at the end.
+`javaName` in `scripts/integrations.ts` does it. All arguments of the 19,301 APIs that Step Functions knew were compared with it on 2026-12-30.
+
+**What is checked when.** This is what AWS did with 3,500 state machines and 2,000 schedules, each with one mistake:
+
+| Mistake | State machine | Schedule |
+|---|---|---|
+| Missing argument, wrong type, wrong name, wrong case | turned down | turned down |
+| Missing argument inside another one | created, the call fails | created, the call fails |
+| Length, range, pattern, value that the API does not know | created, the call fails | created, the call fails |
+| An object where text belongs | written as JSON | turned down |
+| A name with `.$`, or any mistake in a value with `{% %}` | created, the call fails | |
+
+`npm run integrations` checks the file without the network. `npm run integrations -- --measure` asks AWS for `required` again, and drops an API from
+`unsupported` that AWS takes by now. It uses `ValidateStateMachineDefinition`, so it creates nothing and costs nothing.
