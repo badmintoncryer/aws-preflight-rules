@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::DocDB::DBClusterParameterGroup",
+      "Properties": {
+        "Description": "cdkpf Ā",
+        "Family": "docdb5.0",
+        "Parameters": {
+          "audit_logs": "disabled"
+        }
+      }
+    }
+  }
+}

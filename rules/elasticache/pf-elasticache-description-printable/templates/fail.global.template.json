@@ -1,0 +1,20 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ElastiCache::GlobalReplicationGroup",
+      "Properties": {
+        "GlobalReplicationGroupDescription": "テスト用",
+        "GlobalReplicationGroupIdSuffix": "cdkpfdesc",
+        "Members": [
+          {
+            "ReplicationGroupId": "cdkpf-nonexistent",
+            "ReplicationGroupRegion": {
+              "Ref": "AWS::Region"
+            },
+            "Role": "PRIMARY"
+          }
+        ]
+      }
+    }
+  }
+}

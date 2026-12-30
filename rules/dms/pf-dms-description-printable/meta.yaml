@@ -1,0 +1,15 @@
+id: pf-dms-description-printable
+service: dms
+benchRegion: us-east-1
+resourceTypes: [AWS::DMS::DataProvider, AWS::DMS::ReplicationSubnetGroup, AWS::DMS::InstanceProfile]
+severity: ERROR
+title: DMS descriptions must be printable Latin-1
+constraintSource: https://docs.aws.amazon.com/dms/latest/APIReference/API_CreateReplicationSubnetGroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::DMS::DataProvider) -> \"The parameter DataProviderDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::DMS::ReplicationSubnetGroup) -> \"The parameter ReplicationSubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.profile (AWS::DMS::InstanceProfile) -> \"The parameter InstanceProfileDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 and 2026-12-30 us-east-1: CreateReplicationSubnetGroup took \u00e9, \u00ff, a tab and a newline, and turned down \u2014. CreateInstanceProfile went on to its next check with \u00e9"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+  expect-profile: "must not contain non-printable control characters"
+addedOn: 2026-12-30

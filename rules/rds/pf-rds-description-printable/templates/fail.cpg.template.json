@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::RDS::DBClusterParameterGroup",
+      "Properties": {
+        "Description": "テスト用",
+        "Family": "aurora-postgresql16",
+        "Parameters": {
+          "log_statement": "ddl"
+        }
+      }
+    }
+  }
+}

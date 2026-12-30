@@ -1,0 +1,14 @@
+id: pf-docdb-description-printable
+service: docdb
+benchRegion: us-east-1
+resourceTypes: [AWS::DocDB::DBClusterParameterGroup, AWS::DocDB::DBSubnetGroup]
+severity: ERROR
+title: DocumentDB descriptions must be printable Latin-1
+constraintSource: https://docs.aws.amazon.com/documentdb/latest/developerguide/API_CreateDBClusterParameterGroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::DocDB::DBClusterParameterGroup) -> \"The parameter Description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::DocDB::DBSubnetGroup) -> \"The parameter DBSubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 us-east-1: CreateDBClusterParameterGroup and CreateDBSubnetGroup took \u00e9 and \u00ff, and turned down \u2014"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+addedOn: 2026-12-30

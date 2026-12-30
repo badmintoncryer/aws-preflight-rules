@@ -1,0 +1,15 @@
+id: pf-dax-description-printable
+service: dax
+benchRegion: us-east-1
+resourceTypes: [AWS::DAX::ParameterGroup, AWS::DAX::SubnetGroup, AWS::DAX::Cluster]
+severity: ERROR
+title: DAX descriptions must be printable Latin-1
+constraintSource: https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_dax_CreateParameterGroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::DAX::ParameterGroup) -> \"The parameter CacheParameterGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::DAX::SubnetGroup) -> \"The parameter CacheSubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.cluster (AWS::DAX::Cluster) -> \"The parameter description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 and 2026-12-30 us-east-1: the groups took \u00e9, \u00ff, a tab and a newline, and turned down \u2014. CreateCluster went on to its next check with \u00e9"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+  expect-cluster: "must not contain non-printable control characters"
+addedOn: 2026-12-30

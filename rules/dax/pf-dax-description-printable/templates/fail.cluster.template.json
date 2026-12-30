@@ -1,0 +1,35 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "dax.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::DAX::Cluster",
+      "Properties": {
+        "Description": "テスト用",
+        "NodeType": "dax.t3.small",
+        "ReplicationFactor": 1,
+        "IAMRoleARN": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        }
+      }
+    }
+  }
+}

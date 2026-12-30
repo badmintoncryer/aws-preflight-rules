@@ -1,6 +1,6 @@
 {
   "Resources": {
-    "G": {
+    "Target": {
       "Type": "AWS::RDS::DBParameterGroup",
       "Properties": {
         "Description": "テスト用",

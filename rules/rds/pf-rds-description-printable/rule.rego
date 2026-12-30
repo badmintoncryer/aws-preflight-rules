@@ -2,26 +2,22 @@ package cdk_preflight
 
 import rego.v1
 
-_pf_rdsdesc_bad contains [name, path, v] if {
-	some name in resources_of_type("AWS::RDS::DBSubnetGroup")
-	v := resolve(name, "Properties.DBSubnetGroupDescription")
-	is_string(v)
-	not regex.match(`^[\x20-\xff]*$`, v)
-	path := "Properties.DBSubnetGroupDescription"
-}
-
-_pf_rdsdesc_bad contains [name, path, v] if {
-	some name in resources_of_type("AWS::RDS::DBParameterGroup")
-	v := resolve(name, "Properties.Description")
-	is_string(v)
-	not regex.match(`^[\x20-\xff]*$`, v)
-	path := "Properties.Description"
+# RDS は説明の Latin-1（U+00FF）より先の文字を「制御文字」として拒否する（2026-12-29 と 2026-12-30 に実測）。タブと改行も拒否する。
+_pf_rdsdescprint_paths := {
+	"AWS::RDS::DBParameterGroup": "Properties.Description",
+	"AWS::RDS::DBSubnetGroup": "Properties.DBSubnetGroupDescription",
+	"AWS::RDS::DBClusterParameterGroup": "Properties.Description",
+	"AWS::RDS::OptionGroup": "Properties.OptionGroupDescription",
 }
 
 violation contains make_diag_full("pf-rds-description-printable", "ERROR", name,
 	path,
-	sprintf("Description '%s' is rejected: RDS treats any character beyond Latin-1 as a non-printable control character", [v]),
-	"Write the description in printable ASCII or Latin-1 characters",
+	sprintf("%s '%s' is rejected: RDS treats any character beyond Latin-1 as a non-printable control character", [trim_prefix(path, "Properties."), v]),
+	"Write the description in printable ASCII or Latin-1 characters (0x20-0xFF); keep non-English text in a tag value instead",
 	"https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSubnetGroup.html") if {
-	some [name, path, v] in _pf_rdsdesc_bad
+	some type, path in _pf_rdsdescprint_paths
+	some name in resources_of_type(type)
+	v := _pf_lit(name, path)
+	is_string(v)
+	not regex.match(`^[\x20-\xff]*$`, v)
 }

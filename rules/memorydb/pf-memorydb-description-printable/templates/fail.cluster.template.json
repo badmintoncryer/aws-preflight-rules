@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::MemoryDB::Cluster",
+      "Properties": {
+        "Description": "テスト用",
+        "ClusterName": "cdkpf-desc-cluster",
+        "ACLName": "open-access",
+        "NodeType": "db.t4g.small",
+        "NumReplicasPerShard": 0
+      }
+    }
+  }
+}

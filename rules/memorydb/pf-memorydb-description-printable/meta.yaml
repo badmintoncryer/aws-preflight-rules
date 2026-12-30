@@ -1,0 +1,16 @@
+id: pf-memorydb-description-printable
+service: memorydb
+benchRegion: us-east-1
+resourceTypes: [AWS::MemoryDB::ParameterGroup, AWS::MemoryDB::SubnetGroup, AWS::MemoryDB::Cluster, AWS::MemoryDB::MultiRegionCluster]
+severity: ERROR
+title: MemoryDB descriptions must be printable Latin-1
+constraintSource: https://docs.aws.amazon.com/memorydb/latest/APIReference/API_CreateParameterGroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail (AWS::MemoryDB::ParameterGroup) -> \"The parameter CacheParameterGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.sng (AWS::MemoryDB::SubnetGroup) -> \"The parameter SubnetGroupDescription must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.cluster (AWS::MemoryDB::Cluster) -> \"The parameter description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); fail.mrc (AWS::MemoryDB::MultiRegionCluster) -> \"The parameter description must not contain non-printable control characters.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE; the engine has no pattern for these properties; api-probe 2026-12-29 and 2026-12-30 us-east-1: the groups took \u00e9, \u00ff, a tab and a newline, and turned down \u2014. CreateCluster and CreateMultiRegionCluster went on to their next check with \u00e9"
+  expect: "must not contain non-printable control characters"
+  expect-sng: "must not contain non-printable control characters"
+  expect-cluster: "must not contain non-printable control characters"
+  expect-mrc: "must not contain non-printable control characters"
+addedOn: 2026-12-30

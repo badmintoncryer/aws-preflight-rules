@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::Redshift::ClusterParameterGroup",
+      "Properties": {
+        "Description": "cdkpf Ā",
+        "ParameterGroupFamily": "redshift-1.0"
+      }
+    }
+  }
+}

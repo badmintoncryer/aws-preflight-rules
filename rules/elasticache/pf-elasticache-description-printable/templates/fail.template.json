@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ElastiCache::ParameterGroup",
+      "Properties": {
+        "Description": "cdkpf Ā",
+        "CacheParameterGroupFamily": "redis7"
+      }
+    }
+  }
+}
