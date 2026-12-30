@@ -1,0 +1,278 @@
+# Limits that AWS keeps to and that aws/api-models-aws does not say. npm run api -- --update puts them into model/api.
+# service:Operation, the member, its limit, and what AWS did. Every value here was sent to AWS, the longest that it takes too where that was free
+ec2:CreateSecurityGroup:
+  - at: [GroupName, Description]
+    max: 255
+    pattern: ^[a-zA-Z0-9. _\-:/()#,@\[\]+=&;{}!$*]*$
+    why: 'Invalid security group description. Valid descriptions are strings less than 256 characters from the following set: a-zA-Z0-9. _-:/()#,@[]+=&;{}!$* (2026-12-29. The same for a name)'
+ses:CreateTemplate:
+  - at: [Template.TemplateName]
+    max: 64
+    pattern: ^[a-zA-Z0-9_-]+$
+    why: "Template name <a b>: only alphanumeric ASCII characters, '_', and '-' are allowed. Cannot exceed 64 characters (2026-12-29)"
+sesv2:CreateConfigurationSet:
+  - at: [ConfigurationSetName]
+    max: 64
+    pattern: ^[a-zA-Z0-9_-]+$
+    why: "Invalid configuration set name <a b>: only alphanumeric ASCII characters, '_', and '-' are allowed (2026-12-29)"
+sesv2:CreateConfigurationSetEventDestination:
+  - at: [EventDestinationName]
+    max: 64
+    pattern: ^[a-zA-Z0-9_-]+$
+    why: "Invalid event destination name <a b>: only alphanumeric ASCII characters, '_', and '-' are allowed (2026-12-29)"
+  - at: [EventDestination.CloudWatchDestination.DimensionConfigurations.DimensionName]
+    max: 255
+    pattern: ^[a-zA-Z0-9_:-]+$
+    why: 'Invalid dimension name <a b>. 256 characters were turned down and 255 taken. A colon is for the tags of SES, such as ses:configuration-set (2026-12-29)'
+  - at: [EventDestination.CloudWatchDestination.DimensionConfigurations.DefaultDimensionValue]
+    max: 255
+    pattern: ^[a-zA-Z0-9_@.-]+$
+    why: 'Invalid default value <a b> for dimension <d>: only alphanumeric ASCII characters, "_", "@", ".", and "-" are allowed (2026-12-29)'
+sesv2:CreateContactList:
+  - at: [ContactListName, Topics.TopicName]
+    max: 64
+    pattern: ^[a-zA-Z0-9_-]+$
+    why: ContactListName can contain up to 64 characters. Only alphanumeric characters, underscores(_) and hyphens(-) are allowed (2026-12-29)
+  - at: [Description, Topics.Description]
+    max: 500
+    why: List description can contain up to 500 characters (2026-12-29)
+  - at: [Topics.DisplayName]
+    max: 128
+    why: Topic DisplayName can contain up to <128> characters (2026-12-29)
+api-gateway:CreateUsagePlan:
+  - at: [throttle.burstLimit, throttle.rateLimit, quota.offset]
+    min: 0
+    why: Usage Plan throttle rate limit and burst limit must be numeric and greater than zero, for -1. 0 is taken (2026-12-29)
+eventbridge:PutRule:
+  - at: [ScheduleExpression]
+    pattern: ^(rate\(.+\)|cron\(.+\))?$
+    why: Parameter ScheduleExpression is not valid (2026-12-29)
+rds:CreateDBCluster:
+  - at: [DBClusterIdentifier]
+    max: 63
+    why: Invalid database cluster identifier, for 64 characters (2026-12-29)
+rds:CreateDBInstance:
+  - at: [DBInstanceIdentifier]
+    max: 63
+    why: Invalid database identifier, for 64 characters (2026-12-29)
+neptune:CreateDBCluster:
+  - at: [DBClusterIdentifier]
+    max: 63
+    why: Invalid database cluster identifier, for 64 characters (2026-12-29)
+docdb:CreateDBCluster:
+  - at: [DBClusterIdentifier]
+    max: 63
+    why: Invalid database cluster identifier, for 64 characters (2026-12-29)
+elasticache:CreateReplicationGroup:
+  - at: [NumCacheClusters]
+    min: 1
+    max: 6
+    why: The number of replicas per node group must be within 0 and 5 (2026-12-29)
+  - at: [ReplicasPerNodeGroup]
+    min: 0
+    max: 5
+    why: The number of replicas per node group must be within 0 and 5 (2026-12-29)
+elasticache:CreateUserGroup:
+  - at: [UserGroupId]
+    max: 40
+    pattern: ^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$
+    why: User group id must begin with a letter; must contain only ASCII letters, digits, and hyphens; and must not end with a hyphen or contain two consecutive hyphens (2026-12-29)
+redshift:CreateCluster:
+  - at: [ClusterIdentifier]
+    max: 63
+    why: The parameter ClusterIdentifier is not a valid identifier because it is longer than 63 characters (2026-12-29)
+redshift:CreateClusterSnapshot:
+  - at: [SnapshotIdentifier]
+    max: 255
+    why: The parameter DBSnapshotIdentifier is not a valid identifier because it is longer than 255 characters (2026-12-29)
+redshift:CreateEventSubscription:
+  - at: [SubscriptionName]
+    max: 255
+    pattern: ^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$
+    why: The parameter Subscription Identifier is not a valid identifier (2026-12-29)
+redshift-serverless:CreateNamespace:
+  - at: [adminUsername]
+    max: 127
+    pattern: ^[a-zA-Z][a-zA-Z0-9_+.@-]*$
+    why: "The AdminUsername parameter must begin with a letter, contain only alphanumeric characters, underscore ('_'), plus sign ('+'), dot ('.'), at ('@'), or hyphen ('-'), and be less than 128 characters (2026-12-29)"
+  - at: [dbName]
+    max: 64
+    pattern: ^[a-zA-Z][a-zA-Z0-9_+.@-]*$
+    why: The same for DbName, with less than 64 characters. 65 were turned down (2026-12-29)
+elastic-load-balancing-v2:CreateListener:
+  - at: [DefaultActions.AuthenticateOidcConfig.Issuer, DefaultActions.AuthenticateOidcConfig.AuthorizationEndpoint, DefaultActions.AuthenticateOidcConfig.TokenEndpoint, DefaultActions.AuthenticateOidcConfig.UserInfoEndpoint]
+    pattern: ^[Hh][Tt][Tt][Pp][Ss]://\S+$
+    why: The 'x' URL is not valid. The 'http://example.com' URL is not accepted here due to not using the HTTPS protocol (2026-12-29)
+  - at: [DefaultActions.RedirectConfig.Path]
+    pattern: ^/
+    why: The Path parameter must be a valid path, should start with a '/' (2026-12-29)
+  - at: [DefaultActions.RedirectConfig.Port]
+    pattern: ^(#\{port\}|[1-9][0-9]{0,4})$
+    why: The Port parameter must be either an integer between 1 and 65535 or '#{port}' (2026-12-29)
+elastic-load-balancing-v2:CreateRule:
+  - at: [Actions.AuthenticateOidcConfig.Issuer, Actions.AuthenticateOidcConfig.AuthorizationEndpoint, Actions.AuthenticateOidcConfig.TokenEndpoint, Actions.AuthenticateOidcConfig.UserInfoEndpoint]
+    pattern: ^[Hh][Tt][Tt][Pp][Ss]://\S+$
+    why: The 'x' URL is not valid. The 'http://example.com' URL is not accepted here due to not using the HTTPS protocol (2026-12-29)
+  - at: [Actions.RedirectConfig.Path]
+    pattern: ^/
+    why: The Path parameter must be a valid path, should start with a '/' (2026-12-29)
+  - at: [Actions.RedirectConfig.Port]
+    pattern: ^(#\{port\}|[1-9][0-9]{0,4})$
+    why: The Port parameter must be either an integer between 1 and 65535 or '#{port}' (2026-12-29)
+cloudtrail:CreateTrail:
+  - at: [Name]
+    min: 3
+    pattern: ^[a-zA-Z0-9._-]+$
+    why: Trail name or ARN can only contain uppercase letters, lowercase letters, numbers, periods (.), hyphens (-), and underscores (_). Minimum allowed length 3 characters (2026-12-29)
+  - at: [S3KeyPrefix]
+    max: 200
+    why: S3 prefix is longer than maximum length, for 201 characters (2026-12-29)
+batch:CreateJobQueue:
+  - at: [priority]
+    min: 0
+    max: 1000
+    why: Job queue priority must be within valid range [0, 1000] (2026-12-29)
+cloudfront:CreateCachePolicy:
+  - at: [CachePolicyConfig.MinTTL, CachePolicyConfig.MaxTTL, CachePolicyConfig.DefaultTTL]
+    min: 0
+    why: The parameter MinTTL is not within allowed range, for -1 (2026-12-29)
+  - at: [CachePolicyConfig.Comment]
+    max: 128
+    why: The parameter Comment is too big, for 129 characters (2026-12-29)
+cloudfront:CreateResponseHeadersPolicy:
+  - at: [ResponseHeadersPolicyConfig.Comment]
+    max: 128
+    why: The parameter Comment is too big, for 129 characters (2026-12-29)
+cloudwatch:PutCompositeAlarm:
+  - at: [ActionsSuppressorWaitPeriod, ActionsSuppressorExtensionPeriod]
+    min: 0
+    max: 86400
+    why: 'Invalid range for parameter ActionsSuppressorWaitPeriod, value: -1, valid range: 0-86400 (2026-12-29)'
+mq:CreateBroker:
+  - at: [MaintenanceWindowStartTime.TimeOfDay]
+    pattern: ^[0-9]{1,2}:[0-9]{2}(:[0-9]{2})?$
+    why: Specify time in 24-hour format and use only numbers separated by a colon (2026-12-29)
+rds:CreateOptionGroup:
+  - at: [OptionGroupDescription]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter OptionGroupDescription must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. OptionGroupDescription is too long. Maximum length is 255 (2026-12-29)
+rds:CreateDBParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+rds:CreateDBClusterParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+rds:CreateDBSubnetGroup:
+  - at: [DBSubnetGroupDescription]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter DBSubnetGroupDescription must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. DBSubnetGroupDescription is too long. Maximum length is 255 (2026-12-29)
+docdb:CreateDBClusterParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+docdb:CreateDBSubnetGroup:
+  - at: [DBSubnetGroupDescription]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter DBSubnetGroupDescription must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. DBSubnetGroupDescription is too long. Maximum length is 255 (2026-12-29)
+neptune:CreateDBParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+neptune:CreateDBClusterParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+neptune:CreateDBSubnetGroup:
+  - at: [DBSubnetGroupDescription]
+    max: 255
+    pattern: ^[\u0020-\u00FF]*$
+    why: The parameter DBSubnetGroupDescription must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. DBSubnetGroupDescription is too long. Maximum length is 255 (2026-12-29)
+elasticache:CreateCacheSubnetGroup:
+  - at: [CacheSubnetGroupDescription]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter CacheSubnetGroupDescription must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. CacheSubnetGroupDescription is too long. Maximum length is 255 (2026-12-29)
+elasticache:CreateCacheParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+memorydb:CreateParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+dax:CreateSubnetGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+dax:CreateParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+redshift:CreateClusterSubnetGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+redshift:CreateClusterParameterGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter Description must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. Description is too long. Maximum length is 255 (2026-12-29)
+database-migration-service:CreateReplicationSubnetGroup:
+  - at: [ReplicationSubnetGroupDescription]
+    max: 255
+    pattern: ^[\t\n\r\u0020-\u00FF]*$
+    why: The parameter ReplicationSubnetGroupDescription must not contain non-printable control characters, for テスト and —, while é and ÿ are taken. ReplicationSubnetGroupDescription is too long. Maximum length is 255 (2026-12-29)
+memorydb:CreateSubnetGroup:
+  - at: [Description]
+    max: 255
+    pattern: ^[\t\n\r\u0020-;=?-\u00FF]*$
+    why: The parameter description must not contain < and > characters. The rest is as for CreateParameterGroup (2026-12-29)
+ec2:CreateNetworkInterface:
+  - at: [Description]
+    max: 255
+    pattern: ^[a-zA-Z0-9. _\-:/()#,@\[\]+=&;{}!$*]*$
+    why: 'Invalid interface description. Valid descriptions are strings less than 256 characters from the following set: a-zA-Z0-9. _-:/()#,@[]+=&;{}!$* (2026-12-29)'
+ec2:CreateSnapshot:
+  - at: [Description]
+    max: 255
+    pattern: ^[\u0000-\u007F]*$
+    why: Value (テスト用) for parameter description is invalid. Character sets beyond ASCII are not supported (2026-12-29)
+ec2:CreateLaunchTemplate:
+  - at: [VersionDescription]
+    max: 255
+    why: Launch template version description must be less than 256 characters (2026-12-29)
+ec2:CreateManagedPrefixList:
+  - at: [Entries.Description]
+    max: 255
+    why: A description can be up to (255) characters in length (2026-12-29)
+ec2:CreateTrafficMirrorFilter:
+  - at: [Description]
+    max: 255
+    why: Description cannot be greater than 255 characters (2026-12-29)
+cloudfront:CreateFunction:
+  - at: [FunctionConfig.Comment]
+    max: 128
+    why: The parameter Comment is too big, for 129 characters (2026-12-29)
+cloudfront:CreateCloudFrontOriginAccessIdentity:
+  - at: [CloudFrontOriginAccessIdentityConfig.Comment]
+    max: 128
+    why: The parameter Comment is too big, for 129 characters (2026-12-29)
+cloudfront:CreateOriginAccessControl:
+  - at: [OriginAccessControlConfig.Description]
+    max: 256
+    why: The parameter Description is too big, for 257 characters (2026-12-29)

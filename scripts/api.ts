@@ -3,7 +3,8 @@
  *
  *   npm run api                 checks model/api. No network
  *   npm run api -- --update     makes model/api from aws/api-models-aws at the commit in model/extra.yaml
- *                               (MODELS=<a checkout> reads it from disk)
+ *                               (MODELS=<a checkout> reads it from disk), without the limits in model/api-wrong.yaml
+ *                               and with those in model/api-more.yaml
  *
  * One file per service, named as its package in the AWS SDK for JavaScript (@aws-sdk/client-<name>).
  */
@@ -90,7 +91,7 @@ export function patternOf(p: string): string | undefined {
 }
 
 /** Which limits of which shapes are wrong (model/api-wrong.yaml) */
-type Wrong = Record<string, { drop: ('min' | 'max' | 'pattern')[]; why: string }>;
+type Wrong = Record<string, { drop?: ('min' | 'max' | 'pattern')[]; pattern?: string; why: string }>;
 
 /** Turns the model of one service into the short form. Returns the name of its package too */
 export function convert(model: { shapes: Record<string, Smithy> }, wrong: Wrong = {}): { name: string; api: ApiService } {
@@ -136,7 +137,9 @@ export function convert(model: { shapes: Record<string, Smithy> }, wrong: Wrong 
     const { min, max } = traits['smithy.api#length'] ?? traits['smithy.api#range'] ?? {};
     if (min !== undefined) out.min = Number(min);
     if (max !== undefined) out.max = Number(max);
-    for (const limit of wrong[`${name}#${m.target.split('#')[1]}`]?.drop ?? []) delete out[limit];
+    const fix = wrong[`${name}#${m.target.split('#')[1]}`];
+    for (const limit of fix?.drop ?? []) delete out[limit];
+    if (fix?.pattern) out.pattern = fix.pattern;
     return at;
   };
 
@@ -147,6 +150,38 @@ export function convert(model: { shapes: Record<string, Smithy> }, wrong: Wrong 
     operations[id.split('#')[1]] = !input || input === 'smithy.api#Unit' ? -1 : add({ target: input });
   }
   return { name, api: { operations, shapes } };
+}
+
+/** service:Operation -> limits that AWS keeps to and its model does not say (model/api-more.yaml) */
+export type More = Record<string, { at: string[]; min?: number; max?: number; pattern?: string; why: string }[]>;
+
+/** Adds them. Each place gets shapes of its own, since other operations and members use the same ones */
+export function addMore(name: string, a: ApiService, more: More): void {
+  const copied = new Set<number>();
+  const own = (i: number): number => {
+    if (copied.has(i)) return i;
+    const at = a.shapes.push({ ...a.shapes[i], ...(a.shapes[i].s && { s: { ...a.shapes[i].s } }) }) - 1;
+    copied.add(at);
+    return at;
+  };
+  for (const [key, limits] of Object.entries(more)) {
+    const [service, operation] = key.split(':');
+    if (service !== name) continue;
+    if (!(a.operations[operation] >= 0)) throw new Error(`api-more.yaml: no operation ${key}`);
+    a.operations[operation] = own(a.operations[operation]);
+    for (const { at, min, max, pattern } of limits) {
+      for (const member of at) {
+        let here = a.shapes[a.operations[operation]];
+        for (const n of member.split('.')) {
+          for (; here.l !== undefined; here = a.shapes[here.l]) here.l = own(here.l);
+          if (here.s?.[n] === undefined) throw new Error(`api-more.yaml: ${key} has no ${member}`);
+          here.s[n] = own(here.s[n]);
+          here = a.shapes[here.s[n]];
+        }
+        Object.assign(here, { ...(min !== undefined && { min }), ...(max !== undefined && { max }), ...(pattern && { pattern }) });
+      }
+    }
+  }
 }
 
 /** What an input breaks. Names the kind of limit and the place */
@@ -211,6 +246,8 @@ function checkout(): string {
 
 function update(): void {
   const wrong = YAML.parse(fs.readFileSync(path.join(ROOT, 'model', 'api-wrong.yaml'), 'utf8')) as Wrong;
+  const more = YAML.parse(fs.readFileSync(path.join(ROOT, 'model', 'api-more.yaml'), 'utf8')) as More;
+  const left = new Set(Object.keys(more).map((k) => k.split(':')[0]));
   const from = path.join(checkout(), 'models');
   fs.rmSync(DIR, { recursive: true, force: true });
   fs.mkdirSync(DIR, { recursive: true });
@@ -220,12 +257,15 @@ function update(): void {
     const file = fs.readdirSync(path.join(versions, newest)).find((f) => f.endsWith('.json'))!;
     const model = JSON.parse(fs.readFileSync(path.join(versions, newest, file), 'utf8')) as { shapes: Record<string, Smithy> };
     const { name, api } = convert(model, wrong);
+    addMore(name, api, more);
+    left.delete(name);
     const problems = problemsInExamples(model, api);
     if (problems.length > 0) throw new Error(`${name}: the limits turn down an example of AWS\n  ${problems.join('\n  ')}`);
     const to = path.join(DIR, `${name}.json`);
     if (fs.existsSync(to)) throw new Error(`${s}: there is a ${name} already`);
     fs.writeFileSync(to, print(api));
   }
+  if (left.size > 0) throw new Error(`api-more.yaml: no service ${[...left].join(', ')}`);
 }
 
 function main(): void {

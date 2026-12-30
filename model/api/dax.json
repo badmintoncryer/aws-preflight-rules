@@ -1,4 +1,4 @@
-{"operations":{"CreateCluster":0,"CreateParameterGroup":11,"CreateSubnetGroup":12,"DecreaseReplicationFactor":14,"DeleteCluster":16,"DeleteParameterGroup":17,"DeleteSubnetGroup":18,"DescribeClusters":19,"DescribeDefaultParameters":22,"DescribeEvents":23,"DescribeParameterGroups":26,"DescribeParameters":28,"DescribeSubnetGroups":29,"IncreaseReplicationFactor":31,"ListTags":32,"RebootNode":33,"TagResource":34,"UntagResource":35,"UpdateCluster":37,"UpdateParameterGroup":38,"UpdateSubnetGroup":41},
+{"operations":{"CreateCluster":0,"CreateParameterGroup":44,"CreateSubnetGroup":42,"DecreaseReplicationFactor":14,"DeleteCluster":16,"DeleteParameterGroup":17,"DeleteSubnetGroup":18,"DescribeClusters":19,"DescribeDefaultParameters":22,"DescribeEvents":23,"DescribeParameterGroups":26,"DescribeParameters":28,"DescribeSubnetGroups":29,"IncreaseReplicationFactor":31,"ListTags":32,"RebootNode":33,"TagResource":34,"UntagResource":35,"UpdateCluster":37,"UpdateParameterGroup":38,"UpdateSubnetGroup":41},
 "shapes":[
 {"s":{"ClusterName":1,"NodeType":1,"Description":1,"ReplicationFactor":2,"AvailabilityZones":3,"SubnetGroupName":1,"SecurityGroupIds":4,"PreferredMaintenanceWindow":1,"NotificationTopicArn":1,"IamRoleArn":1,"ParameterGroupName":1,"Tags":5,"SSESpecification":7,"ClusterEndpointEncryptionType":9,"NetworkType":10},"r":["ClusterName","NodeType","ReplicationFactor","IamRoleArn"]},
 {"t":"string"},
@@ -41,5 +41,9 @@
 {"s":{"ParameterGroupName":1,"ParameterNameValues":39},"r":["ParameterGroupName","ParameterNameValues"]},
 {"l":40},
 {"s":{"ParameterName":1,"ParameterValue":1}},
-{"s":{"SubnetGroupName":1,"Description":1,"SubnetIds":13},"r":["SubnetGroupName"]}
+{"s":{"SubnetGroupName":1,"Description":1,"SubnetIds":13},"r":["SubnetGroupName"]},
+{"s":{"SubnetGroupName":1,"Description":43,"SubnetIds":13},"r":["SubnetGroupName","SubnetIds"]},
+{"t":"string","max":255,"pattern":"^[\\t\\n\\r\\u0020-\\u00FF]*$"},
+{"s":{"ParameterGroupName":1,"Description":45},"r":["ParameterGroupName"]},
+{"t":"string","max":255,"pattern":"^[\\t\\n\\r\\u0020-\\u00FF]*$"}
 ]}

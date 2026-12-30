@@ -186,7 +186,7 @@
 {"t":"number","min":5,"max":86400},
 {"t":"number","min":1,"max":20},
 {"s":{"kendraIndex":186,"queryFilterStringEnabled":38,"queryFilterString":187},"r":["kendraIndex"]},
-{"t":"string","pattern":"^arn:aws:kendra:[a-z]+-[a-z]+-[0-9]:[0-9]{12}:index\\/[a-zA-Z0-9][a-zA-Z0-9_-]*$","min":32,"max":2048},
+{"t":"string","pattern":"^arn:aws[a-zA-Z-]*:kendra:[a-z]+-[a-z]+-[0-9]:[0-9]{12}:index\\/[a-zA-Z0-9][a-zA-Z0-9_-]*$","min":32,"max":2048},
 {"t":"string","min":1,"max":5000},
 {"s":{"initialResponse":118,"nextStep":136,"conditional":148,"codeHook":175}},
 {"s":{"dataSourceConfiguration":190,"bedrockModelConfiguration":80}},

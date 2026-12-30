@@ -1,4 +1,4 @@
-{"operations":{"CreateBroker":0,"CreateConfiguration":19,"CreateTags":20,"CreateUser":21,"DeleteBroker":22,"DeleteConfiguration":23,"DeleteTags":24,"DeleteUser":25,"DescribeBroker":26,"DescribeBrokerEngineTypes":27,"DescribeBrokerInstanceOptions":29,"DescribeConfiguration":30,"DescribeConfigurationRevision":31,"DescribeSharedResources":32,"DescribeUser":33,"ListBrokers":34,"ListConfigurationRevisions":35,"ListConfigurations":36,"ListTags":37,"ListUsers":38,"Promote":39,"RebootBroker":41,"UpdateBroker":42,"UpdateConfiguration":43,"UpdateUser":44},
+{"operations":{"CreateBroker":45,"CreateConfiguration":19,"CreateTags":20,"CreateUser":21,"DeleteBroker":22,"DeleteConfiguration":23,"DeleteTags":24,"DeleteUser":25,"DescribeBroker":26,"DescribeBrokerEngineTypes":27,"DescribeBrokerInstanceOptions":29,"DescribeConfiguration":30,"DescribeConfigurationRevision":31,"DescribeSharedResources":32,"DescribeUser":33,"ListBrokers":34,"ListConfigurationRevisions":35,"ListConfigurations":36,"ListTags":37,"ListUsers":38,"Promote":39,"RebootBroker":41,"UpdateBroker":42,"UpdateConfiguration":43,"UpdateUser":44},
 "shapes":[
 {"s":{"AuthenticationStrategy":1,"AutoMinorVersionUpgrade":2,"BrokerName":3,"Configuration":4,"CreatorRequestId":3,"DeploymentMode":6,"EncryptionOptions":7,"EngineType":8,"EngineVersion":3,"HostInstanceType":3,"LdapServerMetadata":9,"Logs":11,"MaintenanceWindowStartTime":12,"PubliclyAccessible":2,"SecurityGroups":10,"StorageSize":5,"StorageType":14,"SubnetIds":10,"Tags":15,"Users":16,"DataReplicationMode":18,"DataReplicationPrimaryBrokerArn":3},"r":["BrokerName","DeploymentMode","EngineType","HostInstanceType","PubliclyAccessible"]},
 {"t":"string","enum":["SIMPLE","LDAP","CONFIG_MANAGED"]},
@@ -44,5 +44,8 @@
 {"s":{"BrokerId":3},"r":["BrokerId"]},
 {"s":{"AuthenticationStrategy":1,"AutoMinorVersionUpgrade":2,"BrokerId":3,"Configuration":4,"EngineVersion":3,"HostInstanceType":3,"LdapServerMetadata":9,"Logs":11,"MaintenanceWindowStartTime":12,"ResourceShareArns":10,"SecurityGroups":10,"StorageSize":5,"DataReplicationMode":18},"r":["BrokerId"]},
 {"s":{"ConfigurationId":3,"Data":3,"Description":3},"r":["ConfigurationId","Data"]},
-{"s":{"BrokerId":3,"ConsoleAccess":2,"Groups":10,"Password":3,"Username":3,"ReplicationUser":2},"r":["BrokerId","Username"]}
+{"s":{"BrokerId":3,"ConsoleAccess":2,"Groups":10,"Password":3,"Username":3,"ReplicationUser":2},"r":["BrokerId","Username"]},
+{"s":{"AuthenticationStrategy":1,"AutoMinorVersionUpgrade":2,"BrokerName":3,"Configuration":4,"CreatorRequestId":3,"DeploymentMode":6,"EncryptionOptions":7,"EngineType":8,"EngineVersion":3,"HostInstanceType":3,"LdapServerMetadata":9,"Logs":11,"MaintenanceWindowStartTime":46,"PubliclyAccessible":2,"SecurityGroups":10,"StorageSize":5,"StorageType":14,"SubnetIds":10,"Tags":15,"Users":16,"DataReplicationMode":18,"DataReplicationPrimaryBrokerArn":3},"r":["BrokerName","DeploymentMode","EngineType","HostInstanceType","PubliclyAccessible"]},
+{"s":{"DayOfWeek":13,"TimeOfDay":47,"TimeZone":3},"r":["DayOfWeek","TimeOfDay"]},
+{"t":"string","pattern":"^[0-9]{1,2}:[0-9]{2}(:[0-9]{2})?$"}
 ]}

@@ -1,7 +1,7 @@
 /** scripts/api.ts: the limits of the AWS API in short form */
 import * as fs from 'fs';
 import * as path from 'path';
-import { type ApiService, breaks, convert, patternOf } from '../scripts/api';
+import { addMore, type ApiService, breaks, convert, patternOf } from '../scripts/api';
 
 const service = (name: string) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'model', 'api', `${name}.json`), 'utf8')) as ApiService;
 
@@ -36,6 +36,15 @@ test('a model becomes operations and shapes', () => {
   ]);
 });
 
+test('a limit that the model lacks goes to one operation only', () => {
+  // The two operations take the same structure
+  const api: ApiService = { operations: { Make: 0, Change: 0 }, shapes: [{ s: { Names: 1, Name: 2 } }, { l: 2 }, { t: 'string' }] };
+  addMore('x', api, { 'x:Make': [{ at: ['Names', 'Name'], max: 2, why: '' }], 'other:Make': [{ at: ['Nothing'], why: '' }] });
+  expect(breaks(api, api.operations.Make, { Name: 'abc', Names: ['a', 'b', 'abc'] })).toEqual(['.Name: out of range', '.Names: 3 items']);
+  expect(breaks(api, api.operations.Change, { Name: 'abc', Names: ['a', 'b', 'abc'] })).toEqual([]);
+  expect(() => addMore('x', api, { 'x:Make': [{ at: ['Nope'], why: '' }] })).toThrow('x:Make has no Nope');
+});
+
 test('a pattern is for the whole value, unless it stands for a part', () => {
   expect(patternOf('[0-9a-zA-Z-_.]+')).toBe('^(?:[0-9a-zA-Z-_.]+)$');
   for (const part of ['\\S', '\\{####\\}', '^arn:', '^[a-z]+$']) expect(patternOf(part)).toBe(part);
@@ -52,6 +61,15 @@ test.each([
   ['ssm', 'PutParameter', { Name: 'n', Value: 'v', Type: 'string' }, '.Type: not one of the values'],
   ['ssm', 'PutParameter', { Name: 'n', Value: 'v', Tags: { a: 'b' } }, '.Tags: not a list'],
   ['ssm', 'PutParameter', { Name: 'n', Value: 'v', Type: 'String', Description: 'a'.repeat(1024) }, undefined],
+  // From model/api-more.yaml
+  ['ec2', 'CreateSecurityGroup', { GroupName: 'g', Description: "it's" }, '.Description: does not match'],
+  ['ec2', 'CreateSecurityGroup', { GroupName: 'g', Description: 'a'.repeat(256) }, '.Description: out of range'],
+  ['ec2', 'CreateSecurityGroup', { GroupName: 'g', Description: 'a. _-:/()#,@[]+=&;{}!$*' }, undefined],
+  ['rds', 'CreateDBSubnetGroup', { DBSubnetGroupName: 'g', DBSubnetGroupDescription: '\u30c6\u30b9\u30c8', SubnetIds: ['s'] }, '.DBSubnetGroupDescription: does not match'],
+  ['rds', 'CreateDBSubnetGroup', { DBSubnetGroupName: 'g', DBSubnetGroupDescription: "it's \u00e9", SubnetIds: ['s'] }, undefined],
+  // From model/api-wrong.yaml
+  ['cognito-identity-provider', 'CreateUserPoolClient', { UserPoolId: 'us-east-1_a', ClientName: 'app (dev)' }, undefined],
+  ['cognito-identity-provider', 'CreateUserPoolClient', { UserPoolId: 'us-east-1_a', ClientName: 'app!' }, '.ClientName: does not match'],
   ['iam', 'CreatePolicy', { PolicyName: 'p', PolicyDocument: '{}', Description: 'a'.repeat(1001) }, '.Description: out of range'],
   ['iam', 'CreateRole', { RoleName: 'r', AssumeRolePolicyDocument: '{}', Description: 'a \u2014 b' }, '.Description: does not match'],
   ['lambda', 'CreateFunction', { FunctionName: 'f', Role: 'arn:aws:iam::123456789012:role/r', Code: {}, Handler: 'index .handler' }, '.Handler: does not match'],

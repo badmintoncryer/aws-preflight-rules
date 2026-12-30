@@ -37,7 +37,7 @@
 {"t":"string"},
 {"l":36,"min":0,"max":5},
 {"s":{"Key":37,"Values":38}},
-{"t":"string","pattern":"^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$","min":1,"max":163},
+{"t":"string","pattern":"^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$","min":1,"max":163},
 {"l":39,"min":0,"max":50},
 {"t":"string"},
 {"t":"string","min":1,"max":256},

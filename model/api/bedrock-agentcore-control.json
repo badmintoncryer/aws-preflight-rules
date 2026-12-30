@@ -29,7 +29,7 @@
 {"t":"string","pattern":"^[a-zA-Z][a-zA-Z0-9_]{0,47}$"},
 {"s":{"containerConfiguration":28,"codeConfiguration":30}},
 {"s":{"containerUri":29},"r":["containerUri"]},
-{"t":"string","pattern":"^(([0-9]{12})\\.dkr\\.ecr\\.([a-z0-9-]+)\\.amazonaws\\.com(\\.cn)?|public\\.ecr\\.aws)/((?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*)(?::([^:@]{1,300}))?(?:@(.+))?$","min":1,"max":1024},
+{"t":"string","pattern":"^(([0-9]{12})\\.dkr\\.ecr\\.([a-z0-9-]+)\\.([a-z0-9-]+(?:\\.[a-z0-9-]+)+)|public\\.ecr\\.aws)/((?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*)(?::([^:@]{1,300}))?(?:@(.+))?$","min":1,"max":1024},
 {"s":{"code":31,"runtime":36,"entryPoint":37},"r":["code","runtime","entryPoint"]},
 {"s":{"s3":32}},
 {"s":{"bucket":33,"prefix":34,"versionId":35},"r":["bucket","prefix"]},
