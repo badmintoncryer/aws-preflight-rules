@@ -8,8 +8,10 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-30 us-east-1: fail -> \"Error executing request, Exception : managedInstancesProvider is required for ECS_MANAGED_INSTANCES., RequestId: 077992c3-0718-4607-8e98-e68cdd03e1ae\" (ROLLBACK_COMPLETE); fail.subnets -> \"Error executing request, Exception : subnets is not applicable for ECS_MANAGED_INSTANCES., RequestId: f06553cf-20c0-4f96-ad63-7e12ec16dbfb\" (ROLLBACK_COMPLETE); fail.groups -> \"Error executing request, Exception : securityGroupIds is not applicable for ECS_MANAGED_INSTANCES., RequestId: 6397172f-61df-497d-923d-cb305eba2808\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Error executing request, Exception : managedInstancesProvider is required for ECS_MANAGED_INSTANCES., RequestId: 077992c3-0718-4607-8e98-e68cdd03e1ae\" (ROLLBACK_COMPLETE); fail.subnets -> \"Error executing request, Exception : subnets is not applicable for ECS_MANAGED_INSTANCES., RequestId: f06553cf-20c0-4f96-ad63-7e12ec16dbfb\" (ROLLBACK_COMPLETE); fail.groups -> \"Error executing request, Exception : securityGroupIds is not applicable for ECS_MANAGED_INSTANCES., RequestId: 6397172f-61df-497d-923d-cb305eba2808\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without ManagedInstancesProvider, so omissionFails rests on that run"
   expect: "managedInstancesProvider is required for ECS_MANAGED_INSTANCES"
   expect-subnets: "subnets is not applicable for ECS_MANAGED_INSTANCES"
   expect-groups: "is not applicable for ECS_MANAGED_INSTANCES"
 addedOn: 2026-12-30
+omissionFails:
+  - "AWS::Batch::ComputeEnvironment.ComputeResources.ManagedInstancesProvider"

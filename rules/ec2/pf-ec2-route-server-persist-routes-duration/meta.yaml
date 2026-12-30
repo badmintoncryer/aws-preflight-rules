@@ -8,7 +8,9 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-30 us-east-1: fail -> \"Cannot enable persist routes without persist routes duration.\" (ROLLBACK_COMPLETE); fail.disabled -> \"PersistRoutesDuration must only be specified when PersistRoutes is enabled\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Cannot enable persist routes without persist routes duration.\" (ROLLBACK_COMPLETE); fail.disabled -> \"PersistRoutesDuration must only be specified when PersistRoutes is enabled\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without PersistRoutesDuration, so omissionFails rests on that run"
   expect: "Cannot enable persist routes without persist routes duration"
   expect-disabled: "PersistRoutesDuration must only be specified when PersistRoutes is enabled"
 addedOn: 2026-12-30
+omissionFails:
+  - "AWS::EC2::RouteServer.PersistRoutesDuration"

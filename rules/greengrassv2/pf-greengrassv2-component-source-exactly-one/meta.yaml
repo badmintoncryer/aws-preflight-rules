@@ -8,7 +8,9 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid Input: The request doesn't specify a recipe or a Lambda function. Add an inline recipe or a Lambda function and try again.\" (ROLLBACK_COMPLETE); fail.both -> \"LambdaFunction and InlineRecipe should not be both provided.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid Input: The request doesn't specify a recipe or a Lambda function. Add an inline recipe or a Lambda function and try again.\" (ROLLBACK_COMPLETE); fail.both -> \"LambdaFunction and InlineRecipe should not be both provided.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without InlineRecipe, so omissionFails rests on that run"
   expect: "The request doesn't specify a recipe or a Lambda function"
   expect-both: "LambdaFunction and InlineRecipe should not be both provided"
 addedOn: 2026-12-30
+omissionFails:
+  - "AWS::GreengrassV2::ComponentVersion.InlineRecipe"

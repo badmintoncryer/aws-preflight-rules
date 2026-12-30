@@ -8,13 +8,15 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-30 us-east-1: fail -> \"Must specify compute configuration for ATTRIBUTE_BASED_COMPUTE compute type\" (ROLLBACK_COMPLETE); fail.environment -> \"Attribute based compute is not supported for MAC_ARM\" (ROLLBACK_COMPLETE); fail.windowsec2 -> \"Attribute based compute is not supported for WINDOWS_EC2\" (ROLLBACK_COMPLETE); fail.linuxec2 -> \"Attribute based compute is not supported for LINUX_EC2\" (ROLLBACK_COMPLETE); fail.armec2 -> \"Attribute based compute is not supported for ARM_EC2\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE (CodeBuild keeps a fleet for one hour and bills for it, so do not deploy the pass template again without a need)"
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Must specify compute configuration for ATTRIBUTE_BASED_COMPUTE compute type\" (ROLLBACK_COMPLETE); fail.environment -> \"Attribute based compute is not supported for MAC_ARM\" (ROLLBACK_COMPLETE); fail.windowsec2 -> \"Attribute based compute is not supported for WINDOWS_EC2\" (ROLLBACK_COMPLETE); fail.linuxec2 -> \"Attribute based compute is not supported for LINUX_EC2\" (ROLLBACK_COMPLETE); fail.armec2 -> \"Attribute based compute is not supported for ARM_EC2\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE (CodeBuild keeps a fleet for one hour and bills for it, so do not deploy the pass template again without a need). The target of fail is the target of the pass template without ComputeConfiguration, so omissionFails rests on that run"
   expect: "Must specify compute configuration for ATTRIBUTE_BASED_COMPUTE compute type"
   expect-environment: "Attribute based compute is not supported for MAC_ARM"
   expect-windowsec2: "Attribute based compute is not supported for WINDOWS_EC2"
   expect-linuxec2: "Attribute based compute is not supported for LINUX_EC2"
   expect-armec2: "Attribute based compute is not supported for ARM_EC2"
 addedOn: 2026-12-30
+omissionFails:
+  - "AWS::CodeBuild::Fleet.ComputeConfiguration"
 variants:
   - { path: EnvironmentType, to: "WINDOWS_SERVER_2019_CONTAINER", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
   - { path: EnvironmentType, to: "WINDOWS_SERVER_2022_CONTAINER", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

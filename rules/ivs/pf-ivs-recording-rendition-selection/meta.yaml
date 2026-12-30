@@ -8,8 +8,10 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-30 us-east-1: fail -> \"ValidationException: Request member: recordingConfiguration.renditionConfiguration failed to satisfy the constraints: recordingConfiguration.renditionConfiguration is invalid\" (ROLLBACK_COMPLETE); fail.all -> \"ValidationException: Request member: recordingConfiguration.renditionConfiguration failed to satisfy the constraints: recordingConfiguration.renditionConfiguration is invalid\" (ROLLBACK_COMPLETE); fail.none -> \"ValidationException: Request member: recordingConfiguration.renditionConfiguration failed to satisfy the constraints: recordingConfiguration.renditionConfiguration is invalid\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"ValidationException: Request member: recordingConfiguration.renditionConfiguration failed to satisfy the constraints: recordingConfiguration.renditionConfiguration is invalid\" (ROLLBACK_COMPLETE); fail.all -> \"ValidationException: Request member: recordingConfiguration.renditionConfiguration failed to satisfy the constraints: recordingConfiguration.renditionConfiguration is invalid\" (ROLLBACK_COMPLETE); fail.none -> \"ValidationException: Request member: recordingConfiguration.renditionConfiguration failed to satisfy the constraints: recordingConfiguration.renditionConfiguration is invalid\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without Renditions, so omissionFails rests on that run"
   expect: "recordingConfiguration.renditionConfiguration is invalid"
   expect-all: "recordingConfiguration.renditionConfiguration is invalid"
   expect-none: "recordingConfiguration.renditionConfiguration is invalid"
 addedOn: 2026-12-30
+omissionFails:
+  - "AWS::IVS::RecordingConfiguration.RenditionConfiguration.Renditions"

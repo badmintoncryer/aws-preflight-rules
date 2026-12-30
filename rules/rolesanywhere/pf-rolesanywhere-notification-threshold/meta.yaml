@@ -8,10 +8,12 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-30 us-east-1: fail -> \"Missing 'threshold' attribute for CA_CERTIFICATE_EXPIRY event in Notification Setting.\" (ROLLBACK_COMPLETE); fail.endentity -> \"Missing 'threshold' attribute for END_ENTITY_CERTIFICATE_EXPIRY event in Notification Setting.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Missing 'threshold' attribute for CA_CERTIFICATE_EXPIRY event in Notification Setting.\" (ROLLBACK_COMPLETE); fail.endentity -> \"Missing 'threshold' attribute for END_ENTITY_CERTIFICATE_EXPIRY event in Notification Setting.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without Threshold, so omissionFails rests on that run"
   expect: "Missing 'threshold' attribute for CA_CERTIFICATE_EXPIRY event in Notification Setting"
   expect-endentity: "Missing 'threshold' attribute for END_ENTITY_CERTIFICATE_EXPIRY event in Notification Setting"
 addedOn: 2026-12-30
+omissionFails:
+  - "AWS::RolesAnywhere::TrustAnchor.NotificationSettings.*.Threshold"
 variants:
   - { path: NotificationSettings.0.Event, to: "END_ENTITY_CERTIFICATE_EXPIRY", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
   - { path: Source.SourceType, to: "AWS_ACM_PCA", why: "the threshold belongs to the notification setting, whatever the source of the CA; both events were refused with a certificate bundle" }
