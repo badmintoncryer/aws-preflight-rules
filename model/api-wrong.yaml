@@ -42,6 +42,9 @@ datazone#UserIdentifier:
 directory-service#DirectoryConfigurationSettingValue:
   pattern: '^[a-zA-Z0-9_ ;,.=\-\[\]"]*$'
   why: The answer of AWS to UpdateSettings (2026-12-29)
+fis#ExperimentTemplateActionParameter:
+  drop: [pattern]
+  why: The model wants no spaces. CreateExperimentTemplate took JSON with spaces as documentParameters (2026-12-30)
 fsx#IpAddressRange:
   drop: [max]
   pattern: '^[^\u0000\u0085\u2028\u2029\r\n]{9,18}$'

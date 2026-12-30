@@ -32,7 +32,7 @@
 {"t":"string","pattern":"^[\\s\\S]+$","min":0,"max":512},
 {"m":[31,32]},
 {"t":"string","pattern":"^[\\S]+$","min":0,"max":64},
-{"t":"string","pattern":"^[\\S]+$","min":0,"max":1024},
+{"t":"string","min":0,"max":1024},
 {"m":[34,8]},
 {"t":"string","pattern":"^[\\S]+$","min":0,"max":64},
 {"l":36},
