@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EC2::ApplicationStatusCheck",
+      "Properties": {
+        "Protocol": "http",
+        "Port": 80,
+        "Path": "/",
+        "Interval": 60,
+        "Timeout": 31
+      }
+    }
+  }
+}

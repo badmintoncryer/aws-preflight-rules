@@ -1,0 +1,13 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CE::AnomalyMonitor",
+      "Properties": {
+        "MonitorName": "cdkpf-monitor",
+        "MonitorType": "DIMENSIONAL",
+        "MonitorDimension": "LINKED_ACCOUNT",
+        "MonitorSpecification": "{\"Tags\":{\"Key\":\"cdkpf\",\"Values\":[\"a\"]}}"
+      }
+    }
+  }
+}

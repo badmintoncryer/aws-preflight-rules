@@ -1,0 +1,70 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "spotfleet.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AmazonEC2SpotFleetTaggingRole"
+          }
+        ]
+      }
+    },
+    "Lt": {
+      "Type": "AWS::EC2::LaunchTemplate",
+      "Properties": {
+        "LaunchTemplateData": {
+          "InstanceType": "t3.nano",
+          "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}"
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::EC2::SpotFleet",
+      "Properties": {
+        "SpotFleetRequestConfigData": {
+          "IamFleetRole": {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          },
+          "TargetCapacity": 0,
+          "LaunchTemplateConfigs": [
+            {
+              "LaunchTemplateSpecification": {
+                "LaunchTemplateId": {
+                  "Ref": "Lt"
+                },
+                "Version": {
+                  "Fn::GetAtt": [
+                    "Lt",
+                    "LatestVersionNumber"
+                  ]
+                }
+              }
+            }
+          ],
+          "SpotMaintenanceStrategies": {
+            "CapacityRebalance": {
+              "ReplacementStrategy": "launch",
+              "TerminationDelay": 120
+            }
+          }
+        }
+      }
+    }
+  }
+}

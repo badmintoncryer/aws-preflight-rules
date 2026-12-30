@@ -1,0 +1,15 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::IoT::Command",
+      "Properties": {
+        "CommandId": "cdkpf-command",
+        "Namespace": "AWS-IoT",
+        "Payload": {
+          "Content": "YQ==",
+          "ContentType": "text/plain"
+        }
+      }
+    }
+  }
+}

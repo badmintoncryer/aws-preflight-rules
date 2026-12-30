@@ -1,0 +1,50 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "fis.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::FIS::ExperimentTemplate",
+      "Properties": {
+        "Description": "cdkpf",
+        "RoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "Targets": {},
+        "Tags": {
+          "Name": "cdkpf"
+        },
+        "StopConditions": [
+          {
+            "Source": "none"
+          }
+        ],
+        "Actions": {
+          "wait": {
+            "ActionId": "aws:fis:wait",
+            "Parameters": {
+              "duration": "PT1M"
+            }
+          }
+        }
+      }
+    }
+  }
+}

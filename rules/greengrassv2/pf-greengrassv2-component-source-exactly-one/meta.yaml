@@ -1,0 +1,14 @@
+id: pf-greengrassv2-component-source-exactly-one
+service: greengrassv2
+benchRegion: us-east-1
+resourceTypes: [AWS::GreengrassV2::ComponentVersion]
+severity: ERROR
+title: "A component version comes from InlineRecipe or LambdaFunction, exactly one"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-greengrassv2-componentversion.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid Input: The request doesn't specify a recipe or a Lambda function. Add an inline recipe or a Lambda function and try again.\" (ROLLBACK_COMPLETE); fail.both -> \"LambdaFunction and InlineRecipe should not be both provided.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "The request doesn't specify a recipe or a Lambda function"
+  expect-both: "LambdaFunction and InlineRecipe should not be both provided"
+addedOn: 2026-12-30

@@ -1,0 +1,26 @@
+{
+  "Resources": {
+    "Lg": {
+      "Type": "AWS::Logs::LogGroup"
+    },
+    "Target": {
+      "Type": "AWS::GameLift::GameSessionQueue",
+      "Properties": {
+        "Name": "cdkpf-queue",
+        "LogConfiguration": {
+          "DeliveryDestinations": [
+            {
+              "LogDestination": "S3",
+              "DestinationArn": {
+                "Fn::GetAtt": [
+                  "Lg",
+                  "Arn"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

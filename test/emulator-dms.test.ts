@@ -87,6 +87,8 @@ describe('emulator-sweep DMS mapper', () => {
       'pf-dms-description-printable/fail.profile.template.json: Target: resource type AWS::DMS::InstanceProfile is not mapped',
       'pf-dms-description-printable/fail.template.json: Target: resource type AWS::DMS::DataProvider is not mapped',
       'pf-dms-description-printable/pass.template.json: Target0: resource type AWS::DMS::DataProvider is not mapped',
+      'pf-dms-endpoint-s3-cdc-inserts-exclusive/fail.template.json: Bk: resource type AWS::S3::Bucket is not mapped',
+      'pf-dms-endpoint-s3-cdc-inserts-exclusive/pass.template.json: Bk: resource type AWS::S3::Bucket is not mapped',
     ]);
     const read = (id: string, k: string) => JSON.parse(fs.readFileSync(path.join(dir, id, 'templates', `${k}.template.json`), 'utf8'));
     const pass = read('pf-dms-subnet-group-az-coverage', 'pass');

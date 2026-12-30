@@ -1,0 +1,13 @@
+id: pf-logs-subscription-data-format-destination
+service: logs
+benchRegion: us-east-1
+resourceTypes: [AWS::Logs::SubscriptionFilter]
+severity: ERROR
+title: "FieldSelectionCriteria with @data_format does not go with DestinationArn"
+constraintSource: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: AWS::Logs::SubscriptionFilter. @data_format is only supported with otlpDestination\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "@data_format is only supported with otlpDestination"
+addedOn: 2026-12-30

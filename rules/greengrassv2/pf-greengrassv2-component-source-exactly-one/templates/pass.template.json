@@ -1,0 +1,10 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::GreengrassV2::ComponentVersion",
+      "Properties": {
+        "InlineRecipe": "{\"RecipeFormatVersion\":\"2020-01-25\",\"ComponentName\":\"cdkpf.component\",\"ComponentVersion\":\"1.0.0\",\"ComponentDescription\":\"cdkpf\",\"ComponentPublisher\":\"cdkpf\",\"Manifests\":[{\"Platform\":{\"os\":\"linux\"},\"Lifecycle\":{\"run\":\"true\"}}]}"
+      }
+    }
+  }
+}

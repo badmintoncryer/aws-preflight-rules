@@ -1,0 +1,18 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CloudWatch::CompositeAlarm",
+      "Properties": {
+        "AlarmRule": "TRUE",
+        "ActionConfiguration": {
+          "AlarmTagsPropagation": {
+            "Enabled": true,
+            "IncludedTagKeys": [
+              "a"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

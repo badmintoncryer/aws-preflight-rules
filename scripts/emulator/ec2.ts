@@ -1643,6 +1643,13 @@ export const ec2Family: ApiFamily = {
   selectRules: (ids) => ids.filter((id) => id.startsWith('pf-ec2-') && !id.startsWith('pf-ec2-sg-')).sort(),
   translationLoss: {},
   notApplicable: {
+    'pf-ec2-route-server-persist-routes-duration': 'the emulator sweep does not map AWS::EC2::RouteServer',
+    'pf-ec2-application-status-check-timing': 'the emulator sweep does not map AWS::EC2::ApplicationStatusCheck',
+    'pf-ec2-fleet-rebalance-termination-delay': 'the emulator sweep does not map AWS::EC2::EC2Fleet and AWS::EC2::SpotFleet',
+    'pf-ec2-fleet-maintenance-strategies-type': 'the emulator sweep does not map AWS::EC2::EC2Fleet and AWS::EC2::SpotFleet',
+    'pf-ec2-fleet-instance-pools-strategy': 'the emulator sweep does not map AWS::EC2::EC2Fleet and AWS::EC2::SpotFleet',
+    'pf-ec2-host-instance-family-type-exclusive': 'the emulator sweep does not map AWS::EC2::Host',
+    'pf-ec2-placement-group-parent-strategy': 'the emulator sweep does not resolve the GroupId of a placement group',
     'pf-ec2-client-vpn-cert-region': 'the fail is a certificate ARN in a Region other than the stack\'s; the emulator call runs in us-east-1 with an imported stand-in certificate, so pass and fail send the same input',
   },
   knownGaps: KNOWN_GAPS,

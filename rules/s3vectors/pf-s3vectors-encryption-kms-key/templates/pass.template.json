@@ -1,0 +1,26 @@
+{
+  "Resources": {
+    "Vb": {
+      "Type": "AWS::S3Vectors::VectorBucket",
+      "Properties": {
+        "EncryptionConfiguration": {
+          "SseType": "AES256"
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::S3Vectors::Index",
+      "Properties": {
+        "VectorBucketArn": {
+          "Ref": "Vb"
+        },
+        "DataType": "float32",
+        "Dimension": 2,
+        "DistanceMetric": "cosine",
+        "EncryptionConfiguration": {
+          "SseType": "AES256"
+        }
+      }
+    }
+  }
+}

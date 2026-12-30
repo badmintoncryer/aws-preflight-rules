@@ -1,0 +1,38 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::IoTSiteWise::AssetModel",
+      "Properties": {
+        "AssetModelName": "cdkpf-model",
+        "AssetModelCompositeModels": [
+          {
+            "Name": "c",
+            "Type": "AWS/ALARM",
+            "CompositeModelProperties": [
+              {
+                "Name": "AWS/ALARM_STATE",
+                "LogicalId": "a",
+                "DataType": "STRUCT",
+                "Type": {
+                  "TypeName": "Measurement"
+                },
+                "DataTypeSpec": "AWS/ALARM_STATE"
+              },
+              {
+                "Name": "AWS/ALARM_TYPE",
+                "LogicalId": "t",
+                "DataType": "STRING",
+                "Type": {
+                  "TypeName": "Attribute",
+                  "Attribute": {
+                    "DefaultValue": "EXTERNAL"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

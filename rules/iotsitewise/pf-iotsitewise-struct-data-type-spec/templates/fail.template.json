@@ -1,0 +1,20 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::IoTSiteWise::AssetModel",
+      "Properties": {
+        "AssetModelName": "cdkpf-model",
+        "AssetModelProperties": [
+          {
+            "Name": "a",
+            "LogicalId": "a",
+            "DataType": "STRUCT",
+            "Type": {
+              "TypeName": "Measurement"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+id: pf-datasync-object-storage-credentials-exclusive
+service: datasync
+benchRegion: us-east-1
+resourceTypes: [AWS::DataSync::LocationObjectStorage]
+severity: ERROR
+title: "An object storage location signs in with FederatedIdentity or with keys, not both"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datasync-locationobjectstorage.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Error occurred during operation 'FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig\" (ROLLBACK_COMPLETE); fail.secret -> \"Error occurred during operation 'FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig\" (ROLLBACK_COMPLETE); fail.cmk -> \"Error occurred during operation 'FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig\" (ROLLBACK_COMPLETE); fail.custom -> \"Error occurred during operation 'FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig"
+  expect-secret: "FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig"
+  expect-cmk: "FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig"
+  expect-custom: "FederatedIdentity cannot be specified together with AccessKey, SecretKey, CustomSecretConfig, or CmkSecretConfig"
+addedOn: 2026-12-30

@@ -1,0 +1,13 @@
+id: pf-ec2-client-vpn-transit-gateway-zones-exclusive
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::ClientVpnEndpoint]
+severity: ERROR
+title: "A Client VPN endpoint on a transit gateway names its zones by name or by ID, not both"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateClientVpnEndpoint.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Cannot specify both AvailabilityZones and AvailabilityZoneIds\" (ROLLBACK_COMPLETE); pass not deployed: the endpoint needs a server certificate with its private key"
+  expect: "Cannot specify both AvailabilityZones and AvailabilityZoneIds"
+addedOn: 2026-12-30

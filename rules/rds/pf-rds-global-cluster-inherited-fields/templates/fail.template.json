@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::RDS::GlobalCluster",
+      "Properties": {
+        "GlobalClusterIdentifier": "cdkpf-global",
+        "SourceDBClusterIdentifier": {
+          "Fn::Sub": "arn:${AWS::Partition}:rds:${AWS::Region}:${AWS::AccountId}:cluster:cdkpf-nonexistent"
+        },
+        "EngineVersion": "8.0.mysql_aurora.3.08.0"
+      }
+    }
+  }
+}

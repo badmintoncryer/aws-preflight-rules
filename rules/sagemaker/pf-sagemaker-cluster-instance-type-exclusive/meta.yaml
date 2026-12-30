@@ -1,0 +1,13 @@
+id: pf-sagemaker-cluster-instance-type-exclusive
+service: sagemaker
+benchRegion: us-east-1
+resourceTypes: [AWS::SageMaker::Cluster]
+severity: ERROR
+title: "A HyperPod instance group has InstanceType or InstanceRequirements, not both"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sagemaker-cluster.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: Instance group 'a' cannot have both InstanceType and InstanceRequirements\" (ROLLBACK_COMPLETE); pass not deployed: a HyperPod cluster needs lifecycle scripts and a role"
+  expect: "cannot have both InstanceType and InstanceRequirements"
+addedOn: 2026-12-30

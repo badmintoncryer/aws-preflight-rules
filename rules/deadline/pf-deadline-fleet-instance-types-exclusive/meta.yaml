@@ -1,0 +1,13 @@
+id: pf-deadline-fleet-instance-types-exclusive
+service: deadline
+benchRegion: us-east-1
+resourceTypes: [AWS::Deadline::Fleet]
+severity: ERROR
+title: "A service-managed fleet lists AllowedInstanceTypes or ExcludedInstanceTypes, not both"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-deadline-fleet.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"You can specify either AllowedInstanceTypes or ExcludedInstanceTypes, but not both. Remove either AllowedInstanceTypes or ExcludedInstanceTypes, and try again.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "You can specify either AllowedInstanceTypes or ExcludedInstanceTypes, but not both"
+addedOn: 2026-12-30

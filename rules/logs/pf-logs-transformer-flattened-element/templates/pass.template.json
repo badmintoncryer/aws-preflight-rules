@@ -1,0 +1,28 @@
+{
+  "Resources": {
+    "Lg": {
+      "Type": "AWS::Logs::LogGroup"
+    },
+    "Target": {
+      "Type": "AWS::Logs::Transformer",
+      "Properties": {
+        "LogGroupIdentifier": {
+          "Ref": "Lg"
+        },
+        "TransformerConfig": [
+          {
+            "ParseJSON": {}
+          },
+          {
+            "ListToMap": {
+              "Source": "a",
+              "Key": "k",
+              "Flatten": true,
+              "FlattenedElement": "first"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

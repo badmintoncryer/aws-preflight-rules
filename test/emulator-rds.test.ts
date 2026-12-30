@@ -147,7 +147,7 @@ describe('emulator-sweep RDS mapper', () => {
     expect(roundTrip('cluster', { AvailabilityZones: ['us-east-1b', 'us-east-1a'], Port: 1150 }, { AvailabilityZones: ['us-east-1a', 'us-east-1b'], Port: 34981 })).toEqual([]);
   });
 
-  test('every RDS fixture maps, except the two whose cluster sits under a never-true Condition (notApplicable)', () => {
+  test('every RDS fixture maps, except the ones the sweep cannot send (notApplicable)', () => {
     const dir = path.join(__dirname, '..', 'rules', 'rds');
     const errors: string[] = [];
     for (const r of fs.readdirSync(dir)) {

@@ -1,0 +1,71 @@
+{
+  "Resources": {
+    "Farm": {
+      "Type": "AWS::Deadline::Farm",
+      "Properties": {
+        "DisplayName": "cdkpf"
+      }
+    },
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "credentials.deadline.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AWSDeadlineCloud-FleetWorker"
+          }
+        ]
+      }
+    },
+    "Target": {
+      "Type": "AWS::Deadline::Fleet",
+      "Properties": {
+        "DisplayName": "cdkpf",
+        "FarmId": {
+          "Fn::GetAtt": [
+            "Farm",
+            "FarmId"
+          ]
+        },
+        "MaxWorkerCount": 1,
+        "RoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "Configuration": {
+          "ServiceManagedEc2": {
+            "InstanceMarketOptions": {
+              "Type": "spot"
+            },
+            "InstanceCapabilities": {
+              "VCpuCount": {
+                "Min": 1
+              },
+              "MemoryMiB": {
+                "Min": 1024
+              },
+              "OsFamily": "LINUX",
+              "CpuArchitectureType": "x86_64",
+              "AllowedInstanceTypes": [
+                "c5.large"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ResourceGroups::Group",
+      "Properties": {
+        "Name": "cdkpf-group",
+        "ResourceQuery": {
+          "Type": "CLOUDFORMATION_STACK_1_0",
+          "Query": {
+            "ResourceTypeFilters": [
+              "AWS::AllSupported"
+            ],
+            "TagFilters": [
+              {
+                "Key": "cdkpf"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

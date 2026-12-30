@@ -1,0 +1,23 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::Location::APIKey",
+      "Properties": {
+        "KeyName": "cdkpf-key",
+        "ForceDelete": true,
+        "Restrictions": {
+          "AllowActions": [
+            "geo-maps:GetTile"
+          ],
+          "AllowResources": [
+            {
+              "Fn::Sub": "arn:${AWS::Partition}:geo-maps:${AWS::Region}::provider/default"
+            }
+          ]
+        },
+        "NoExpiry": true,
+        "ExpireTime": "2099-12-30T00:00:00Z"
+      }
+    }
+  }
+}

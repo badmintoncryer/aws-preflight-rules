@@ -1,0 +1,103 @@
+{
+  "Resources": {
+    "Bk": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Db": {
+      "Type": "AWS::Glue::Database",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseInput": {
+          "Name": "cdkpf_cleanrooms_3"
+        }
+      }
+    },
+    "Tb": {
+      "Type": "AWS::Glue::Table",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseName": {
+          "Ref": "Db"
+        },
+        "TableInput": {
+          "Name": "t",
+          "TableType": "EXTERNAL_TABLE",
+          "StorageDescriptor": {
+            "Location": {
+              "Fn::Sub": "s3://${Bk}/a/"
+            },
+            "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+            "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+            "Columns": [
+              {
+                "Name": "a",
+                "Type": "string"
+              },
+              {
+                "Name": "b",
+                "Type": "string"
+              }
+            ],
+            "SerdeInfo": {
+              "SerializationLibrary": "org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe"
+            }
+          }
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::CleanRooms::ConfiguredTable",
+      "Properties": {
+        "Name": "cdkpf",
+        "AllowedColumns": [
+          "a",
+          "b"
+        ],
+        "AnalysisMethod": "DIRECT_JOB",
+        "TableReference": {
+          "Glue": {
+            "DatabaseName": {
+              "Ref": "Db"
+            },
+            "TableName": {
+              "Ref": "Tb"
+            }
+          }
+        },
+        "AnalysisRules": [
+          {
+            "Type": "CUSTOM",
+            "Policy": {
+              "V1": {
+                "Custom": {
+                  "AllowedAnalyses": [
+                    "ANY_JOB"
+                  ],
+                  "AllowedAnalysisProviders": [
+                    {
+                      "Ref": "AWS::AccountId"
+                    }
+                  ],
+                  "AggregationThresholds": [
+                    {
+                      "IdentityColumns": [
+                        "a"
+                      ],
+                      "MinimumIdentityCount": 2,
+                      "Type": "COUNT_DISTINCT",
+                      "AllowedAggregateExpressionType": "ANY_EXPRESSION"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

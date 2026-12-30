@@ -1,0 +1,15 @@
+id: pf-imagebuilder-container-recipe-dockerfile-exclusive
+service: imagebuilder
+benchRegion: us-east-1
+resourceTypes: [AWS::ImageBuilder::ContainerRecipe]
+severity: ERROR
+title: "A container recipe has DockerfileTemplateData or DockerfileTemplateUri, not both"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-imagebuilder-containerrecipe.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"The value supplied for parameter 'dockerfileTemplateData' and 'dockerfileTemplateUri' is not valid. You must specify either dockerfileTemplateData or a dockerfileTemplateUri.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "You must specify either dockerfileTemplateData or a dockerfileTemplateUri"
+addedOn: 2026-12-30
+variants:
+  - { path: PlatformOverride, to: "Windows", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

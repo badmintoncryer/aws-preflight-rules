@@ -1,0 +1,15 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::S3Vectors::VectorBucket",
+      "Properties": {
+        "EncryptionConfiguration": {
+          "SseType": "AES256",
+          "KmsKeyArn": {
+            "Fn::Sub": "arn:${AWS::Partition}:kms:${AWS::Region}:${AWS::AccountId}:key/00000000-0000-0000-0000-000000000000"
+          }
+        }
+      }
+    }
+  }
+}

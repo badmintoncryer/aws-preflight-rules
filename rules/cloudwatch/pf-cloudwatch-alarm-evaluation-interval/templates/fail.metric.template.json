@@ -1,0 +1,17 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "EvaluationInterval": 60,
+        "MetricName": "CPUUtilization",
+        "Namespace": "AWS/EC2",
+        "Period": 60,
+        "Statistic": "Sum",
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanThreshold"
+      }
+    }
+  }
+}

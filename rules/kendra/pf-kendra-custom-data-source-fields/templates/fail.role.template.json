@@ -1,0 +1,15 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::Kendra::DataSource",
+      "Properties": {
+        "IndexId": "00000000-0000-0000-0000-000000000000",
+        "Name": "cdkpf",
+        "Type": "CUSTOM",
+        "RoleArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdkpf-nonexistent"
+        }
+      }
+    }
+  }
+}

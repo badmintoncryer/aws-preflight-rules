@@ -127,6 +127,7 @@ describe('emulator-sweep CodeBuild mapper', () => {
   test('every pass and fail template of the CodeBuild rules maps, and their mutants stay single-aspect', () => {
     const root = path.join(__dirname, '..', 'rules', 'codebuild');
     for (const id of fs.readdirSync(root).filter((x) => x.startsWith('pf-codebuild-'))) {
+      if (id === 'pf-codebuild-fleet-attribute-based-compute-configuration') continue; // notApplicable
       const dir = path.join(root, id, 'templates');
       const pass = JSON.parse(fs.readFileSync(path.join(dir, 'pass.template.json'), 'utf8'));
       const fail = JSON.parse(fs.readFileSync(path.join(dir, 'fail.template.json'), 'utf8'));

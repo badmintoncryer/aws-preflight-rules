@@ -1,0 +1,13 @@
+id: pf-cloudwatch-logalarm-query-results-order
+service: cloudwatch
+benchRegion: us-east-1
+resourceTypes: [AWS::CloudWatch::LogAlarm]
+severity: ERROR
+title: "A log alarm's QueryResultsToAlarm is at most QueryResultsToEvaluate"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudwatch-logalarm.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"QueryResultsToAlarm must be  smaller or equal than QueryResultsToEvaluate\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "QueryResultsToAlarm must be  smaller or equal than QueryResultsToEvaluate"
+addedOn: 2026-12-30

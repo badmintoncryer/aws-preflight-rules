@@ -1,0 +1,22 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EC2::LaunchTemplate",
+      "Properties": {
+        "LaunchTemplateData": {
+          "NetworkInterfaces": [
+            {
+              "DeviceIndex": 0,
+              "Ipv6PrefixCount": 1,
+              "Ipv6Prefixes": [
+                {
+                  "Ipv6Prefix": "2001:db8::/80"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

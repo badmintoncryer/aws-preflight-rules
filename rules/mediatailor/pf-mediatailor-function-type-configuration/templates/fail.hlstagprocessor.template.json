@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::MediaTailor::Function",
+      "Properties": {
+        "FunctionId": "cdkpf_function",
+        "FunctionType": "HLS_TAG_PROCESSOR"
+      }
+    }
+  }
+}

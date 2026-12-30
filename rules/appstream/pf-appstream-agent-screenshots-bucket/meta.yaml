@@ -1,0 +1,13 @@
+id: pf-appstream-agent-screenshots-bucket
+service: appstream
+benchRegion: us-east-1
+resourceTypes: [AWS::AppStream::Stack]
+severity: ERROR
+title: "ScreenshotsUploadEnabled needs an S3BucketArn"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appstream-stack.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"S3BucketArn is required when ScreenshotsUploadEnabled is true.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "S3BucketArn is required when ScreenshotsUploadEnabled is true"
+addedOn: 2026-12-30

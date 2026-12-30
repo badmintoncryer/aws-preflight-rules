@@ -1,0 +1,13 @@
+id: pf-cloudwatch-logalarm-offset-order
+service: cloudwatch
+benchRegion: us-east-1
+resourceTypes: [AWS::CloudWatch::LogAlarm]
+severity: ERROR
+title: "A log alarm's EndTimeOffset is less than its StartTimeOffset"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudwatch-logalarm.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Failed to create Scheduled Query: 1 validation errors detected: EndTimeOffset must have value less than StartTimeOffset\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "EndTimeOffset must have value less than StartTimeOffset"
+addedOn: 2026-12-30

@@ -153,6 +153,7 @@ describe('emulator-sweep Batch mapper', () => {
     const ids = batch.selectRules(fs.readdirSync(dir));
     expect(ids.length).toBeGreaterThan(150);
     for (const id of ids) {
+      if (batch.notApplicable?.[id]) continue;
       const read = (k: string) => JSON.parse(fs.readFileSync(path.join(dir, id, 'templates', `${k}.template.json`), 'utf8'));
       const pass = read('pass');
       const fail = read('fail');

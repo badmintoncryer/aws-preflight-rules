@@ -709,7 +709,9 @@ export const batch: ApiFamily = {
   resourceTypes: [CE, JQ, JD, SP, CR, SE],
   selectRules: (ids) => ids.filter((id) => id.startsWith('pf-batch-')).sort(),
   translationLoss: {},
-  notApplicable: {},
+  notApplicable: {
+    'pf-batch-ce-managed-instances-provider': 'the emulator sweep does not map ManagedInstancesProvider, nor the AWS::IAM::InstanceProfile it needs',
+  },
   knownGaps: KNOWN_GAPS,
   toApiInput,
   canonical: canonicalJson,

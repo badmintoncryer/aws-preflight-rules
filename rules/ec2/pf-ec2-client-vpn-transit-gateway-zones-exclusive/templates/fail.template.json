@@ -1,0 +1,50 @@
+{
+  "Resources": {
+    "Tgw": {
+      "Type": "AWS::EC2::TransitGateway",
+      "Properties": {
+        "Description": "cdkpf"
+      }
+    },
+    "Target": {
+      "Type": "AWS::EC2::ClientVpnEndpoint",
+      "Properties": {
+        "ClientCidrBlock": "10.9.0.0/22",
+        "ServerCertificateArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:acm:${AWS::Region}:${AWS::AccountId}:certificate/00000000-0000-0000-0000-000000000000"
+        },
+        "ConnectionLogOptions": {
+          "Enabled": false
+        },
+        "AuthenticationOptions": [
+          {
+            "Type": "certificate-authentication",
+            "MutualAuthentication": {
+              "ClientRootCertificateChainArn": {
+                "Fn::Sub": "arn:${AWS::Partition}:acm:${AWS::Region}:${AWS::AccountId}:certificate/00000000-0000-0000-0000-000000000000"
+              }
+            }
+          }
+        ],
+        "TransitGatewayConfiguration": {
+          "TransitGatewayId": {
+            "Ref": "Tgw"
+          },
+          "AvailabilityZones": [
+            {
+              "Fn::Select": [
+                0,
+                {
+                  "Fn::GetAZs": ""
+                }
+              ]
+            }
+          ],
+          "AvailabilityZoneIds": [
+            "use1-az1"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+id: pf-sagemaker-prefix-aware-routing-config
+service: sagemaker
+benchRegion: us-east-1
+resourceTypes: [AWS::SageMaker::EndpointConfig]
+severity: ERROR
+title: "PrefixAwareRoutingConfig goes with RoutingStrategy PREFIX_AWARE"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sagemaker-endpointconfig.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"PrefixAwareRoutingConfig is not allowed when RoutingStrategy is not PREFIX_AWARE.\" (ROLLBACK_COMPLETE); fail.shadow -> \"PrefixAwareRoutingConfig is not allowed when RoutingStrategy is not PREFIX_AWARE.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "PrefixAwareRoutingConfig is not allowed when RoutingStrategy is not PREFIX_AWARE"
+  expect-shadow: "PrefixAwareRoutingConfig is not allowed when RoutingStrategy is not PREFIX_AWARE"
+addedOn: 2026-12-30
+variants:
+  - { path: ProductionVariants.0.RoutingConfig.RoutingStrategy, to: "*", why: "deployed 2026-12-30 us-east-1 with this value (LEAST_OUTSTANDING_REQUESTS), refused with the same message" }

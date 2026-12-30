@@ -1,0 +1,16 @@
+id: pf-gamelift-queue-log-destination-arn
+service: gamelift
+benchRegion: us-east-1
+resourceTypes: [AWS::GameLift::GameSessionQueue]
+severity: ERROR
+title: "A queue's log DestinationArn is of the kind that LogDestination names"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-gamelift-gamesessionqueue.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"DestinationArn 'arn:aws:logs:us-east-1:<account>:log-group:cdkpf-gamelift-queue-log-destination-arn-fail-Lg-ZbBY2337txug:*' does not match the resource type implied by LogDestination 'S3'\" (ROLLBACK_COMPLETE); fail.literal -> \"DestinationArn 'arn:aws:s3:::cdkpf-nonexistent' does not match the resource type implied by LogDestination 'FIREHOSE'\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "does not match the resource type implied by LogDestination 'S3'"
+  expect-literal: "does not match the resource type implied by LogDestination 'FIREHOSE'"
+addedOn: 2026-12-30
+variants:
+  - { path: LogConfiguration.DeliveryDestinations.0.LogDestination, to: "FIREHOSE", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

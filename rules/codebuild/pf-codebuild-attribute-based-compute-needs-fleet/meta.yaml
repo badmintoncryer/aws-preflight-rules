@@ -1,0 +1,13 @@
+id: pf-codebuild-attribute-based-compute-needs-fleet
+service: codebuild
+benchRegion: us-east-1
+resourceTypes: [AWS::CodeBuild::Project]
+severity: ERROR
+title: "A project uses ATTRIBUTE_BASED_COMPUTE only on a reserved capacity fleet"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codebuild-project.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"ATTRIBUTE_BASED_COMPUTE compute type is not available for on-demand project environment\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "ATTRIBUTE_BASED_COMPUTE compute type is not available for on-demand project environment"
+addedOn: 2026-12-30

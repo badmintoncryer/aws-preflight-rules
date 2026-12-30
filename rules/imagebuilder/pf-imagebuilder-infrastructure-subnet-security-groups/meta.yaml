@@ -1,0 +1,13 @@
+id: pf-imagebuilder-infrastructure-subnet-security-groups
+service: imagebuilder
+benchRegion: us-east-1
+resourceTypes: [AWS::ImageBuilder::InfrastructureConfiguration]
+severity: ERROR
+title: "An infrastructure configuration with a SubnetId has SecurityGroupIds"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-imagebuilder-infrastructureconfiguration.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"The value supplied for parameter 'subnetId' is not valid. If a 'subnetId' is specified, 'securityGroupIds' must also be provided.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "If a 'subnetId' is specified, 'securityGroupIds' must also be provided"
+addedOn: 2026-12-30

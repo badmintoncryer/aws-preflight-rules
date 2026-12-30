@@ -1,0 +1,13 @@
+id: pf-codeconnections-provider-endpoint-required
+service: codeconnections
+benchRegion: us-east-1
+resourceTypes: [AWS::CodeConnections::Connection]
+severity: ERROR
+title: "A connection to GitHub Enterprise Cloud with data residency needs ProviderEndpoint"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeconnections-connection.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"ProviderEndpoint is required for provider type GitHubEnterpriseCloudDataResidency\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "ProviderEndpoint is required for provider type GitHubEnterpriseCloudDataResidency"
+addedOn: 2026-12-30

@@ -1,0 +1,21 @@
+id: pf-mediapackagev2-channel-input-type-settings
+service: mediapackagev2
+benchRegion: us-east-1
+resourceTypes: [AWS::MediaPackageV2::Channel]
+severity: ERROR
+title: "A channel has only the settings of its InputType"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-mediapackagev2-channel.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Validation error encountered at request.inputSwitchConfiguration.mqcsInputSwitching: You can't set MQCS in input switching configuration when the channel uses HLS as the input type.\" (ROLLBACK_COMPLETE); fail.header -> \"Validation error encountered at request.outputHeaderConfiguration.publishMQCS: You can't set MQCS in output header configuration when the channel uses HLS as the input type.\" (ROLLBACK_COMPLETE); fail.locking -> \"Validation error encountered at request.outputLockingMode: OutputLockingMode can only be configured when the channel InputType is CMAF or MULTIVIEW. To use OutputLockingMode, create a channel with CMAF or MULTIVIEW input type\" (ROLLBACK_COMPLETE); fail.multiview -> \"Validation error encountered at request.multiviewConfiguration: You can only set MultiviewConfiguration when the channel uses MULTIVIEW as the input type.\" (ROLLBACK_COMPLETE); fail.hlsmultiview -> \"Validation error encountered at request.multiviewConfiguration: You can only set MultiviewConfiguration when the channel uses MULTIVIEW as the input type.\" (ROLLBACK_COMPLETE); fail.nomultiview -> \"Validation error encountered at request.multiviewConfiguration: You must set MultiviewConfiguration when the channel uses MULTIVIEW as the input type.\" (ROLLBACK_COMPLETE); fail.multiviewswitch -> \"Validation error encountered at request.inputSwitchConfiguration: InputSwitchConfiguration can't be set on a channel that uses MULTIVIEW as the input type.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "You can't set MQCS in input switching configuration when the channel uses HLS as the input type"
+  expect-header: "You can't set MQCS in output header configuration when the channel uses HLS as the input type"
+  expect-locking: "OutputLockingMode can only be configured when the channel InputType is CMAF or MULTIVIEW"
+  expect-multiview: "You can only set MultiviewConfiguration when the channel uses MULTIVIEW as the input type"
+  expect-hlsmultiview: "You can only set MultiviewConfiguration when the channel uses MULTIVIEW as the input type"
+  expect-nomultiview: "You must set MultiviewConfiguration when the channel uses MULTIVIEW as the input type"
+  expect-multiviewswitch: "InputSwitchConfiguration can't be set on a channel that uses MULTIVIEW as the input type"
+addedOn: 2026-12-30
+variants:
+  - { path: InputType, to: "MULTIVIEW", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

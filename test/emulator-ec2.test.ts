@@ -153,6 +153,7 @@ describe('emulator-sweep EC2 mapper', () => {
     expect(ids.length).toBeGreaterThan(60);
     expect(ids.some((id) => id.startsWith('pf-ec2-sg-'))).toBe(false);
     for (const id of ids) {
+      if (ec2Family.notApplicable?.[id]) continue;
       const read = (k: string) => JSON.parse(fs.readFileSync(path.join(root, id, 'templates', `${k}.template.json`), 'utf8'));
       if (usesExtraName(read('fail'))) continue;
       for (const kind of ['pass', 'fail']) {

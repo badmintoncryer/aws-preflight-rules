@@ -1,0 +1,16 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::IVS::Channel",
+      "Properties": {
+        "Type": "STANDARD",
+        "ContainerFormat": "TS",
+        "MultitrackInputConfiguration": {
+          "Enabled": true,
+          "MaximumResolution": "HD",
+          "Policy": "ALLOW"
+        }
+      }
+    }
+  }
+}

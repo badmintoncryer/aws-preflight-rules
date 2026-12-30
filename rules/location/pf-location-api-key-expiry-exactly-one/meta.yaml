@@ -1,0 +1,14 @@
+id: pf-location-api-key-expiry-exactly-one
+service: location
+benchRegion: us-east-1
+resourceTypes: [AWS::Location::APIKey]
+severity: ERROR
+title: "An API key has ExpireTime or NoExpiry, exactly one"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-location-apikey.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: At least one of the following fields must be set: 'ExpireTime', 'NoExpiry'.\" (ROLLBACK_COMPLETE); fail.both -> \"Invalid request provided: 'ExpireTime' must not be set when 'NoExpiry' has value true.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "At least one of the following fields must be set: 'ExpireTime', 'NoExpiry'"
+  expect-both: "'ExpireTime' must not be set when 'NoExpiry' has value true"
+addedOn: 2026-12-30

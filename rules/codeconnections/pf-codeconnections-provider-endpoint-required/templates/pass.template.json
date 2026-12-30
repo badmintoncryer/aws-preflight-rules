@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CodeConnections::Connection",
+      "Properties": {
+        "ConnectionName": "cdkpf-connection",
+        "ProviderType": "GitHub"
+      }
+    }
+  }
+}

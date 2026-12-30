@@ -1,0 +1,75 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "sagemaker.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Model": {
+      "Type": "AWS::SageMaker::Model",
+      "Properties": {
+        "ExecutionRoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "PrimaryContainer": {
+          "Image": "763104351884.dkr.ecr.us-east-1.amazonaws.com/pytorch-inference:2.0.0-cpu-py310"
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::SageMaker::EndpointConfig",
+      "Properties": {
+        "ProductionVariants": [
+          {
+            "ModelName": {
+              "Fn::GetAtt": [
+                "Model",
+                "ModelName"
+              ]
+            },
+            "VariantName": "a",
+            "InitialInstanceCount": 1,
+            "InitialVariantWeight": 1,
+            "InstanceType": "ml.m5.large"
+          }
+        ],
+        "ShadowProductionVariants": [
+          {
+            "ModelName": {
+              "Fn::GetAtt": [
+                "Model",
+                "ModelName"
+              ]
+            },
+            "VariantName": "b",
+            "InitialInstanceCount": 1,
+            "InitialVariantWeight": 1,
+            "InstanceType": "ml.m5.large",
+            "RoutingConfig": {
+              "RoutingStrategy": "RANDOM",
+              "PrefixAwareRoutingConfig": {
+                "ConcurrencyThreshold": 1,
+                "PrefixLength": 1024
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

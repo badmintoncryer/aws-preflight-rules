@@ -1,0 +1,23 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CE::AnomalySubscription",
+      "Properties": {
+        "SubscriptionName": "cdkpf-sub",
+        "Frequency": "DAILY",
+        "MonitorArnList": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:ce::${AWS::AccountId}:anomalymonitor/00000000-0000-0000-0000-000000000000"
+          }
+        ],
+        "Subscribers": [
+          {
+            "Type": "EMAIL",
+            "Address": "cdkpf@example.com"
+          }
+        ],
+        "ThresholdExpression": "{\"Dimensions\":{\"Key\":\"ANOMALY_TOTAL_IMPACT_ABSOLUTE\",\"MatchOptions\":[\"GREATER_THAN_OR_EQUAL\"],\"Values\":[\"1\"]}}"
+      }
+    }
+  }
+}

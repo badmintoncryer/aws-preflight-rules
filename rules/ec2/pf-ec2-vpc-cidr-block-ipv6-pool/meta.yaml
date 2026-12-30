@@ -1,0 +1,13 @@
+id: pf-ec2-vpc-cidr-block-ipv6-pool
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::VPCCidrBlock]
+severity: ERROR
+title: "Ipv6CidrBlock names the pool that it comes from"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AssociateVpcCidrBlock.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"The request must contain either ipv6Pool or ipv6IpamPoolId\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "The request must contain either ipv6Pool or ipv6IpamPoolId"
+addedOn: 2026-12-30

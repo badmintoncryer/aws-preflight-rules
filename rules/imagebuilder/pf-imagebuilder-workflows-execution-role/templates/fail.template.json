@@ -1,0 +1,142 @@
+{
+  "Resources": {
+    "IbRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ec2.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Ip": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "IbRole"
+          }
+        ]
+      }
+    },
+    "Recipe": {
+      "Type": "AWS::ImageBuilder::ImageRecipe",
+      "Properties": {
+        "Name": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf-image",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "Version": "1.0.0",
+        "ParentImage": {
+          "Fn::Sub": "arn:${AWS::Partition}:imagebuilder:${AWS::Region}:aws:image/amazon-linux-2023-x86/x.x.x"
+        },
+        "Components": [
+          {
+            "ComponentArn": {
+              "Fn::Sub": "arn:${AWS::Partition}:imagebuilder:${AWS::Region}:aws:component/update-linux/x.x.x"
+            }
+          }
+        ]
+      }
+    },
+    "Infra": {
+      "Type": "AWS::ImageBuilder::InfrastructureConfiguration",
+      "Properties": {
+        "Name": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf-infra",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "InstanceProfileName": {
+          "Ref": "Ip"
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::ImageBuilder::ImagePipeline",
+      "Properties": {
+        "Name": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf-pipeline",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "ImageRecipeArn": {
+          "Fn::GetAtt": [
+            "Recipe",
+            "Arn"
+          ]
+        },
+        "InfrastructureConfigurationArn": {
+          "Fn::GetAtt": [
+            "Infra",
+            "Arn"
+          ]
+        },
+        "Workflows": [
+          {
+            "WorkflowArn": {
+              "Fn::Sub": "arn:${AWS::Partition}:imagebuilder:${AWS::Region}:aws:workflow/build/build-image/x.x.x"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

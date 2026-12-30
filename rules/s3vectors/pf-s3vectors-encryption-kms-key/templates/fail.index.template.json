@@ -1,0 +1,21 @@
+{
+  "Resources": {
+    "Vb": {
+      "Type": "AWS::S3Vectors::VectorBucket"
+    },
+    "Target": {
+      "Type": "AWS::S3Vectors::Index",
+      "Properties": {
+        "VectorBucketArn": {
+          "Ref": "Vb"
+        },
+        "DataType": "float32",
+        "Dimension": 2,
+        "DistanceMetric": "cosine",
+        "EncryptionConfiguration": {
+          "SseType": "aws:kms"
+        }
+      }
+    }
+  }
+}

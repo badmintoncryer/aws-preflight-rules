@@ -120,3 +120,34 @@ _pf_oval(o, k) := v if {
 	v := object.get(o, k, "__pf_absent")
 	v != "__pf_absent"
 }
+
+# 生のプロパティ（Fn::If や Ref がマーカーのまま残っている側）で「ある」「無い」を読む。
+# 「片方だけ」「必ず要る」のような組み合わせのルールは、ここを通せば参照と条件で誤検知しない。
+#   _pf_doc(name, path)   path にあるオブジェクト。途中や末尾が組み込み関数なら未定義
+#   _pf_doc_set(o, k)     k が書かれていて、デプロイ時に消えない（Fn::If の枝なら降りる）
+#   _pf_doc_unset(o, k)   k が無い。Ref: AWS::NoValue は生でも null になるので、無いのと同じ
+_pf_doc(name, path) := v if {
+	path != "Properties"
+	v := _pf_ll_raw(name, path)
+	is_object(v)
+	not _pf_ll_marker(v)
+}
+
+_pf_doc(name, "Properties") := v if {
+	v := object.get(input.resources[name], "properties", {})
+	is_object(v)
+	not _pf_ll_marker(v)
+}
+
+_pf_doc_set(o, k) if {
+	is_object(o)
+	v := object.get(o, k, null)
+	v != null
+	not _pf_ll_conditional(v)
+}
+
+_pf_doc_unset(o, k) if {
+	is_object(o)
+	not _pf_ll_marker(o)
+	object.get(o, k, null) == null
+}

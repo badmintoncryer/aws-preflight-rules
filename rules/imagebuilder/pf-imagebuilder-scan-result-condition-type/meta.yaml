@@ -1,0 +1,18 @@
+id: pf-imagebuilder-scan-result-condition-type
+service: imagebuilder
+benchRegion: us-east-1
+resourceTypes: [AWS::ImageBuilder::ImagePipeline, AWS::ImageBuilder::Image]
+severity: ERROR
+title: "ScanResultCondition needs the ON_DEMAND_AMI_CVE scan"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-imagebuilder-imagepipeline.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"The value supplied for parameter 'imageScanningConfiguration.scanResultCondition' and 'imageScanningConfiguration.imageScanningTypes' is not valid. scanResultCondition is only supported with ON_DEMAND_AMI_CVE.\" (ROLLBACK_COMPLETE); fail.image -> \"The value supplied for parameter 'imageScanningConfiguration.scanResultCondition' and 'imageScanningConfiguration.imageScanningTypes' is not valid. scanResultCondition is only supported with ON_DEMAND_AMI_CVE.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "scanResultCondition is only supported with ON_DEMAND_AMI_CVE"
+  expect-image: "scanResultCondition is only supported with ON_DEMAND_AMI_CVE"
+addedOn: 2026-12-30
+variants:
+  - { path: ImageScanningConfiguration.ScanResultCondition.MaximumSeverityLabel, to: "MEDIUM", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: ImageScanningConfiguration.ScanResultCondition.MaximumSeverityLabel, to: "INFORMATIONAL", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: ImageScanningConfiguration.ScanResultCondition.MaximumSeverityLabel, to: "HIGH", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

@@ -1,0 +1,15 @@
+id: pf-rds-global-cluster-inherited-fields
+service: rds
+benchRegion: us-east-1
+resourceTypes: [AWS::RDS::GlobalCluster]
+severity: ERROR
+title: "A global cluster made from a source cluster takes EngineVersion and StorageEncrypted from it"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-globalcluster.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"When creating global cluster from existing db cluster, value for engineVersion should not be specified since it will be inherited from source cluster\" (ROLLBACK_COMPLETE); fail.encrypted -> \"When creating global cluster from existing db cluster, value for storageEncrypted should not be specified since it will be inherited from source cluster\" (ROLLBACK_COMPLETE); fail.unencrypted -> \"When creating global cluster from existing db cluster, value for storageEncrypted should not be specified since it will be inherited from source cluster\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "value for engineVersion should not be specified since it will be inherited from source cluster"
+  expect-encrypted: "value for storageEncrypted should not be specified since it will be inherited from source cluster"
+  expect-unencrypted: "value for storageEncrypted should not be specified since it will be inherited from source cluster"
+addedOn: 2026-12-30

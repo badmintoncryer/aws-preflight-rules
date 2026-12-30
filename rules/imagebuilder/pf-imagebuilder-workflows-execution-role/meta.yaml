@@ -1,0 +1,14 @@
+id: pf-imagebuilder-workflows-execution-role
+service: imagebuilder
+benchRegion: us-east-1
+resourceTypes: [AWS::ImageBuilder::ImagePipeline, AWS::ImageBuilder::Image]
+severity: ERROR
+title: "Workflows need an ExecutionRole"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-imagebuilder-imagepipeline.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"The value supplied for parameter 'workflows' and 'executionRole' is not valid. An execution role is required to provide workflows.\" (ROLLBACK_COMPLETE); fail.image -> \"The value supplied for parameter 'workflows' and 'executionRole' is not valid. An execution role is required to provide workflows.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "An execution role is required to provide workflows"
+  expect-image: "An execution role is required to provide workflows"
+addedOn: 2026-12-30
