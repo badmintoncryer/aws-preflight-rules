@@ -13,3 +13,19 @@ repro:
   expect-sng: "must not contain non-printable control characters"
   expect-profile: "must not contain non-printable control characters"
 addedOn: 2026-12-30
+variants:
+  - { path: "Engine", to: "aurora", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "aurora_postgresql", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters. The API spells it aurora-postgresql" }
+  - { path: "Engine", to: "oracle", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "postgres", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "sqlserver", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "redshift", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "mariadb", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "mongodb", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "docdb", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "db2", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Engine", to: "db2_zos", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters. The API spells it db2-zos" }
+  - { path: "Engine", to: "sybase", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Settings.MySqlSettings.SslMode", to: "require", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Settings.MySqlSettings.SslMode", to: "verify-ca", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
+  - { path: "Settings.MySqlSettings.SslMode", to: "verify-full", why: "api 2026-12-30 us-east-1: CreateDataProvider with this value and Description \u30c6\u30b9\u30c8\u7528 -> The parameter DataProviderDescription must not contain non-printable control characters." }
