@@ -1,0 +1,17 @@
+id: pf-cleanrooms-custom-rule-aggregation-thresholds
+service: cleanrooms
+benchRegion: us-east-1
+resourceTypes: [AWS::CleanRooms::ConfiguredTable]
+severity: ERROR
+title: "Aggregation thresholds go with neither differential privacy nor a jobs-only rule"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cleanrooms-configuredtable.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Aggregation thresholds cannot be configured together with differential privacy.\" (ROLLBACK_COMPLETE); fail.jobs -> \"Aggregation thresholds cannot be configured when only the job wildcard is used in allowedAnalyses.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Aggregation thresholds cannot be configured together with differential privacy"
+  expect-jobs: "Aggregation thresholds cannot be configured when only the job wildcard is used in allowedAnalyses"
+addedOn: 2026-12-30
+variants:
+  - { path: AnalysisMethod, to: "MULTIPLE", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: AnalysisMethod, to: "DIRECT_JOB", why: "fail.jobs measured this method; with ANY_QUERY it is refused before that, because ANY_QUERY needs direct queries" }

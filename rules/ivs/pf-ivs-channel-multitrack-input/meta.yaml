@@ -1,0 +1,26 @@
+id: pf-ivs-channel-multitrack-input
+service: ivs
+benchRegion: us-east-1
+resourceTypes: [AWS::IVS::Channel]
+severity: ERROR
+title: "Multitrack input needs a STANDARD channel with FRAGMENTED_MP4"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ivs-channel.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"ValidationException: Request member: multitrack_input_configuration.enabled failed to satisfy the constraints: invalid value for multitrack input configuration enabled and container format\" (ROLLBACK_COMPLETE); fail.noformat -> \"ValidationException: Request member: multitrack_input_configuration.enabled failed to satisfy the constraints: invalid value for multitrack input configuration enabled and container format\" (ROLLBACK_COMPLETE); fail.type -> \"ValidationException: Request member: multitrack_input_configuration.enabled failed to satisfy the constraints: invalid value for multitrack input configuration enabled and channel type\" (ROLLBACK_COMPLETE); fail.advancedsd -> \"ValidationException: Request member: multitrack_input_configuration.enabled failed to satisfy the constraints: invalid value for multitrack input configuration enabled and channel type\" (ROLLBACK_COMPLETE); fail.advancedhd -> \"ValidationException: Request member: multitrack_input_configuration.enabled failed to satisfy the constraints: invalid value for multitrack input configuration enabled and channel type\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail.noformat is the target of the pass template without ContainerFormat, so omissionFails rests on that run"
+  expect: "invalid value for multitrack input configuration enabled and container format"
+  expect-noformat: "invalid value for multitrack input configuration enabled and container format"
+  expect-type: "invalid value for multitrack input configuration enabled and channel type"
+  expect-advancedsd: "invalid value for multitrack input configuration enabled and channel type"
+  expect-advancedhd: "invalid value for multitrack input configuration enabled and channel type"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::IVS::Channel.ContainerFormat"
+variants:
+  - { path: MultitrackInputConfiguration.Policy, to: "REQUIRE", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: MultitrackInputConfiguration.MaximumResolution, to: "SD", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: MultitrackInputConfiguration.MaximumResolution, to: "FULL_HD", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Type, to: "BASIC", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Type, to: "ADVANCED_HD", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Type, to: "ADVANCED_SD", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

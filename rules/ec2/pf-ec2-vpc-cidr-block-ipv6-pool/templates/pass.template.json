@@ -1,0 +1,19 @@
+{
+  "Resources": {
+    "V": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/24"
+      }
+    },
+    "Target": {
+      "Type": "AWS::EC2::VPCCidrBlock",
+      "Properties": {
+        "VpcId": {
+          "Ref": "V"
+        },
+        "AmazonProvidedIpv6CidrBlock": true
+      }
+    }
+  }
+}

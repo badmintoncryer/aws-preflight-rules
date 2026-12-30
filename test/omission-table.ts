@@ -18,10 +18,10 @@ import { newShadowTally, shadowSummary } from '../scripts/omission-prefilter';
 import { omissionProblemsForServices } from '../scripts/omission-sweep';
 
 export const OMISSION_SHARD_SERVICES: readonly (readonly string[])[] = [
-  ['elbv2', 'lambda', 'autoscaling', 'firehose', 'wafv2', 'mediaconvert', 'elasticbeanstalk', 'events', 'apigatewayv2', 'iot', 'synthetics', 'sns', 'cloudtrail', 'xray', 'docdb', 'efs', 'route53profiles', 'neptune', 'cloudformation', 'transfer', 'transcribe', 'tags', 'chime'],
-  ['batch', 'bedrock', 'msk', 'eks', 'cognito', 'glue', 'rds', 'ec2', 'codedeploy', 'backup', 'aoss', 'aps', 'config', 'kinesisanalytics', 'athena', 'redshiftserverless', 'dax', 'docdbelastic', 'kms', 'globalaccelerator', 'account', 'acm', 'fsx', 'mediaconnect'],
-  ['ecs', 'cloudfront', 'dynamodb', 'vpclattice', 'cloudwatch', 'codebuild', 'networkfirewall', 'apigateway', 'route53resolver', 'servicediscovery', 'redshift', 'scheduler', 'ses', 'kinesis', 'codecommit', 'memorydb', 'sqs', 'secretsmanager', 'neptunegraph', 'eventschemas', 'codestarnotifications', 'storagegateway'],
-  ['route53', 'opensearch', 'bedrock-agentcore', 's3', 'appsync', 'iam', 'applicationautoscaling', 'codepipeline', 'verifiedpermissions', 'cassandra', 'logs', 'elasticache', 'ssm', 'stepfunctions', 'directoryservice', 'ecr', 'grafana', 'pipes', 'mediatailor', 'budgets', 'bcm', 'dms'],
+  ['elbv2', 'lambda', 'autoscaling', 'firehose', 'wafv2', 'mediaconvert', 'elasticbeanstalk', 'events', 'apigatewayv2', 'iot', 'synthetics', 'sns', 'cloudtrail', 'xray', 'docdb', 'efs', 'route53profiles', 'neptune', 'cloudformation', 'transfer', 'transcribe', 'tags', 'chime', 'applicationsignals', 'codeconnections', 'gamelift', 'ivs', 'mediapackagev2', 'sagemaker'],
+  ['batch', 'bedrock', 'msk', 'eks', 'cognito', 'glue', 'rds', 'ec2', 'codedeploy', 'backup', 'aoss', 'aps', 'config', 'kinesisanalytics', 'athena', 'redshiftserverless', 'dax', 'docdbelastic', 'kms', 'globalaccelerator', 'account', 'acm', 'fsx', 'mediaconnect', 'autoscalingplans', 'datasync', 'greengrassv2', 'kendra', 'resourcegroups', 'appstream'],
+  ['ecs', 'cloudfront', 'dynamodb', 'vpclattice', 'cloudwatch', 'codebuild', 'networkfirewall', 'apigateway', 'route53resolver', 'servicediscovery', 'redshift', 'scheduler', 'ses', 'kinesis', 'codecommit', 'memorydb', 'sqs', 'secretsmanager', 'neptunegraph', 'eventschemas', 'codestarnotifications', 'storagegateway', 'ce', 'deadline', 'imagebuilder', 'lakeformation', 'rolesanywhere'],
+  ['route53', 'opensearch', 'bedrock-agentcore', 's3', 'appsync', 'iam', 'applicationautoscaling', 'codepipeline', 'verifiedpermissions', 'cassandra', 'logs', 'elasticache', 'ssm', 'stepfunctions', 'directoryservice', 'ecr', 'grafana', 'pipes', 'mediatailor', 'budgets', 'bcm', 'dms', 'cleanrooms', 'fis', 'iotsitewise', 'location', 's3vectors'],
 ];
 
 /** シャード 1 本分のラチェット。自分のサービス分の主張・宣言・ベースラインだけを突き合わせる。 */

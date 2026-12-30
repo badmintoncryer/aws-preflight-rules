@@ -1,0 +1,52 @@
+{
+  "Resources": {
+    "Repo": {
+      "Type": "AWS::ECR::Repository"
+    },
+    "Target": {
+      "Type": "AWS::ImageBuilder::ContainerRecipe",
+      "Properties": {
+        "Name": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf-recipe",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "Version": "1.0.0",
+        "ContainerType": "DOCKER",
+        "PlatformOverride": "Linux",
+        "ParentImage": "public.ecr.aws/amazonlinux/amazonlinux:latest",
+        "Components": [
+          {
+            "ComponentArn": {
+              "Fn::Sub": "arn:${AWS::Partition}:imagebuilder:${AWS::Region}:aws:component/update-linux/x.x.x"
+            }
+          }
+        ],
+        "TargetRepository": {
+          "Service": "ECR",
+          "RepositoryName": {
+            "Ref": "Repo"
+          }
+        },
+        "DockerfileTemplateData": "FROM {{{ imagebuilder:parentImage }}}\n{{{ imagebuilder:environments }}}\n{{{ imagebuilder:components }}}\n",
+        "DockerfileTemplateUri": "s3://cdkpf-nonexistent/Dockerfile"
+      }
+    }
+  }
+}

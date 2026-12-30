@@ -1,0 +1,15 @@
+id: pf-fsx-openzfs-read-cache-size
+service: fsx
+benchRegion: us-east-1
+resourceTypes: [AWS::FSx::FileSystem]
+severity: ERROR
+title: "A user-provisioned OpenZFS read cache has SizeGiB"
+constraintSource: https://docs.aws.amazon.com/fsx/latest/APIReference/API_OpenZFSReadCacheConfiguration.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"The file system creation request failed because the provided ReadCacheConfiguration was invalid. SizeGiB is a required parameter for SizingMode USER_PROVISIONED. To create the file system, resend the request with the SizeGiB parameter included.\" (ROLLBACK_COMPLETE); pass not deployed: a Multi-AZ file system costs about a dollar an hour. The target of fail is the target of the pass template without SizeGiB, so omissionFails rests on that run"
+  expect: "SizeGiB is a required parameter for SizingMode USER_PROVISIONED"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::FSx::FileSystem.OpenZFSConfiguration.ReadCacheConfiguration.SizeGiB"

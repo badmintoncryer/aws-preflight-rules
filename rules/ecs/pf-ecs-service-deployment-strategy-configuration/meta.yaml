@@ -1,0 +1,25 @@
+id: pf-ecs-service-deployment-strategy-configuration
+service: ecs
+benchRegion: us-east-1
+resourceTypes: [AWS::ECS::Service]
+severity: ERROR
+title: "A service's CanaryConfiguration and LinearConfiguration go with the CANARY and LINEAR strategies"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecs-service.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: Canary configuration can only be present with CANARY deployment strategy\" (ROLLBACK_COMPLETE); fail.linear -> \"Invalid request provided: Linear configuration can only be present with LINEAR deployment strategy\" (ROLLBACK_COMPLETE); fail.rolling -> \"Invalid request provided: Linear configuration can only be present with LINEAR deployment strategy\" (ROLLBACK_COMPLETE); fail.canary -> \"Invalid request provided: Linear configuration can only be present with LINEAR deployment strategy\" (ROLLBACK_COMPLETE); fail.default -> \"Invalid request provided: Canary configuration can only be present with CANARY deployment strategy\" (ROLLBACK_COMPLETE); fail.defaultlinear -> \"Invalid request provided: Linear configuration can only be present with LINEAR deployment strategy\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail.defaultlinear is the target of the pass template without Strategy, so omissionFails rests on that run"
+  expect: "Canary configuration can only be present with CANARY deployment strategy"
+  expect-linear: "Linear configuration can only be present with LINEAR deployment strategy"
+  expect-rolling: "Linear configuration can only be present with LINEAR deployment strategy"
+  expect-canary: "Linear configuration can only be present with LINEAR deployment strategy"
+  expect-default: "Canary configuration can only be present with CANARY deployment strategy"
+  expect-defaultlinear: "Linear configuration can only be present with LINEAR deployment strategy"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::ECS::Service.DeploymentConfiguration.Strategy"
+variants:
+  - { path: DeploymentConfiguration.Strategy, to: "ROLLING", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: LaunchType, to: "EC2", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: LaunchType, to: "EXTERNAL", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: DeploymentConfiguration.Strategy, to: "BLUE_GREEN", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

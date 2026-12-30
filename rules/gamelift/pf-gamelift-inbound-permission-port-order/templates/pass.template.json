@@ -1,0 +1,40 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "gamelift.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::GameLift::ContainerFleet",
+      "Properties": {
+        "FleetRoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "InstanceInboundPermissions": [
+          {
+            "FromPort": 2000,
+            "ToPort": 2000,
+            "IpRange": "10.0.0.0/8",
+            "Protocol": "UDP"
+          }
+        ]
+      }
+    }
+  }
+}

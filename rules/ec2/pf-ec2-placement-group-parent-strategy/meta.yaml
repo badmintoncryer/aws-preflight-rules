@@ -1,0 +1,14 @@
+id: pf-ec2-placement-group-parent-strategy
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::PlacementGroup]
+severity: ERROR
+title: "Only a cluster placement group links to a parent, and the parent is not a cluster itself"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-placementgroup.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Linking for spread placement group is not supported\" (ROLLBACK_COMPLETE); fail.clusterparent -> \"Linking to cluster placement group is not supported\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Linking for spread placement group is not supported"
+  expect-clusterparent: "Linking to cluster placement group is not supported"
+addedOn: 2026-12-30

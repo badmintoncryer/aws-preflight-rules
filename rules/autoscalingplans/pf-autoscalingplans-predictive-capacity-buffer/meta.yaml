@@ -1,0 +1,16 @@
+id: pf-autoscalingplans-predictive-capacity-buffer
+service: autoscalingplans
+benchRegion: us-east-1
+resourceTypes: [AWS::AutoScalingPlans::ScalingPlan]
+severity: ERROR
+title: "PredictiveScalingMaxCapacityBuffer goes with SetMaxCapacityAboveForecastCapacity"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscalingplans-scalingplan.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Predictive scaling max capacity buffer must be specified if predictive scaling max capacity behavior is SetMaxCapacityAboveForecastCapacity\" (ROLLBACK_COMPLETE); fail.other -> \"Predictive scaling max capacity buffer must not be specified if predictive scaling max capacity behavior is SetForecastCapacityToMaxCapacity\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without PredictiveScalingMaxCapacityBuffer, so omissionFails rests on that run"
+  expect: "Predictive scaling max capacity buffer must be specified"
+  expect-other: "Predictive scaling max capacity buffer must not be specified"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::AutoScalingPlans::ScalingPlan.ScalingInstructions.*.PredictiveScalingMaxCapacityBuffer"

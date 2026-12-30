@@ -1,0 +1,22 @@
+{
+  "Resources": {
+    "Parent": {
+      "Type": "AWS::EC2::PlacementGroup",
+      "Properties": {
+        "Strategy": "cluster"
+      }
+    },
+    "Target": {
+      "Type": "AWS::EC2::PlacementGroup",
+      "Properties": {
+        "Strategy": "cluster",
+        "ParentGroupId": {
+          "Fn::GetAtt": [
+            "Parent",
+            "GroupId"
+          ]
+        }
+      }
+    }
+  }
+}

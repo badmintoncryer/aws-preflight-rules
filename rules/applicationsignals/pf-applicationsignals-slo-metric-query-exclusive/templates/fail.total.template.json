@@ -1,0 +1,66 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ApplicationSignals::ServiceLevelObjective",
+      "Properties": {
+        "Name": "cdkpf-slo",
+        "Goal": {
+          "AttainmentGoal": 99,
+          "Interval": {
+            "RollingInterval": {
+              "DurationUnit": "DAY",
+              "Duration": 7
+            }
+          }
+        },
+        "RequestBasedSli": {
+          "RequestBasedSliMetric": {
+            "TotalRequestCountMetric": [
+              {
+                "Id": "a",
+                "MetricStat": {
+                  "Metric": {
+                    "Namespace": "AWS/EC2",
+                    "MetricName": "CPUUtilization"
+                  },
+                  "Period": 60,
+                  "Stat": "Sum"
+                },
+                "ReturnData": false
+              },
+              {
+                "Id": "b",
+                "MetricStat": {
+                  "Metric": {
+                    "Namespace": "AWS/EC2",
+                    "MetricName": "CPUUtilization"
+                  },
+                  "Period": 60,
+                  "Stat": "Sum"
+                },
+                "Expression": "a+1",
+                "ReturnData": true
+              }
+            ],
+            "MonitoredRequestCountMetric": {
+              "BadCountMetric": [
+                {
+                  "Id": "t",
+                  "MetricStat": {
+                    "Metric": {
+                      "Namespace": "AWS/EC2",
+                      "MetricName": "CPUUtilization"
+                    },
+                    "Period": 60,
+                    "Stat": "Sum"
+                  },
+                  "ReturnData": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

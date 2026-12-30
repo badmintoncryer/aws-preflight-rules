@@ -1,0 +1,16 @@
+id: pf-cleanrooms-custom-rule-any-query-providers
+service: cleanrooms
+benchRegion: us-east-1
+resourceTypes: [AWS::CleanRooms::ConfiguredTable]
+severity: ERROR
+title: "A custom analysis rule with ANY_QUERY names the accounts in AllowedAnalysisProviders"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cleanrooms-configuredtable.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"You have added a query wildcard value (\"ANY_QUERY\") to the allowedAnalyses list. You must also provide the exact AWS account ID(s) for the allowedAnalysisProviders.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "You must also provide the exact AWS account ID(s) for the allowedAnalysisProviders"
+addedOn: 2026-12-30
+variants:
+  - { path: AnalysisMethod, to: "MULTIPLE", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: AnalysisMethod, to: "DIRECT_JOB", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

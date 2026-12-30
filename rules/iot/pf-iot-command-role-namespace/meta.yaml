@@ -1,0 +1,13 @@
+id: pf-iot-command-role-namespace
+service: iot
+benchRegion: us-east-1
+resourceTypes: [AWS::IoT::Command]
+severity: ERROR
+title: "A command in the AWS-IoT namespace has no RoleArn"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iot-command.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"AWS-IoT namespace does not support 'roleArn' option\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "AWS-IoT namespace does not support 'roleArn' option"
+addedOn: 2026-12-30

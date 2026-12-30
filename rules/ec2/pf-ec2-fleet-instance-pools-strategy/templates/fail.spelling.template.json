@@ -1,0 +1,42 @@
+{
+  "Resources": {
+    "Lt": {
+      "Type": "AWS::EC2::LaunchTemplate",
+      "Properties": {
+        "LaunchTemplateData": {
+          "InstanceType": "t3.nano",
+          "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}"
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::EC2::EC2Fleet",
+      "Properties": {
+        "Type": "maintain",
+        "TargetCapacitySpecification": {
+          "TotalTargetCapacity": 0,
+          "DefaultTargetCapacityType": "spot"
+        },
+        "LaunchTemplateConfigs": [
+          {
+            "LaunchTemplateSpecification": {
+              "LaunchTemplateId": {
+                "Ref": "Lt"
+              },
+              "Version": {
+                "Fn::GetAtt": [
+                  "Lt",
+                  "LatestVersionNumber"
+                ]
+              }
+            }
+          }
+        ],
+        "SpotOptions": {
+          "AllocationStrategy": "lowest-price",
+          "InstancePoolsToUseCount": 2
+        }
+      }
+    }
+  }
+}

@@ -1072,6 +1072,7 @@ export const rds: ApiFamily = {
   selectRules: (ids) => ids.filter((id) => id.startsWith('pf-rds-')).sort(),
   translationLoss: {},
   notApplicable: {
+    'pf-rds-global-cluster-inherited-fields': 'the emulator sweep does not map AWS::RDS::GlobalCluster',
     'pf-rds-cluster-express-default-port': 'the CloudFormation handler answers only status 500 for WithExpressConfiguration, so the fail template keeps the cluster under a never-true Condition and a probe custom resource sends CreateDBCluster (AGENTS.md "A rule whose CloudFormation handler is broken")',
     'pf-rds-cluster-express-postgresql-only': 'the CloudFormation handler answers only status 500 for WithExpressConfiguration, so the fail template keeps the cluster under a never-true Condition and a probe custom resource sends CreateDBCluster (AGENTS.md "A rule whose CloudFormation handler is broken")',
   },

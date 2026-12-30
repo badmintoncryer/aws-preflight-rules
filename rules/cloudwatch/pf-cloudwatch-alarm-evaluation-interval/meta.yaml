@@ -1,0 +1,16 @@
+id: pf-cloudwatch-alarm-evaluation-interval
+service: cloudwatch
+benchRegion: us-east-1
+resourceTypes: [AWS::CloudWatch::Alarm]
+severity: ERROR
+title: "EvaluationInterval goes with EvaluationCriteria, and only with it"
+constraintSource: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Required parameter missing for Alarms on PromQL Criteria: EvaluationInterval\" (ROLLBACK_COMPLETE); fail.metric -> \"EvaluationCriteria is required when EvaluationInterval is specified\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without EvaluationInterval, so omissionFails rests on that run"
+  expect: "Required parameter missing for Alarms on PromQL Criteria: EvaluationInterval"
+  expect-metric: "EvaluationCriteria is required when EvaluationInterval is specified"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::CloudWatch::Alarm.EvaluationInterval"

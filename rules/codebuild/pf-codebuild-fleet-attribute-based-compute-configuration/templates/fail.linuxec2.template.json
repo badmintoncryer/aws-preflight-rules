@@ -1,0 +1,17 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CodeBuild::Fleet",
+      "Properties": {
+        "BaseCapacity": 1,
+        "EnvironmentType": "LINUX_EC2",
+        "ComputeType": "ATTRIBUTE_BASED_COMPUTE",
+        "ComputeConfiguration": {
+          "vCpu": 2,
+          "memory": 4,
+          "disk": 64
+        }
+      }
+    }
+  }
+}

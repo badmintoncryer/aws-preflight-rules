@@ -1,0 +1,38 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ElastiCache::ReplicationGroup",
+      "Properties": {
+        "ReplicationGroupDescription": "cdkpf",
+        "Engine": "redis",
+        "CacheNodeType": "cache.t4g.micro",
+        "CacheParameterGroupName": "default.redis7.cluster.on",
+        "AutomaticFailoverEnabled": true,
+        "MultiAZEnabled": true,
+        "NodeGroupConfiguration": [
+          {
+            "ReplicaCount": 2,
+            "PrimaryAvailabilityZone": {
+              "Fn::Select": [
+                0,
+                {
+                  "Fn::GetAZs": ""
+                }
+              ]
+            },
+            "ReplicaAvailabilityZones": [
+              {
+                "Fn::Select": [
+                  1,
+                  {
+                    "Fn::GetAZs": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

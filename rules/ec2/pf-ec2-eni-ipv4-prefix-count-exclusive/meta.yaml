@@ -1,0 +1,13 @@
+id: pf-ec2-eni-ipv4-prefix-count-exclusive
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::NetworkInterface]
+severity: ERROR
+title: "A network interface lists IPv4 prefixes or counts them, not both"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"You can and can only specify one of secondary-address or secondary-address-count or ipv4-prefix and ipv4-prefix-count.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "You can and can only specify one of secondary-address or secondary-address-count or ipv4-prefix and ipv4-prefix-count"
+addedOn: 2026-12-30

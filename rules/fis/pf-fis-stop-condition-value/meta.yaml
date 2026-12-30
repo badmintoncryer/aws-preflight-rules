@@ -1,0 +1,14 @@
+id: pf-fis-stop-condition-value
+service: fis
+benchRegion: us-east-1
+resourceTypes: [AWS::FIS::ExperimentTemplate]
+severity: ERROR
+title: "A stop condition has a Value for an alarm, and none for source none"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-fis-experimenttemplate.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Value for CloudWatch alarm StopCondition is not a valid ARN.\" (ROLLBACK_COMPLETE); fail.none -> \"StopCondition source 'none' can't contain value.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Value for CloudWatch alarm StopCondition is not a valid ARN"
+  expect-none: "StopCondition source 'none' can't contain value"
+addedOn: 2026-12-30

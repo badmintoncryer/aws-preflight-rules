@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CE::AnomalyMonitor",
+      "Properties": {
+        "MonitorName": "cdkpf-monitor",
+        "MonitorType": "CUSTOM"
+      }
+    }
+  }
+}

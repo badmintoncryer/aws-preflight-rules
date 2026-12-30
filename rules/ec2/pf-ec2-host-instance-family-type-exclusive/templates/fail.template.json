@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EC2::Host",
+      "Properties": {
+        "AvailabilityZone": {
+          "Fn::Sub": "${AWS::Region}z"
+        },
+        "InstanceType": "c5.large",
+        "InstanceFamily": "c5"
+      }
+    }
+  }
+}

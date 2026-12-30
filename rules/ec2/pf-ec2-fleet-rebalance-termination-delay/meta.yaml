@@ -1,0 +1,20 @@
+id: pf-ec2-fleet-rebalance-termination-delay
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::EC2Fleet, AWS::EC2::SpotFleet]
+severity: ERROR
+title: "TerminationDelay goes with launch-before-terminate"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_FleetSpotCapacityRebalanceRequest.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"TerminationDelay cannot be null when SpotMaintenanceStrategies.CapacityRebalance.ReplacementStrategy is launch-before-terminate.\" (ROLLBACK_COMPLETE); fail.delay -> \"TerminationDelay is not compatible with SpotMaintenanceStrategies.CapacityRebalance.ReplacementStrategy launch-before-terminate.\" (ROLLBACK_COMPLETE); fail.spotfleet -> \"TerminationDelay cannot be null when SpotOptions.MaintenanceStrategies.CapacityRebalance.ReplacementStrategy is launch-before-terminate.\" (ROLLBACK_COMPLETE); fail.spotfleetdelay -> \"TerminationDelay is not compatible with SpotOptions.MaintenanceStrategies.CapacityRebalance.ReplacementStrategy launch-before-terminate.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "TerminationDelay cannot be null when SpotMaintenanceStrategies.CapacityRebalance.ReplacementStrategy is launch-before-terminate"
+  expect-delay: "TerminationDelay is not compatible with SpotMaintenanceStrategies.CapacityRebalance.ReplacementStrategy"
+  expect-spotfleet: "TerminationDelay cannot be null when SpotOptions.MaintenanceStrategies.CapacityRebalance.ReplacementStrategy is launch-before-terminate"
+  expect-spotfleetdelay: "TerminationDelay is not compatible with SpotOptions.MaintenanceStrategies.CapacityRebalance.ReplacementStrategy"
+addedOn: 2026-12-30
+variants:
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "on-demand", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "capacity-block", why: "deployed 2026-12-30 us-east-1: a maintain or request fleet with this capacity type is refused before that (\"DefaultTargetCapacityType must be on-demand or spot\"), so nothing with it deploys" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "reserved-capacity", why: "deployed 2026-12-30 us-east-1: a maintain or request fleet with this capacity type is refused before that (\"DefaultTargetCapacityType must be on-demand or spot\"), so nothing with it deploys" }

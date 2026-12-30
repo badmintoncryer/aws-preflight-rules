@@ -728,7 +728,7 @@ export const KNOWN_GAPS: KnownGap[] = [];
 // ---------------------------------------------------------------- family
 
 /** タスク定義とクラスターのルール。サービス・タスクセット・キャパシティプロバイダーは別の API なので外す。 */
-const OUT = /^pf-ecs-(service|svc|taskset|cp)-/;
+const OUT = /^pf-ecs-(service|svc|taskset|cp|volume-initialization)-/;
 
 export const ecsTaskDefinition: ApiFamily = {
   name: 'ecs-taskdefinition',

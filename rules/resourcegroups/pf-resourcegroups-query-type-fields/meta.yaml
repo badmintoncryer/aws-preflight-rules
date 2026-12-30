@@ -1,0 +1,14 @@
+id: pf-resourcegroups-query-type-fields
+service: resourcegroups
+benchRegion: us-east-1
+resourceTypes: [AWS::ResourceGroups::Group]
+severity: ERROR
+title: "A resource query's fields match its Type"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-resourcegroups-group.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: Query type TAG_FILTERS_1_0 doesn't match with the query\" (ROLLBACK_COMPLETE); fail.stack -> \"Invalid request provided: Query type CLOUDFORMATION_STACK_1_0 doesn't match with the query\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Query type TAG_FILTERS_1_0 doesn't match with the query"
+  expect-stack: "Query type CLOUDFORMATION_STACK_1_0 doesn't match with the query"
+addedOn: 2026-12-30

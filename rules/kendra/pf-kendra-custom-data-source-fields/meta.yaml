@@ -1,0 +1,14 @@
+id: pf-kendra-custom-data-source-fields
+service: kendra
+benchRegion: us-east-1
+resourceTypes: [AWS::Kendra::DataSource]
+severity: ERROR
+title: "A CUSTOM data source has no Schedule and no RoleArn"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kendra-datasource.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Couldn't create the data source. A custom data source has to run on demand only and can't have a schedule set. Remove the schedule and try your request again.\" (ROLLBACK_COMPLETE); fail.role -> \"Couldn't create the data source. A custom data source can't have an IAM role. Set the role to null and try your request again.\" (ROLLBACK_COMPLETE); pass not deployed: a Kendra index costs over a dollar an hour"
+  expect: "A custom data source has to run on demand only and can't have a schedule set"
+  expect-role: "A custom data source can't have an IAM role"
+addedOn: 2026-12-30

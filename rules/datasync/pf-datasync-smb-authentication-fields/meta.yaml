@@ -1,0 +1,17 @@
+id: pf-datasync-smb-authentication-fields
+service: datasync
+benchRegion: us-east-1
+resourceTypes: [AWS::DataSync::LocationSMB]
+severity: ERROR
+title: "An SMB location has only the fields of its AuthenticationType"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datasync-locationsmb.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: Invalid parameter: For SMB locations with NTLM authentication, Password is required, DnsIpAddresses must not be provided.\" (ROLLBACK_COMPLETE); fail.kerberos -> \"Invalid request provided: Invalid parameter: For SMB locations with Kerberos authentication, User and Password must not be provided.\" (ROLLBACK_COMPLETE); fail.password -> \"Invalid request provided: Invalid parameter: For SMB locations with Kerberos authentication, User and Password must not be provided.\" (ROLLBACK_COMPLETE); pass not deployed: a DataSync agent has to be registered from a running VM"
+  expect: "DnsIpAddresses must not be provided"
+  expect-kerberos: "For SMB locations with Kerberos authentication, User and Password must not be provided"
+  expect-password: "For SMB locations with Kerberos authentication, User and Password must not be provided"
+addedOn: 2026-12-30
+variants:
+  - { path: AuthenticationType, to: "KERBEROS", why: "fail.kerberos and fail.password measured this type" }

@@ -1,0 +1,24 @@
+{
+  "Resources": {
+    "Vb": {
+      "Type": "AWS::S3Vectors::VectorBucket"
+    },
+    "Target": {
+      "Type": "AWS::S3Vectors::Index",
+      "Properties": {
+        "VectorBucketArn": {
+          "Ref": "Vb"
+        },
+        "DataType": "float32",
+        "Dimension": 2,
+        "DistanceMetric": "cosine",
+        "EncryptionConfiguration": {
+          "SseType": "AES256",
+          "KmsKeyArn": {
+            "Fn::Sub": "arn:${AWS::Partition}:kms:${AWS::Region}:${AWS::AccountId}:key/00000000-0000-0000-0000-000000000000"
+          }
+        }
+      }
+    }
+  }
+}

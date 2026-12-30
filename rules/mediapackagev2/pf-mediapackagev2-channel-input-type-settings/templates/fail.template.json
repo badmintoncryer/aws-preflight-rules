@@ -1,0 +1,62 @@
+{
+  "Resources": {
+    "Group": {
+      "Type": "AWS::MediaPackageV2::ChannelGroup",
+      "Properties": {
+        "ChannelGroupName": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::MediaPackageV2::Channel",
+      "Properties": {
+        "ChannelGroupName": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "ChannelName": "cdkpf-channel",
+        "InputType": "HLS",
+        "InputSwitchConfiguration": {
+          "MQCSInputSwitching": true
+        }
+      },
+      "DependsOn": "Group"
+    }
+  }
+}

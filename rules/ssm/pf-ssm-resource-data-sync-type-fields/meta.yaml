@@ -1,0 +1,16 @@
+id: pf-ssm-resource-data-sync-type-fields
+service: ssm
+benchRegion: us-east-1
+resourceTypes: [AWS::SSM::ResourceDataSync]
+severity: ERROR
+title: "A resource data sync has the source or destination that its SyncType calls for"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ssm-resourcedatasync.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: AWS::SSM::ResourceDataSync\" (ROLLBACK_COMPLETE); fail.destination -> \"Invalid request provided: AWS::SSM::ResourceDataSync\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without SyncSource, so omissionFails rests on that run"
+  expect: "Invalid request provided: AWS::SSM::ResourceDataSync"
+  expect-destination: "Invalid request provided: AWS::SSM::ResourceDataSync"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::SSM::ResourceDataSync.SyncSource"

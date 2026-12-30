@@ -1,0 +1,21 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::AppStream::Stack",
+      "Properties": {
+        "Name": "cdkpf-stack",
+        "AgentAccessConfig": {
+          "Settings": [
+            {
+              "AgentAction": "COMPUTER_VISION",
+              "Permission": "ENABLED"
+            }
+          ],
+          "ScreenResolution": "W_1280xH_720",
+          "ScreenImageFormat": "PNG",
+          "ScreenshotsUploadEnabled": true
+        }
+      }
+    }
+  }
+}

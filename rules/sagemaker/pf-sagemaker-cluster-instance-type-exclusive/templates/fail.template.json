@@ -1,0 +1,29 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::SageMaker::Cluster",
+      "Properties": {
+        "ClusterName": "cdkpf-cluster",
+        "InstanceGroups": [
+          {
+            "InstanceGroupName": "a",
+            "InstanceCount": 0,
+            "ExecutionRole": {
+              "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdkpf-nonexistent"
+            },
+            "LifeCycleConfig": {
+              "SourceS3Uri": "s3://sagemaker-cdkpf-nonexistent/a",
+              "OnCreate": "a.sh"
+            },
+            "InstanceType": "ml.t3.medium",
+            "InstanceRequirements": {
+              "InstanceTypes": [
+                "ml.t3.large"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

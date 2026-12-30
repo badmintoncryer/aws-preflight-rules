@@ -1,0 +1,79 @@
+{
+  "Resources": {
+    "Bk": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Db": {
+      "Type": "AWS::Glue::Database",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseInput": {
+          "Name": "cdkpf_cells_1"
+        }
+      }
+    },
+    "Tb": {
+      "Type": "AWS::Glue::Table",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseName": {
+          "Ref": "Db"
+        },
+        "TableInput": {
+          "Name": "t",
+          "TableType": "EXTERNAL_TABLE",
+          "StorageDescriptor": {
+            "Location": {
+              "Fn::Sub": "s3://${Bk}/a/"
+            },
+            "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+            "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+            "Columns": [
+              {
+                "Name": "a",
+                "Type": "string"
+              },
+              {
+                "Name": "b",
+                "Type": "string"
+              }
+            ],
+            "SerdeInfo": {
+              "SerializationLibrary": "org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe"
+            }
+          }
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::LakeFormation::DataCellsFilter",
+      "Properties": {
+        "TableCatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseName": {
+          "Ref": "Db"
+        },
+        "TableName": {
+          "Ref": "Tb"
+        },
+        "Name": "cdkpf",
+        "RowFilter": {
+          "AllRowsWildcard": {}
+        },
+        "ColumnNames": [
+          "a"
+        ],
+        "ColumnWildcard": {
+          "ExcludedColumnNames": [
+            "b"
+          ]
+        }
+      }
+    }
+  }
+}

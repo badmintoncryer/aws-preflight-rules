@@ -1,0 +1,15 @@
+id: pf-resourcegroups-query-configuration-exclusive
+service: resourcegroups
+benchRegion: us-east-1
+resourceTypes: [AWS::ResourceGroups::Group]
+severity: ERROR
+title: "A resource group has ResourceQuery or Configuration, not both"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-resourcegroups-group.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: Please use only 'configuration' or 'query' in the request, but not both.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Please use only 'configuration' or 'query' in the request, but not both"
+addedOn: 2026-12-30
+variants:
+  - { path: ResourceQuery.Type, to: "CLOUDFORMATION_STACK_1_0", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

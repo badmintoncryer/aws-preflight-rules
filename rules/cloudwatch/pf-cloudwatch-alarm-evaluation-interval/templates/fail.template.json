@@ -1,0 +1,16 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "EvaluationCriteria": {
+          "PromQLCriteria": {
+            "Query": "up > 0",
+            "PendingPeriod": 60,
+            "RecoveryPeriod": 60
+          }
+        }
+      }
+    }
+  }
+}

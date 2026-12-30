@@ -1,0 +1,16 @@
+id: pf-applicationsignals-slo-metric-query-exclusive
+service: applicationsignals
+benchRegion: us-east-1
+resourceTypes: [AWS::ApplicationSignals::ServiceLevelObjective]
+severity: ERROR
+title: "A metric query of an SLO has MetricStat or Expression, not both"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-applicationsignals-servicelevelobjective.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: AWS::ApplicationSignals::ServiceLevelObjective. metricStat and expression are both specified for a metric. Must pick one\" (ROLLBACK_COMPLETE); fail.good -> \"Invalid request provided: AWS::ApplicationSignals::ServiceLevelObjective. metricStat and expression are both specified for a metric. Must pick one\" (ROLLBACK_COMPLETE); fail.total -> \"Invalid request provided: AWS::ApplicationSignals::ServiceLevelObjective. metricStat and expression are both specified for a metric. Must pick one\" (ROLLBACK_COMPLETE); fail.sli -> \"Invalid request provided: AWS::ApplicationSignals::ServiceLevelObjective. metricStat and expression are both specified for a metric. Must pick one\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "metricStat and expression are both specified for a metric"
+  expect-good: "metricStat and expression are both specified for a metric"
+  expect-total: "metricStat and expression are both specified for a metric"
+  expect-sli: "metricStat and expression are both specified for a metric"
+addedOn: 2026-12-30

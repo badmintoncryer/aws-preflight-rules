@@ -1,0 +1,14 @@
+id: pf-elbv2-rule-transform-config
+service: elbv2
+benchRegion: us-east-1
+resourceTypes: [AWS::ElasticLoadBalancingV2::ListenerRule]
+severity: ERROR
+title: "A transform has the config of its Type"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-elasticloadbalancingv2-listenerrule.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"For transforms of type 'url-rewrite', you must specify the following field(s): 'UrlRewriteConfig'\" (ROLLBACK_COMPLETE); fail.host -> \"For transforms of type 'host-header-rewrite', you must specify the following field(s): 'HostHeaderRewriteConfig'\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "For transforms of type 'url-rewrite', you must specify the following field(s): 'UrlRewriteConfig'"
+  expect-host: "For transforms of type 'host-header-rewrite', you must specify the following field(s): 'HostHeaderRewriteConfig'"
+addedOn: 2026-12-30

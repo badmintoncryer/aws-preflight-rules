@@ -1,0 +1,16 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::IVS::Channel",
+      "Properties": {
+        "Type": "STANDARD",
+        "ContainerFormat": "FRAGMENTED_MP4",
+        "MultitrackInputConfiguration": {
+          "Enabled": true,
+          "MaximumResolution": "HD",
+          "Policy": "ALLOW"
+        }
+      }
+    }
+  }
+}

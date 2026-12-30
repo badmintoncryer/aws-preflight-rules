@@ -1,0 +1,67 @@
+{
+  "Resources": {
+    "Lg": {
+      "Type": "AWS::Logs::LogGroup"
+    },
+    "LamRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Fn": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Runtime": "nodejs22.x",
+        "Handler": "index.handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "LamRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "exports.handler=async()=>1"
+        }
+      }
+    },
+    "Perm": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Fn"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "logs.amazonaws.com"
+      }
+    },
+    "Target": {
+      "Type": "AWS::Logs::SubscriptionFilter",
+      "Properties": {
+        "LogGroupName": {
+          "Ref": "Lg"
+        },
+        "FilterPattern": "",
+        "DestinationArn": {
+          "Fn::GetAtt": [
+            "Fn",
+            "Arn"
+          ]
+        },
+        "FieldSelectionCriteria": "@aws.region = \"us-east-1\""
+      },
+      "DependsOn": "Perm"
+    }
+  }
+}

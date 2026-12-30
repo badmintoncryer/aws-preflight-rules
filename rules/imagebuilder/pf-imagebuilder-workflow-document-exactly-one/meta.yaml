@@ -1,0 +1,19 @@
+id: pf-imagebuilder-workflow-document-exactly-one
+service: imagebuilder
+benchRegion: us-east-1
+resourceTypes: [AWS::ImageBuilder::Workflow]
+severity: ERROR
+title: "A workflow has Data or Uri, exactly one"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-imagebuilder-workflow.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Required parameters are missing from the request: 'data' or 'uri'. Verify that you have entered all of the required parameters in your request and try again.\" (ROLLBACK_COMPLETE); fail.both -> \"The value supplied for parameter 'data' and 'uri' is not valid. You must specify either data or a uri.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without Data, so omissionFails rests on that run"
+  expect: "Required parameters are missing from the request: 'data' or 'uri'"
+  expect-both: "You must specify either data or a uri"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::ImageBuilder::Workflow.Data"
+variants:
+  - { path: Type, to: "BUILD", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Type, to: "DISTRIBUTION", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

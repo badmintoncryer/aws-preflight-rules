@@ -1,0 +1,22 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EC2::LaunchTemplate",
+      "Properties": {
+        "LaunchTemplateData": {
+          "NetworkInterfaces": [
+            {
+              "DeviceIndex": 0,
+              "Ipv4PrefixCount": 1,
+              "Ipv4Prefixes": [
+                {
+                  "Ipv4Prefix": "10.0.0.16/28"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

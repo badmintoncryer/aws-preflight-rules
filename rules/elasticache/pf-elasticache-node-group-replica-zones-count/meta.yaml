@@ -1,0 +1,13 @@
+id: pf-elasticache-node-group-replica-zones-count
+service: elasticache
+benchRegion: us-east-1
+resourceTypes: [AWS::ElastiCache::ReplicationGroup]
+severity: ERROR
+title: "ReplicaAvailabilityZones has one zone for each replica"
+constraintSource: https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_NodeGroupConfiguration.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Number of replica availability zones(=1) does not match replicas for the node group(=2)\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "does not match replicas for the node group"
+addedOn: 2026-12-30

@@ -1,0 +1,20 @@
+id: pf-iotsitewise-struct-data-type-spec
+service: iotsitewise
+benchRegion: us-east-1
+resourceTypes: [AWS::IoTSiteWise::AssetModel]
+severity: ERROR
+title: "A STRUCT property has a DataTypeSpec"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iotsitewise-assetmodel.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"DataTypeSpec is required for Property type STRUCT\" (ROLLBACK_COMPLETE); fail.composite -> \"DataTypeSpec is required for Property type STRUCT\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail.composite is the target of the pass template without DataTypeSpec, so omissionFails rests on that run"
+  expect: "DataTypeSpec is required for Property type STRUCT"
+  expect-composite: "DataTypeSpec is required for Property type STRUCT"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::IoTSiteWise::AssetModel.AssetModelCompositeModels.*.CompositeModelProperties.*.DataTypeSpec"
+variants:
+  - { path: AssetModelProperties.0.Type.TypeName, to: "Attribute", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: AssetModelProperties.0.Type.TypeName, to: "Transform", why: "the data type is the property's own, whatever kind the property is; a Measurement and an Attribute were both refused (2026-12-30)" }
+  - { path: AssetModelProperties.0.Type.TypeName, to: "Metric", why: "the data type is the property's own, whatever kind the property is; a Measurement and an Attribute were both refused (2026-12-30)" }

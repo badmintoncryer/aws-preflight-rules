@@ -1,0 +1,22 @@
+{
+  "Resources": {
+    "Parent": {
+      "Type": "AWS::EC2::PlacementGroup",
+      "Properties": {
+        "Strategy": "precision-time"
+      }
+    },
+    "Target": {
+      "Type": "AWS::EC2::PlacementGroup",
+      "Properties": {
+        "Strategy": "spread",
+        "ParentGroupId": {
+          "Fn::GetAtt": [
+            "Parent",
+            "GroupId"
+          ]
+        }
+      }
+    }
+  }
+}

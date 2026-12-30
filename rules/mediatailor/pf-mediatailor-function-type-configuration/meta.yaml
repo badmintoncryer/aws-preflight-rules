@@ -1,0 +1,29 @@
+id: pf-mediatailor-function-type-configuration
+service: mediatailor
+benchRegion: us-east-1
+resourceTypes: [AWS::MediaTailor::Function]
+severity: ERROR
+title: "A function has the configuration of its FunctionType, and no other"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-mediatailor-function.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"httpRequestConfiguration is required when FunctionType is HTTP_REQUEST\" (ROLLBACK_COMPLETE); fail.awsservicerequest -> \"awsServiceRequestConfiguration is required when FunctionType is AWS_SERVICE_REQUEST\" (ROLLBACK_COMPLETE); fail.customoutput -> \"customOutputConfiguration is required when FunctionType is CUSTOM_OUTPUT\" (ROLLBACK_COMPLETE); fail.concurrentexecutor -> \"concurrentExecutorConfiguration is required when FunctionType is CONCURRENT_EXECUTOR\" (ROLLBACK_COMPLETE); fail.sequentialexecutor -> \"sequentialExecutorConfiguration is required when FunctionType is SEQUENTIAL_EXECUTOR\" (ROLLBACK_COMPLETE); fail.vastrequest -> \"vastRequestConfiguration is required when FunctionType is VAST_REQUEST\" (ROLLBACK_COMPLETE); fail.hlstagprocessor -> \"hlsTagProcessorConfiguration is required when FunctionType is HLS_TAG_PROCESSOR\" (ROLLBACK_COMPLETE); fail.extra -> \"httpRequestConfiguration must not be provided for FunctionType 'CUSTOM_OUTPUT'\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail.customoutput is the target of the pass template without CustomOutputConfiguration, so omissionFails rests on that run"
+  expect: "httpRequestConfiguration is required when FunctionType is HTTP_REQUEST"
+  expect-awsservicerequest: "awsServiceRequestConfiguration is required when FunctionType is AWS_SERVICE_REQUEST"
+  expect-customoutput: "customOutputConfiguration is required when FunctionType is CUSTOM_OUTPUT"
+  expect-concurrentexecutor: "concurrentExecutorConfiguration is required when FunctionType is CONCURRENT_EXECUTOR"
+  expect-sequentialexecutor: "sequentialExecutorConfiguration is required when FunctionType is SEQUENTIAL_EXECUTOR"
+  expect-vastrequest: "vastRequestConfiguration is required when FunctionType is VAST_REQUEST"
+  expect-hlstagprocessor: "hlsTagProcessorConfiguration is required when FunctionType is HLS_TAG_PROCESSOR"
+  expect-extra: "must not be provided for FunctionType 'CUSTOM_OUTPUT'"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::MediaTailor::Function.CustomOutputConfiguration"
+variants:
+  - { path: FunctionType, to: "AWS_SERVICE_REQUEST", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: FunctionType, to: "CUSTOM_OUTPUT", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: FunctionType, to: "VAST_REQUEST", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: FunctionType, to: "SEQUENTIAL_EXECUTOR", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: FunctionType, to: "CONCURRENT_EXECUTOR", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: FunctionType, to: "HLS_TAG_PROCESSOR", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

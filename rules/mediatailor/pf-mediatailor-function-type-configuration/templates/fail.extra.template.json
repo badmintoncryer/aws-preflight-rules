@@ -1,0 +1,26 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::MediaTailor::Function",
+      "Properties": {
+        "FunctionId": "cdkpf_function",
+        "FunctionType": "CUSTOM_OUTPUT",
+        "CustomOutputConfiguration": {
+          "Runtime": "JSONATA",
+          "Output": {
+            "temp.a": "1"
+          }
+        },
+        "HttpRequestConfiguration": {
+          "Runtime": "JSONATA",
+          "MethodType": "GET",
+          "RequestTimeoutMilliseconds": 1000,
+          "Url": "https://example.com",
+          "Output": {
+            "temp.a": "1"
+          }
+        }
+      }
+    }
+  }
+}

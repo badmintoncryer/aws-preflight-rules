@@ -1,0 +1,45 @@
+{
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "datasync.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::DataSync::LocationObjectStorage",
+      "Properties": {
+        "BucketName": "cdkpf-bucket",
+        "ServerHostname": "storage.googleapis.com",
+        "AccessKey": "cdkpfcdkpf",
+        "FederatedIdentity": {
+          "AwsIamRole": {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          },
+          "ExternalIdentity": {
+            "GoogleOidc": {
+              "ProjectName": "cdkpf-project",
+              "ProjectNumber": "1",
+              "IdentityPoolName": "pool",
+              "IdentityProviderName": "prov"
+            }
+          }
+        }
+      }
+    }
+  }
+}

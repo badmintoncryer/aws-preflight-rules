@@ -1,0 +1,21 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ResourceGroups::Group",
+      "Properties": {
+        "Name": "cdkpf-group",
+        "ResourceQuery": {
+          "Type": "TAG_FILTERS_1_0",
+          "Query": {
+            "ResourceTypeFilters": [
+              "AWS::AllSupported"
+            ],
+            "StackIdentifier": {
+              "Ref": "AWS::StackId"
+            }
+          }
+        }
+      }
+    }
+  }
+}

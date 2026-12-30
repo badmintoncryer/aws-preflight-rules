@@ -1,0 +1,18 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::GameLift::GameSessionQueue",
+      "Properties": {
+        "Name": "cdkpf-queue",
+        "LogConfiguration": {
+          "DeliveryDestinations": [
+            {
+              "LogDestination": "FIREHOSE",
+              "DestinationArn": "arn:aws:s3:::cdkpf-nonexistent"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

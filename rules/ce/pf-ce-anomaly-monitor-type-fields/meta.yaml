@@ -1,0 +1,24 @@
+id: pf-ce-anomaly-monitor-type-fields
+service: ce
+benchRegion: us-east-1
+resourceTypes: [AWS::CE::AnomalyMonitor]
+severity: ERROR
+title: "A cost anomaly monitor has the fields that its type and dimension call for"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalymonitor.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"MonitorSpecification must be present for TAG and COST_CATEGORY dimensional monitors\" (ROLLBACK_COMPLETE); fail.category -> \"MonitorSpecification must be present for TAG and COST_CATEGORY dimensional monitors\" (ROLLBACK_COMPLETE); fail.service -> \"MonitorSpecification must be null for SERVICE and LINKED_ACCOUNT dimensional monitors\" (ROLLBACK_COMPLETE); fail.account -> \"MonitorSpecification must be null for SERVICE and LINKED_ACCOUNT dimensional monitors\" (ROLLBACK_COMPLETE); fail.nodimension -> \"DimensionValue must be present for dimensional monitor\" (ROLLBACK_COMPLETE); fail.customdimension -> \"MonitorDimension must be null for custom monitor\" (ROLLBACK_COMPLETE); fail.custom -> \"MonitorSpecification must be present for custom monitor\" (ROLLBACK_COMPLETE); pass not deployed: a member account holds one monitor, and the bench account already has one that is in use. The target of fail.nodimension is the target of the pass template without MonitorDimension, so omissionFails rests on that run"
+  expect: "MonitorSpecification must be present for TAG and COST_CATEGORY dimensional monitors"
+  expect-category: "MonitorSpecification must be present for TAG and COST_CATEGORY dimensional monitors"
+  expect-service: "MonitorSpecification must be null for SERVICE and LINKED_ACCOUNT dimensional monitors"
+  expect-account: "MonitorSpecification must be null for SERVICE and LINKED_ACCOUNT dimensional monitors"
+  expect-nodimension: "DimensionValue must be present for dimensional monitor"
+  expect-customdimension: "MonitorDimension must be null for custom monitor"
+  expect-custom: "MonitorSpecification must be present for custom monitor"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::CE::AnomalyMonitor.MonitorDimension"
+variants:
+  - { path: MonitorType, to: "CUSTOM", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: MonitorDimension, to: "COST_CATEGORY", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

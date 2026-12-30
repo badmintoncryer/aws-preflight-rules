@@ -1,0 +1,100 @@
+{
+  "Resources": {
+    "B1": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "B2": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "datasync.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "p",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:*"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Src": {
+      "Type": "AWS::DataSync::LocationS3",
+      "Properties": {
+        "S3BucketArn": {
+          "Fn::GetAtt": [
+            "B1",
+            "Arn"
+          ]
+        },
+        "S3Config": {
+          "BucketAccessRoleArn": {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          }
+        }
+      },
+      "DependsOn": "Role"
+    },
+    "Dst": {
+      "Type": "AWS::DataSync::LocationS3",
+      "Properties": {
+        "S3BucketArn": {
+          "Fn::GetAtt": [
+            "B2",
+            "Arn"
+          ]
+        },
+        "S3Config": {
+          "BucketAccessRoleArn": {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          }
+        }
+      },
+      "DependsOn": "Role"
+    },
+    "Target": {
+      "Type": "AWS::DataSync::Task",
+      "Properties": {
+        "SourceLocationArn": {
+          "Ref": "Src"
+        },
+        "DestinationLocationArn": {
+          "Ref": "Dst"
+        },
+        "Options": {
+          "VerifyMode": "ONLY_FILES_TRANSFERRED",
+          "Atime": "BEST_EFFORT",
+          "Mtime": "PRESERVE"
+        }
+      }
+    }
+  }
+}

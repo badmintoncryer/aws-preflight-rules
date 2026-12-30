@@ -1,0 +1,16 @@
+id: pf-s3vectors-encryption-kms-key
+service: s3vectors
+benchRegion: us-east-1
+resourceTypes: [AWS::S3Vectors::Index, AWS::S3Vectors::VectorBucket]
+severity: ERROR
+title: "KmsKeyArn goes with SseType aws:kms"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3vectors-vectorbucket.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"kmsKeyArn must be specified when sseType is set to aws:kms\" (ROLLBACK_COMPLETE); fail.aes -> \"kmsKeyArn must not be specified when sseType is AES256.\" (ROLLBACK_COMPLETE); fail.index -> \"kmsKeyArn must be specified when sseType is set to aws:kms\" (ROLLBACK_COMPLETE); fail.indexaes -> \"kmsKeyArn must not be specified when sseType is AES256.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "kmsKeyArn must be specified when sseType is set to aws:kms"
+  expect-aes: "kmsKeyArn must not be specified when sseType is AES256"
+  expect-index: "kmsKeyArn must be specified when sseType is set to aws:kms"
+  expect-indexaes: "kmsKeyArn must not be specified when sseType is AES256"
+addedOn: 2026-12-30

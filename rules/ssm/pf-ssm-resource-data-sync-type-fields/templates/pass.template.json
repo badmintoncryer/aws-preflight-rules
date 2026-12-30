@@ -1,0 +1,19 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::SSM::ResourceDataSync",
+      "Properties": {
+        "SyncName": "cdkpf-sync",
+        "SyncType": "SyncFromSource",
+        "SyncSource": {
+          "SourceType": "SingleAccountMultiRegions",
+          "SourceRegions": [
+            {
+              "Ref": "AWS::Region"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

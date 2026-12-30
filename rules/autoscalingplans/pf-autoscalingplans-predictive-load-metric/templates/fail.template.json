@@ -1,0 +1,102 @@
+{
+  "Resources": {
+    "V": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/24"
+      }
+    },
+    "Sn": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "V"
+        },
+        "CidrBlock": "10.0.0.0/26",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        }
+      }
+    },
+    "Lt": {
+      "Type": "AWS::EC2::LaunchTemplate",
+      "Properties": {
+        "LaunchTemplateData": {
+          "InstanceType": "t3.nano",
+          "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}"
+        }
+      }
+    },
+    "Asg": {
+      "Type": "AWS::AutoScaling::AutoScalingGroup",
+      "Properties": {
+        "MinSize": "0",
+        "MaxSize": "1",
+        "DesiredCapacity": "0",
+        "VPCZoneIdentifier": [
+          {
+            "Ref": "Sn"
+          }
+        ],
+        "LaunchTemplate": {
+          "LaunchTemplateId": {
+            "Ref": "Lt"
+          },
+          "Version": {
+            "Fn::GetAtt": [
+              "Lt",
+              "LatestVersionNumber"
+            ]
+          }
+        },
+        "Tags": [
+          {
+            "Key": "cdkpf",
+            "Value": "plan",
+            "PropagateAtLaunch": false
+          }
+        ]
+      }
+    },
+    "Target": {
+      "Type": "AWS::AutoScalingPlans::ScalingPlan",
+      "Properties": {
+        "ApplicationSource": {
+          "TagFilters": [
+            {
+              "Key": "cdkpf",
+              "Values": [
+                "plan"
+              ]
+            }
+          ]
+        },
+        "ScalingInstructions": [
+          {
+            "ServiceNamespace": "autoscaling",
+            "ResourceId": {
+              "Fn::Sub": "autoScalingGroup/${Asg}"
+            },
+            "ScalableDimension": "autoscaling:autoScalingGroup:DesiredCapacity",
+            "MinCapacity": 0,
+            "MaxCapacity": 1,
+            "TargetTrackingConfigurations": [
+              {
+                "TargetValue": 50,
+                "PredefinedScalingMetricSpecification": {
+                  "PredefinedScalingMetricType": "ASGAverageCPUUtilization"
+                }
+              }
+            ],
+            "PredictiveScalingMode": "ForecastOnly"
+          }
+        ]
+      }
+    }
+  }
+}

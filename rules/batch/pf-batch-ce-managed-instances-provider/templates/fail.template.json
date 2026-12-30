@@ -1,0 +1,14 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::Batch::ComputeEnvironment",
+      "Properties": {
+        "Type": "MANAGED",
+        "ComputeResources": {
+          "Type": "ECS_MANAGED_INSTANCES",
+          "MaxvCpus": 1
+        }
+      }
+    }
+  }
+}

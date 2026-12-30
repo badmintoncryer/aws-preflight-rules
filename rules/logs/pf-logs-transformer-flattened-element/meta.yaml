@@ -1,0 +1,13 @@
+id: pf-logs-transformer-flattened-element
+service: logs
+benchRegion: us-east-1
+resourceTypes: [AWS::Logs::Transformer]
+severity: ERROR
+title: "ListToMap with Flatten has a FlattenedElement"
+constraintSource: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListToMap.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Field 'flattenedElement' should be set to either 'first' or 'last' when 'flatten' is set to true\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Field 'flattenedElement' should be set to either 'first' or 'last' when 'flatten' is set to true"
+addedOn: 2026-12-30

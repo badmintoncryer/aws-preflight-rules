@@ -1,0 +1,16 @@
+id: pf-ivs-recording-thumbnail-interval
+service: ivs
+benchRegion: us-east-1
+resourceTypes: [AWS::IVS::RecordingConfiguration]
+severity: ERROR
+title: "TargetIntervalSeconds goes with RecordingMode INTERVAL"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ivs-recordingconfiguration.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"ValidationException: Request member: recordingConfiguration.thumbnailConfiguration failed to satisfy the constraints: recordingConfiguration.thumbnailConfiguration is invalid\" (ROLLBACK_COMPLETE); fail.disabled -> \"ValidationException: Request member: recordingConfiguration.thumbnailConfiguration failed to satisfy the constraints: recordingConfiguration.thumbnailConfiguration is invalid\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE. The target of fail is the target of the pass template without TargetIntervalSeconds, so omissionFails rests on that run"
+  expect: "recordingConfiguration.thumbnailConfiguration is invalid"
+  expect-disabled: "recordingConfiguration.thumbnailConfiguration is invalid"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::IVS::RecordingConfiguration.ThumbnailConfiguration.TargetIntervalSeconds"

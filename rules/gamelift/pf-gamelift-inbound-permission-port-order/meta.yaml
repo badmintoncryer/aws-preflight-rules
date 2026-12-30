@@ -1,0 +1,15 @@
+id: pf-gamelift-inbound-permission-port-order
+service: gamelift
+benchRegion: us-east-1
+resourceTypes: [AWS::GameLift::ContainerFleet]
+severity: ERROR
+title: "FromPort is at most ToPort in an inbound permission"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-gamelift-containerfleet.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"IpPermission.ToPort must be greater than or equal to IpPermission.FromPort\" (ROLLBACK_COMPLETE); pass not deployed: a container fleet starts EC2 instances"
+  expect: "IpPermission.ToPort must be greater than or equal to IpPermission.FromPort"
+addedOn: 2026-12-30
+variants:
+  - { path: InstanceInboundPermissions.0.Protocol, to: "TCP", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

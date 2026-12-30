@@ -1,0 +1,25 @@
+{
+  "Resources": {
+    "Bk": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Target": {
+      "Type": "AWS::IVS::RecordingConfiguration",
+      "Properties": {
+        "DestinationConfiguration": {
+          "S3": {
+            "BucketName": {
+              "Ref": "Bk"
+            }
+          }
+        },
+        "RenditionConfiguration": {
+          "RenditionSelection": "CUSTOM",
+          "Renditions": [
+            "HD"
+          ]
+        }
+      }
+    }
+  }
+}

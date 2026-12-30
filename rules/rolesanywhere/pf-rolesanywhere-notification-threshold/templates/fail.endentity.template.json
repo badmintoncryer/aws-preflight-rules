@@ -1,0 +1,22 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::RolesAnywhere::TrustAnchor",
+      "Properties": {
+        "Name": "cdkpf-anchor",
+        "Source": {
+          "SourceType": "CERTIFICATE_BUNDLE",
+          "SourceData": {
+            "X509CertificateData": "-----BEGIN CERTIFICATE-----\nMIIDIzCCAgugAwIBAgIUBkJQq81CjCdHvJmjytIxogK+XiQwDQYJKoZIhvcNAQEL\nBQAwGDEWMBQGA1UEAwwNY2RrcGYtdGVzdC1jYTAgFw0yNjEyMzAwNTI4NDNaGA8y\nMTI2MTIwNjA1Mjg0M1owGDEWMBQGA1UEAwwNY2RrcGYtdGVzdC1jYTCCASIwDQYJ\nKoZIhvcNAQEBBQADggEPADCCAQoCggEBALBpNxI/mPFvUTVplZ1RAAhk/y69OORd\n6UK5x1JD9dwMA61Awg9i0bVJpFXHmE2b9X0hLtr8n3FbcdEuU71oHyg43BEq0efB\nfxisXnfNDyxj0OLzRdOF56nSN1M856y+Q6ic7JcqCJsj0WLkf5G06mIgTOXV6Plp\n0aqLxYBXqzF41KSieAkLR+nxr732FBenGGrqnA8dyEajFCQq8l3OV2bL9Z5fwNoa\npGn6HMa7UM5qGG2oe9kIJrbyhChFvIdomwCrUtlZ95MjqlZ+NJ8UpXJxnGuY2S1O\ndL7b7pFD8Fjmn4s3kBZLLU17PWhe46Siq0FUaQzSawBvpJkkZIaiEtMCAwEAAaNj\nMGEwHQYDVR0OBBYEFFqMhDhIoYoCbj62hBASPIURNcMPMB8GA1UdIwQYMBaAFFqM\nhDhIoYoCbj62hBASPIURNcMPMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQD\nAgIEMA0GCSqGSIb3DQEBCwUAA4IBAQCr8/pNiMZYsY7L/0+3lhE3TBFnxFZR4cPf\nVbdwBeFdI6C+wbi89gw1+usY3c5yeDP2FQ0v6eZvOIsYPXECLWhkflGarNRwBzmc\nZFpdSEIr5WDYstnJXn3WNyuLre9ThtkKofOgrFZyRogKfaQO+sbBBXQfSQ/Z7lOM\nOZ+O9lLwDVfLjiH162J4gzOaSu0EDESGW0vZwY4KxLntQ1W4NrcSqZepFJowhON5\nh1j+KgzMJxA/bqX0JpAYNkDMkEwZzdvRC8V82qIr8T2m0vqpK5eLkJnSgIWeAs80\n3yAdqHwFxGeTl1d7XBBH/7dSQkgWgPAv7TS7adFlG+jSbvq0zSwx\n-----END CERTIFICATE-----\n"
+          }
+        },
+        "NotificationSettings": [
+          {
+            "Enabled": true,
+            "Event": "END_ENTITY_CERTIFICATE_EXPIRY"
+          }
+        ]
+      }
+    }
+  }
+}

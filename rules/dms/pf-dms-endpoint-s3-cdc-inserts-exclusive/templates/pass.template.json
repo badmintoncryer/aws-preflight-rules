@@ -1,0 +1,44 @@
+{
+  "Resources": {
+    "Bk": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "dms.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::DMS::Endpoint",
+      "Properties": {
+        "EndpointType": "target",
+        "EngineName": "s3",
+        "S3Settings": {
+          "BucketName": {
+            "Ref": "Bk"
+          },
+          "ServiceAccessRoleArn": {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          },
+          "CdcInsertsOnly": false,
+          "CdcInsertsAndUpdates": true
+        }
+      }
+    }
+  }
+}

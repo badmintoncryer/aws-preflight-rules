@@ -1,0 +1,17 @@
+id: pf-datasync-task-atime-mtime
+service: datasync
+benchRegion: us-east-1
+resourceTypes: [AWS::DataSync::Task]
+severity: ERROR
+title: "Atime BEST_EFFORT goes with Mtime PRESERVE, and Atime NONE with Mtime NONE"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datasync-task.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Invalid request provided: Invalid SyncOption value. Option: Atime,Mtime, Value: NONE,PRESERVE.\" (ROLLBACK_COMPLETE); fail.besteffort -> \"Invalid request provided: Invalid SyncOption value. Option: Atime,Mtime, Value: BEST_EFFORT,NONE.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "Invalid SyncOption value. Option: Atime,Mtime, Value: NONE,PRESERVE"
+  expect-besteffort: "Invalid SyncOption value. Option: Atime,Mtime, Value: BEST_EFFORT,NONE"
+addedOn: 2026-12-30
+variants:
+  - { path: Options.VerifyMode, to: "POINT_IN_TIME_CONSISTENT", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Options.VerifyMode, to: "NONE", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

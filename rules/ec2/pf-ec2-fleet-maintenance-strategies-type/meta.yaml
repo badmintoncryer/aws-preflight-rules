@@ -1,0 +1,22 @@
+id: pf-ec2-fleet-maintenance-strategies-type
+service: ec2
+benchRegion: us-east-1
+resourceTypes: [AWS::EC2::EC2Fleet, AWS::EC2::SpotFleet]
+severity: ERROR
+title: "Spot maintenance strategies need a fleet of type maintain"
+constraintSource: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_FleetSpotMaintenanceStrategiesRequest.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"SpotOptions.MaintenanceStrategies is only compatible with fleet type maintain.\" (ROLLBACK_COMPLETE); fail.request -> \"SpotOptions.MaintenanceStrategies is only compatible with fleet type maintain.\" (ROLLBACK_COMPLETE); fail.spotfleet -> \"SpotMaintenanceStrategies is only compatible with fleet type maintain.\" (ROLLBACK_COMPLETE); pass -> CREATE_COMPLETE"
+  expect: "SpotOptions.MaintenanceStrategies is only compatible with fleet type maintain"
+  expect-request: "SpotOptions.MaintenanceStrategies is only compatible with fleet type maintain"
+  expect-spotfleet: "SpotMaintenanceStrategies is only compatible with fleet type maintain"
+addedOn: 2026-12-30
+variants:
+  - { path: Type, to: "request", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "capacity-block", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "reserved-capacity", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "on-demand", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "capacity-block", why: "documentation: the strategies need type maintain, whatever the capacity type; an instant fleet with spot and with on-demand capacity was refused" }
+  - { path: TargetCapacitySpecification.DefaultTargetCapacityType, to: "reserved-capacity", why: "documentation: the strategies need type maintain, whatever the capacity type; an instant fleet with spot and with on-demand capacity was refused" }

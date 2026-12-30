@@ -678,6 +678,7 @@ export const codebuild: ApiFamily = {
   selectRules: (ids) => ids.filter((id) => id.startsWith('pf-codebuild-')).sort(),
   translationLoss: {},
   notApplicable: {
+    'pf-codebuild-fleet-attribute-based-compute-configuration': 'the emulator sweep does not map AWS::CodeBuild::Fleet',
     'pf-codebuild-sourcecredential-one-per-server-type': 'the CloudFormation handler refuses a second credential of a server type (AlreadyExists); '
       + 'ImportSourceCredentials called directly overwrites the first instead (measured on real AWS 2026-12-10), so no single API call can show it',
   },

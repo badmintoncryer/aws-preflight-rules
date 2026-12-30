@@ -1,0 +1,20 @@
+id: pf-ce-anomaly-subscription-threshold-exactly-one
+service: ce
+benchRegion: us-east-1
+resourceTypes: [AWS::CE::AnomalySubscription]
+severity: ERROR
+title: "A cost anomaly subscription has Threshold or ThresholdExpression, exactly one"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalysubscription.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "bench 2026-12-30 us-east-1: fail -> \"Threshold and ThresholdExpression cannot both be null\" (ROLLBACK_COMPLETE); fail.both -> \"Threshold and ThresholdExpression cannot both be non-null\" (ROLLBACK_COMPLETE); pass not deployed: a member account holds one monitor, and the bench account already has one that is in use. The target of fail is the target of the pass template without ThresholdExpression, so omissionFails rests on that run"
+  expect: "Threshold and ThresholdExpression cannot both be null"
+  expect-both: "Threshold and ThresholdExpression cannot both be non-null"
+addedOn: 2026-12-30
+omissionFails:
+  - "AWS::CE::AnomalySubscription.ThresholdExpression"
+variants:
+  - { path: Frequency, to: "IMMEDIATE", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Frequency, to: "WEEKLY", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }
+  - { path: Subscribers.0.Type, to: "SNS", why: "deployed 2026-12-30 us-east-1 with this value, refused with the same message" }

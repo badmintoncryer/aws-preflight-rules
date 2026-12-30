@@ -1,0 +1,12 @@
+{
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EC2::RouteServer",
+      "Properties": {
+        "AmazonSideAsn": 65000,
+        "PersistRoutes": "enable",
+        "PersistRoutesDuration": 1
+      }
+    }
+  }
+}
