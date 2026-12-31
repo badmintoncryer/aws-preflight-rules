@@ -27,6 +27,9 @@ violation contains make_diag_full("pf-dynamodb-throughput-minimum", "ERROR", nam
 	"Provision at least 1 capacity unit for the index, or use BillingMode PAY_PER_REQUEST without ProvisionedThroughput",
 	_pf_ddbtm_url) if {
 	some name in resources_of_type("AWS::DynamoDB::Table")
+
+	# On an on-demand table 0 units on an index mean "not set" and deploy.
+	not _pf_ddbtm_maybe_on_demand(name)
 	some g in flatten_list(name, "Properties.GlobalSecondaryIndexes")
 	pt := object.get(g.value, "ProvisionedThroughput", null)
 	some k in ["ReadCapacityUnits", "WriteCapacityUnits"]
@@ -34,3 +37,7 @@ violation contains make_diag_full("pf-dynamodb-throughput-minimum", "ERROR", nam
 	n < 1
 	iname := object.get(g.value, "IndexName", "<unnamed>")
 }
+
+_pf_ddbtm_maybe_on_demand(name) if resolve(name, "Properties.BillingMode") == "PAY_PER_REQUEST"
+
+_pf_ddbtm_maybe_on_demand(name) if _pf_unknown(name, "Properties.BillingMode")

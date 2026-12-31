@@ -1,0 +1,22 @@
+{
+  "Metadata": {
+    "accepted": "A key group with the Ref of one public key listed twice was created in us-east-1; the ids here stand for that key",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "G": {
+      "Type": "AWS::CloudFront::KeyGroup",
+      "Properties": {
+        "KeyGroupConfig": {
+          "Name": {
+            "Ref": "AWS::StackName"
+          },
+          "Items": [
+            "K2JCJMDEHXQW5F",
+            "K2JCJMDEHXQW5F"
+          ]
+        }
+      }
+    }
+  }
+}

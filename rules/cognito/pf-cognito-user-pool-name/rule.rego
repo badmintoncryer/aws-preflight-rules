@@ -10,5 +10,7 @@ violation contains make_diag_full("pf-cognito-user-pool-name", "ERROR", name,
 	some name in resources_of_type("AWS::Cognito::UserPool")
 	v := resolve(name, "Properties.UserPoolName")
 	is_string(v)
-	not regex.match(`^[A-Za-z0-9_ \t+=,.@-]+$`, v)
+
+	# The service's \s, spelled out: ASCII white space only, line breaks included.
+	not regex.match(`^[A-Za-z0-9_ \t\n\v\f\r+=,.@-]+$`, v)
 }

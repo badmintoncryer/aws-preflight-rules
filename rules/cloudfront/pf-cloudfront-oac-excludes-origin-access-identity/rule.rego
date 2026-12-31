@@ -12,11 +12,9 @@ violation contains make_diag_full("pf-cloudfront-oac-excludes-origin-access-iden
 	some name in resources_of_type("AWS::CloudFront::Distribution")
 	some o in _pf_cflib_origins(name)
 	is_object(o.value)
-	oac := object.get(o.value, "OriginAccessControlId", "__pf_absent")
-	oac != "__pf_absent"
-	oac != ""
+	_pf_cflib_nonempty(_pf_oval(o.value, "OriginAccessControlId"))
 	s3 := object.get(o.value, "S3OriginConfig", null)
 	is_object(s3)
 	oai := _pf_oval(s3, "OriginAccessIdentity")
-	oai != ""
+	_pf_cflib_nonempty(oai)
 }

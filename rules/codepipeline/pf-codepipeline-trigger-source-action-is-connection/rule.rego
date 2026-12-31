@@ -17,4 +17,18 @@ violation contains make_diag_full("pf-codepipeline-trigger-source-action-is-conn
 	san := _pf_cplib_get(g, "SourceActionName")
 	_pf_cplib_lit(san)
 	not _pf_cplib_connection_actions(name)[san]
+	not _pf_cptsac_unread(name, san)
+}
+
+# The named action exists, but its provider is known only at deploy time.
+_pf_cptsac_unread(name, san) if {
+	some st in _pf_cplib_stages(name)
+	some a in _pf_cplib_actions(st)
+	_pf_oval(a, "Name") == san
+	not _pf_cptsac_provider(a)
+}
+
+_pf_cptsac_provider(a) := p if {
+	p := _pf_cplib_get(_pf_cplib_tid(a), "Provider")
+	_pf_cplib_lit(p)
 }

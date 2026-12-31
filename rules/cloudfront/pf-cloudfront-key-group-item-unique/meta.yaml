@@ -2,7 +2,7 @@ id: pf-cloudfront-key-group-item-unique
 service: cloudfront
 resourceTypes: [AWS::CloudFront::KeyGroup]
 severity: ERROR
-title: 'A key group must not list the same public key twice'
+title: 'A key group must not repeat a public key id that CloudFront never issued'
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-keygroup.html
 upstream: none
 repro:

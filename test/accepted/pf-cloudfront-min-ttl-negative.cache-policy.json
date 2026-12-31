@@ -1,0 +1,31 @@
+{
+  "Metadata": {
+    "accepted": "Deployed in us-east-1 on 2026-12-31: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::CloudFront::Distribution",
+      "Properties": {
+        "DistributionConfig": {
+          "Enabled": false,
+          "Origins": [
+            {
+              "Id": "o1",
+              "DomainName": "example.com",
+              "CustomOriginConfig": {
+                "OriginProtocolPolicy": "https-only"
+              }
+            }
+          ],
+          "DefaultCacheBehavior": {
+            "TargetOriginId": "o1",
+            "ViewerProtocolPolicy": "allow-all",
+            "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+            "MinTTL": -1
+          }
+        }
+      }
+    }
+  }
+}

@@ -11,5 +11,6 @@ violation contains make_diag_full("pf-cloudtrail-trail-aes-error-code-value", "E
 	some s in _pf_ctlib_aes(name)
 	some fs in _pf_ctlib_fields_named(s, "errorCode")
 	some v in _pf_ctlib_operator_values(fs, "Equals")
+	is_string(v)
 	v != "VpceAccessDenied"
 }

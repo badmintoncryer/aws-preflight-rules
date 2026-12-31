@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "accepted": "The pattern of the service takes any white space: [\\w\\s+=,.@-]+",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "UserPoolName": "my pool\nprod"
+      }
+    }
+  }
+}

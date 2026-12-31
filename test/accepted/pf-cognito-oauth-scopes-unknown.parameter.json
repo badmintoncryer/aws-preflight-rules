@@ -1,0 +1,58 @@
+{
+  "Metadata": {
+    "accepted": "Identifier is a parameter without a default; with the literal it replaces this is the pass template of pf-cognito-oauth-scope-not-in-resource-server, which deploys",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "UserPoolName": "pfprobe"
+      }
+    },
+    "X": {
+      "Type": "AWS::Cognito::UserPoolClient",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "P"
+        },
+        "ClientName": "pfprobe",
+        "AllowedOAuthFlowsUserPoolClient": true,
+        "AllowedOAuthFlows": [
+          "code"
+        ],
+        "AllowedOAuthScopes": [
+          "openid",
+          "pf-api/read"
+        ],
+        "CallbackURLs": [
+          "https://example.com/cb"
+        ]
+      },
+      "DependsOn": "RS"
+    },
+    "RS": {
+      "Type": "AWS::Cognito::UserPoolResourceServer",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "P"
+        },
+        "Identifier": {
+          "Ref": "PfP"
+        },
+        "Name": "api",
+        "Scopes": [
+          {
+            "ScopeName": "read",
+            "ScopeDescription": "r"
+          }
+        ]
+      }
+    }
+  },
+  "Parameters": {
+    "PfP": {
+      "Type": "String"
+    }
+  }
+}

@@ -13,7 +13,21 @@ violation contains make_diag_full("pf-cloudfront-function-association-event-type
 	some b in _pf_cflib_behaviors(name)
 	fa := object.get(b.value, "FunctionAssociations", null)
 	is_array(fa)
-	ets := [e | some a in fa; e := object.get(a, "EventType", null); is_string(e)]
-	some k in ets
-	count([x | some x in ets; x == k]) > 1
+	some i, a in fa
+	k := _pf_oval(a, "EventType")
+	is_string(k)
+	some j, x in fa
+	i < j
+	_pf_oval(x, "EventType") == k
+
+	# The same function listed twice for an event deploys, so only two different functions count.
+	fn1 := _pf_oval(a, "FunctionARN")
+	fn2 := _pf_oval(x, "FunctionARN")
+	_pf_cf_faetu_known(fn1)
+	_pf_cf_faetu_known(fn2)
+	fn1 != fn2
 }
+
+_pf_cf_faetu_known(v) if is_string(v)
+
+_pf_cf_faetu_known(v) if v.__ref

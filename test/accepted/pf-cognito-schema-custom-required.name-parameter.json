@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "The attribute name is known only at deploy time; with email, Required true deploys (AWS CDK integration test)",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "RequiredAttribute": {
+      "Type": "String",
+      "Description": "standard attribute to require, e.g. email"
+    }
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "UserPoolName": "pfprobe",
+        "Schema": [
+          {
+            "Name": {
+              "Ref": "RequiredAttribute"
+            },
+            "Required": true,
+            "Mutable": true
+          }
+        ]
+      }
+    }
+  }
+}

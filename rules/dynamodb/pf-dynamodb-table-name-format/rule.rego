@@ -8,6 +8,12 @@ _pf_ddbname_bad contains [name, n] if {
 	n := resolve(name, "Properties.TableName")
 	is_string(n)
 	not regex.match(`^[a-zA-Z0-9_.-]{1,255}$`, n)
+	not _pf_ddbname_arn(t, n)
+}
+
+# CreateTable also takes the ARN of the table to create. A GlobalTable with one is rejected.
+_pf_ddbname_arn("AWS::DynamoDB::Table", n) if {
+	regex.match(`^arn:[a-z-]+:dynamodb:[a-z0-9-]+:[0-9]{12}:table/[a-zA-Z0-9_.-]{1,255}$`, n)
 }
 
 violation contains make_diag_full("pf-dynamodb-table-name-format", "ERROR", name,

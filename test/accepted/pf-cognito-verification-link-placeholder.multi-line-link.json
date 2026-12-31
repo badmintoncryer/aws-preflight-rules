@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "accepted": "The pattern of the service allows white space, line breaks included, between {## and ##}",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "UserPoolName": "pfprobe",
+        "AutoVerifiedAttributes": [
+          "email"
+        ],
+        "VerificationMessageTemplate": {
+          "DefaultEmailOption": "CONFIRM_WITH_LINK",
+          "EmailMessageByLink": "Please confirm your address.\n{##\nVerify your email\n##}\n"
+        }
+      }
+    }
+  }
+}

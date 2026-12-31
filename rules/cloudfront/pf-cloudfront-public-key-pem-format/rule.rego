@@ -14,5 +14,8 @@ violation contains make_diag_full("pf-cloudfront-public-key-pem-format", "ERROR"
 	v := object.get(cfgv, "EncodedKey", null)
 	is_string(v)
 	v != ""
+
+	# CloudFront takes both the X.509 and the PKCS#1 header.
 	not startswith(v, "-----BEGIN PUBLIC KEY-----")
+	not startswith(v, "-----BEGIN RSA PUBLIC KEY-----")
 }

@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "Deployed in us-east-1 on 2026-12-31: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "A": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          }
+        ],
+        "BillingMode": "PAY_PER_REQUEST",
+        "TableName": {
+          "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/esv-7c1f-arn"
+        }
+      }
+    }
+  }
+}

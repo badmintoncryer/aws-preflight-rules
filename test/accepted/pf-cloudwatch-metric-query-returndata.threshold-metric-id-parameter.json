@@ -1,0 +1,40 @@
+{
+  "Metadata": {
+    "accepted": "ThresholdMetricId is known only at deploy time; with the id of the band, two returning queries are what an anomaly alarm needs (CREATE_COMPLETE)",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "A": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "ComparisonOperator": "GreaterThanUpperThreshold",
+        "EvaluationPeriods": 1,
+        "ThresholdMetricId": {
+          "Ref": "BandId"
+        },
+        "Metrics": [
+          {
+            "Id": "m1",
+            "MetricStat": {
+              "Metric": {
+                "Namespace": "AWS/EC2",
+                "MetricName": "CPUUtilization"
+              },
+              "Period": 300,
+              "Stat": "Average"
+            }
+          },
+          {
+            "Id": "ad1",
+            "Expression": "ANOMALY_DETECTION_BAND(m1, 2)"
+          }
+        ]
+      }
+    }
+  },
+  "Parameters": {
+    "BandId": {
+      "Type": "String"
+    }
+  }
+}

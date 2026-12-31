@@ -13,5 +13,6 @@ violation contains make_diag_full("pf-cloudtrail-trail-aes-event-category-value"
 	some s in _pf_ctlib_aes(name)
 	some fs in _pf_ctlib_fields_named(s, "eventCategory")
 	some v in _pf_ctlib_operator_values(fs, "Equals")
+	is_string(v)
 	not v in _pf_ctcatv_trail
 }

@@ -3,7 +3,8 @@ package cdk_preflight
 import rego.v1
 
 # The tier lives on the user pool and the event source on the log delivery
-# resource; ESSENTIALS is the default when UserPoolTier is omitted.
+# resource; ESSENTIALS is the default when UserPoolTier is omitted, except on a pool
+# with threat protection (AdvancedSecurityMode AUDIT or ENFORCED), which becomes PLUS.
 
 _pf_cglduaet_tier(pool) := t if {
 	t := _pf_coglib_g1(pool, "UserPoolTier")
@@ -11,7 +12,12 @@ _pf_cglduaet_tier(pool) := t if {
 	t != "__pf_absent"
 }
 
-_pf_cglduaet_tier(pool) := _pf_default("pf-cognito-log-delivery-user-auth-events-tier", "UserPoolTier") if _pf_coglib_absent(_pf_coglib_g1(pool, "UserPoolTier"))
+_pf_cglduaet_tier(pool) := _pf_default("pf-cognito-log-delivery-user-auth-events-tier", "UserPoolTier") if {
+	_pf_coglib_absent(_pf_coglib_g1(pool, "UserPoolTier"))
+	_pf_cglduaet_no_threat_protection(_pf_coglib_g2(pool, "UserPoolAddOns", "AdvancedSecurityMode"))
+}
+
+_pf_cglduaet_no_threat_protection(mode) if mode in {"__pf_absent", null, "OFF"}
 
 violation contains make_diag_full("pf-cognito-log-delivery-user-auth-events-tier", "ERROR", name,
 	sprintf("Properties.LogConfigurations.%d.EventSource", [c.index]),

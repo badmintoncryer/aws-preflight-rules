@@ -69,6 +69,15 @@ _pf_ctlib_fields_named(s, field) := {fs |
 	object.get(fs, "Field", null) == field
 }
 
+# Every Field name of the selector is readable, so a field that _pf_ctlib_fields_named does not
+# find is really missing. A Field that is a reference may be the one a rule looks for.
+_pf_ctlib_fields_known(s) if {
+	not _pf_ll_marker(s)
+	every fs in _pf_ctlib_field_selectors(s) {
+		is_string(_pf_oval(fs, "Field"))
+	}
+}
+
 _pf_ctlib_ops := {"Equals", "NotEquals", "StartsWith", "NotStartsWith", "EndsWith", "NotEndsWith"}
 
 _pf_ctlib_operators(fs) := {op |

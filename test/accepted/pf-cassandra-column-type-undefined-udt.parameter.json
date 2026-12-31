@@ -1,0 +1,54 @@
+{
+  "Metadata": {
+    "accepted": "TypeName is a parameter without a default; with the literal it replaces this is the pass template of pf-cassandra-type-nested-udt-unfrozen, which deploys",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Ks": {
+      "Type": "AWS::Cassandra::Keyspace",
+      "Properties": {
+        "KeyspaceName": "cdkpf_type_nested_udt_unfrozen"
+      }
+    },
+    "Ty": {
+      "Type": "AWS::Cassandra::Type",
+      "Properties": {
+        "KeyspaceName": {
+          "Ref": "Ks"
+        },
+        "TypeName": {
+          "Ref": "PfP"
+        },
+        "Fields": [
+          {
+            "FieldName": "ff",
+            "FieldType": "text"
+          }
+        ]
+      }
+    },
+    "Ty2": {
+      "Type": "AWS::Cassandra::Type",
+      "Properties": {
+        "KeyspaceName": {
+          "Ref": "Ks"
+        },
+        "TypeName": "person",
+        "Fields": [
+          {
+            "FieldName": "home",
+            "FieldType": "frozen<addr>"
+          }
+        ]
+      },
+      "DependsOn": [
+        "Ty"
+      ]
+    }
+  },
+  "Parameters": {
+    "PfP": {
+      "Type": "String"
+    }
+  }
+}

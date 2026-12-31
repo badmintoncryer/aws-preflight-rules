@@ -7,7 +7,11 @@ _pf_cfnsscallas_bad contains name if {
 	some name in resources_of_type("AWS::CloudFormation::StackSet")
 	props := object.get(input.resources[name], "properties", {})
 	_pf_oval(props, "CallAs") == "DELEGATED_ADMIN"
-	_pf_oval(props, "PermissionModel") != "SERVICE_MANAGED"
+	model := _pf_oval(props, "PermissionModel")
+
+	# A reference is an object here, and may be SERVICE_MANAGED once it is resolved.
+	is_string(model)
+	model != "SERVICE_MANAGED"
 }
 
 violation contains make_diag_full("pf-cfn-stackset-callas-delegated-servicemanaged-only", "ERROR", name,

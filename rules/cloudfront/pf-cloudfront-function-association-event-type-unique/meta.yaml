@@ -2,7 +2,7 @@ id: pf-cloudfront-function-association-event-type-unique
 service: cloudfront
 resourceTypes: [AWS::CloudFront::Distribution]
 severity: ERROR
-title: 'Each CloudFront Function EventType can appear only once per cache behavior'
+title: 'A cache behavior takes one CloudFront Function per EventType'
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-cachebehavior.html
 upstream: none
 repro:
