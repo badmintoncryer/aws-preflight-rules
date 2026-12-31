@@ -11,7 +11,7 @@ violation contains make_diag_full("pf-ds-msad-shortname-no-period", "ERROR", nam
 	"Remove the period from ShortName (for example CORP instead of CORP.X)",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-directoryservice-microsoftad.html") if {
 	some name in resources_of_type("AWS::DirectoryService::MicrosoftAD")
-	s := resolve(name, "Properties.ShortName")
+	s := _pf_lit(name, "Properties.ShortName")
 	is_string(s)
 	contains(s, ".")
 }

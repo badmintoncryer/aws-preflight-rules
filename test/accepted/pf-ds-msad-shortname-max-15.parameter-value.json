@@ -1,0 +1,82 @@
+{
+  "Metadata": {
+    "accepted": "The short name is the value of the SSM parameter (CORP), not its logical ID",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "SubA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.0.0.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        }
+      }
+    },
+    "SubB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.0.1.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        }
+      }
+    },
+    "Dir": {
+      "Type": "AWS::DirectoryService::MicrosoftAD",
+      "Properties": {
+        "Name": "corp.example.com",
+        "Edition": "Standard",
+        "Password": "{{resolve:secretsmanager:directory/credentials:SecretString:password}}",
+        "VpcSettings": {
+          "VpcId": {
+            "Ref": "Vpc"
+          },
+          "SubnetIds": [
+            {
+              "Ref": "SubA"
+            },
+            {
+              "Ref": "SubB"
+            }
+          ]
+        },
+        "ShortName": {
+          "Fn::GetAtt": [
+            "DirectoryNetbiosParameter",
+            "Value"
+          ]
+        }
+      }
+    },
+    "DirectoryNetbiosParameter": {
+      "Type": "AWS::SSM::Parameter",
+      "Properties": {
+        "Type": "String",
+        "Value": "CORP"
+      }
+    }
+  }
+}

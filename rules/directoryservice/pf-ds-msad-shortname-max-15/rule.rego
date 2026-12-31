@@ -10,7 +10,7 @@ violation contains make_diag_full("pf-ds-msad-shortname-max-15", "ERROR", name,
 	"Use a ShortName of 15 characters or fewer",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-directoryservice-microsoftad.html") if {
 	some name in resources_of_type("AWS::DirectoryService::MicrosoftAD")
-	s := resolve(name, "Properties.ShortName")
+	s := _pf_lit(name, "Properties.ShortName")
 	is_string(s)
 	count(s) > 15
 }
