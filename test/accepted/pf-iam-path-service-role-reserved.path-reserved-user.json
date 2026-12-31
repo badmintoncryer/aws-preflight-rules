@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "accepted": "reached CREATE_COMPLETE in us-east-1 on 2026-12-31",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "X": {
+      "Type": "AWS::IAM::User",
+      "Properties": {
+        "Path": "/aws-service-role/"
+      }
+    }
+  }
+}
