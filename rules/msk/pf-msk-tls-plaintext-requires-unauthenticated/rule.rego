@@ -16,8 +16,10 @@ violation contains make_diag_full("pf-msk-tls-plaintext-requires-unauthenticated
 	is_object(props)
 	object.get(props, ["EncryptionInfo", "EncryptionInTransit", "ClientBroker"], _pf_default("pf-msk-tls-plaintext-requires-unauthenticated", "EncryptionInTransit.ClientBroker")) == "TLS_PLAINTEXT"
 	_pf_msktpru_authenticated(props)
-	object.get(props, ["ClientAuthentication", "Unauthenticated", "Enabled"], _pf_default("pf-msk-tls-plaintext-requires-unauthenticated", "ClientAuthentication.Unauthenticated.Enabled")) != true
-	not _pf_marker(object.get(props, ["ClientAuthentication", "Unauthenticated", "Enabled"], null))
+
+	# CloudFormation reads "true" as true.
+	not coerce_to_bool(object.get(props, ["ClientAuthentication", "Unauthenticated", "Enabled"], _pf_default("pf-msk-tls-plaintext-requires-unauthenticated", "ClientAuthentication.Unauthenticated.Enabled"))) == true
+	not _pf_ll_marker(object.get(props, ["ClientAuthentication", "Unauthenticated", "Enabled"], null))
 }
 
 _pf_msktpru_authenticated(props) if object.get(props, ["ClientAuthentication", "Sasl", "Iam", "Enabled"], _pf_default("pf-msk-tls-plaintext-requires-unauthenticated", "ClientAuthentication.Sasl.Iam.Enabled")) == true
