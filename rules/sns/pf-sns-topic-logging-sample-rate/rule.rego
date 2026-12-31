@@ -6,15 +6,16 @@ import rego.v1
 # <Protocol>SuccessFeedbackSampleRate, which SNS accepts only as an integer from 0 to
 # 100 ("value provided is not an integer between 0-100"). Measured 2026-12-09 with
 # CreateTopic: 101, -1 and 50.5 are rejected, 100 is accepted.
+# A sign is accepted as long as the number stays in the range: "+5" and "-0" deploy.
 _pf_snsls_bad(v) if {
 	is_string(v)
-	not regex.match(`^[0-9]+$`, v)
+	not regex.match(`^(\+?[0-9]+|-0+)$`, v)
 }
 
 _pf_snsls_bad(v) if {
 	is_string(v)
-	regex.match(`^[0-9]+$`, v)
-	_pf_tonum(v) > 100
+	regex.match(`^\+?[0-9]+$`, v)
+	_pf_tonum(trim_left(v, "+")) > 100
 }
 
 _pf_snsls_bad(v) if {

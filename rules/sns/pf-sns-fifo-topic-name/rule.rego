@@ -25,6 +25,8 @@ violation contains make_diag_full("pf-sns-fifo-topic-name", "ERROR", name,
 	tn := resolve(name, "Properties.TopicName")
 	is_string(tn)
 	not input.resources[tn]
+	# an empty name counts as absent: CloudFormation generates one
+	tn != ""
 	not endswith(tn, ".fifo")
 }
 

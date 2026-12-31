@@ -14,5 +14,7 @@ violation contains make_diag_full("pf-sns-topic-name-format", "ERROR", name,
 	some name in resources_of_type("AWS::SNS::Topic")
 	n := resolve(name, "Properties.TopicName")
 	is_string(n)
+	# an empty name counts as absent: CloudFormation generates one
+	n != ""
 	not _pf_snsname_ok(n)
 }

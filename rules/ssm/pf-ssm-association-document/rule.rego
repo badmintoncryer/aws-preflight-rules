@@ -25,7 +25,9 @@ violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
 	some name in resources_of_type("AWS::SSM::Association")
 	n := _pf_ssmad_name(name)
 	_pf_ssmad_amazon(n)
-	object.get(_pf_ssmad_props(name), "DocumentVersion", "__pf_absent") != "__pf_absent"
+	# An empty version counts as absent. The engine reports it as a schema error of its own
+	# (F3031), so it is in test/rules.test.ts and not in the pass template.
+	not object.get(_pf_ssmad_props(name), "DocumentVersion", "__pf_absent") in {"__pf_absent", ""}
 }
 
 # Region comparison needs the deploy region (enforce mode only).
