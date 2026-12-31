@@ -1,0 +1,59 @@
+{
+  "Metadata": {
+    "accepted": "the target is an ARN, as in the pass template of pf-lambda-url-none-invoke-function-permission, which reached CREATE_COMPLETE; only the logical ID is long",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "TargetRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+          }
+        ]
+      }
+    },
+    "FunctionWithALogicalIdOfMoreThanSixtyFourCharactersAsTheCdkMakesThem": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Runtime": "python3.13",
+        "Handler": "index.handler",
+        "Timeout": 10,
+        "Role": {
+          "Fn::GetAtt": [
+            "TargetRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "def handler(event, context):\n    return {'statusCode': 200, 'body': 'ok'}\n"
+        }
+      }
+    },
+    "Url": {
+      "Type": "AWS::Lambda::Url",
+      "Properties": {
+        "TargetFunctionArn": {
+          "Fn::GetAtt": [
+            "FunctionWithALogicalIdOfMoreThanSixtyFourCharactersAsTheCdkMakesThem",
+            "Arn"
+          ]
+        },
+        "AuthType": "AWS_IAM"
+      }
+    }
+  }
+}

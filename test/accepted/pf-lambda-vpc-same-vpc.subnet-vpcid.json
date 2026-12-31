@@ -1,0 +1,88 @@
+{
+  "Metadata": {
+    "accepted": "the VPC of the subnet is the VPC that the subnet names, so AWS gets the same request as with the pass template",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+          }
+        ]
+      }
+    },
+    "VPC": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "SUB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VPC"
+        },
+        "CidrBlock": "10.0.1.0/24"
+      }
+    },
+    "SG": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "lambda",
+        "VpcId": {
+          "Fn::GetAtt": [
+            "SUB",
+            "VpcId"
+          ]
+        }
+      }
+    },
+    "F": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Role": {
+          "Fn::GetAtt": [
+            "R",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "def handler(e, c):\n    return {'statusCode': 200}\n"
+        },
+        "Runtime": "python3.13",
+        "Handler": "index.handler",
+        "VpcConfig": {
+          "SubnetIds": [
+            {
+              "Ref": "SUB"
+            }
+          ],
+          "SecurityGroupIds": [
+            {
+              "Fn::GetAtt": [
+                "SG",
+                "GroupId"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

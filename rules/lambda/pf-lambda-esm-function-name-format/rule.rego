@@ -13,5 +13,6 @@ violation contains make_diag_full("pf-lambda-esm-function-name-format", "ERROR",
 	some name in _pf_lam_esm
 	fn := resolve(name, "Properties.FunctionName")
 	_pf_lam_lit(fn)
-	not regex.match("^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}(-gov)?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$", fn)
+	# The pattern that the API names in its answer.
+	not regex.match(`^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$`, fn)
 }
