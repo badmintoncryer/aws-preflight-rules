@@ -1,0 +1,30 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: an empty ConnectionId is not set",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": {
+          "Ref": "AWS::StackName"
+        },
+        "ProtocolType": "HTTP"
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "IntegrationType": "HTTP_PROXY",
+        "IntegrationUri": "https://example.com",
+        "IntegrationMethod": "GET",
+        "PayloadFormatVersion": "1.0",
+        "ConnectionId": ""
+      }
+    }
+  }
+}

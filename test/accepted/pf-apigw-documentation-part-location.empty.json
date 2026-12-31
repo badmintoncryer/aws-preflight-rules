@@ -1,0 +1,32 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: empty location fields are not set",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::DocumentationPart",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Location": {
+          "Type": "API",
+          "Path": "",
+          "Method": "",
+          "StatusCode": "",
+          "Name": ""
+        },
+        "Properties": "{\"description\":\"d\"}"
+      }
+    }
+  }
+}

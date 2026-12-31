@@ -1,0 +1,62 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: # in a stage variable value",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "Mok": {
+      "Type": "AWS::ApiGateway::Method",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "ResourceId": {
+          "Fn::GetAtt": [
+            "Api",
+            "RootResourceId"
+          ]
+        },
+        "HttpMethod": "GET",
+        "AuthorizationType": "AWS_IAM",
+        "Integration": {
+          "Type": "MOCK",
+          "RequestTemplates": {
+            "application/json": "{\"statusCode\": 200}"
+          }
+        }
+      }
+    },
+    "Dep": {
+      "Type": "AWS::ApiGateway::Deployment",
+      "DependsOn": "Mok",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Stage",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "DeploymentId": {
+          "Ref": "Dep"
+        },
+        "StageName": "s0",
+        "Variables": {
+          "k": "a#b"
+        }
+      }
+    }
+  }
+}

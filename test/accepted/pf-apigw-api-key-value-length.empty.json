@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: an empty Value is no value",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "X0": {
+      "Type": "AWS::ApiGateway::ApiKey",
+      "Properties": {
+        "Value": ""
+      }
+    }
+  }
+}

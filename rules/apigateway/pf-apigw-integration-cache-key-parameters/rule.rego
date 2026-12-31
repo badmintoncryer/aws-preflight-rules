@@ -2,10 +2,11 @@ package cdk_preflight
 
 import rego.v1
 
-# A cache key parameter names a method request parameter, so the two properties
-# have to agree inside the same Method resource.
+# A cache key parameter names a method request parameter or an integration request
+# parameter, so it has to be a key of one of the two maps of the same Method.
 _pf_apgickp_declared(name, c) if {
-	rp := resolve(name, "Properties.RequestParameters")
+	some path in ["Properties.RequestParameters", "Properties.Integration.RequestParameters"]
+	rp := resolve(name, path)
 	is_object(rp)
 	some k, _ in rp
 	k == c

@@ -4,7 +4,8 @@ import rego.v1
 
 # Destination is "<action>:<target>" - parameter mapping's own DSL, carried in
 # CloudFormation as {"<status>": {"ResponseParameters": [{Destination, Source}]}}.
-_pf_agvrpa_ok(d) if regex.match(`^(append|overwrite|remove):(header\.[^ ]+|statuscode)$`, d)
+# Neither the action nor the target is case-sensitive.
+_pf_agvrpa_ok(d) if regex.match(`(?i)^(append|overwrite|remove):(header\.[^ ]+|statuscode)$`, d)
 
 violation contains make_diag_full("pf-apigwv2-response-parameter-action", "ERROR", name,
 	sprintf("Properties.ResponseParameters.%s", [sc]),

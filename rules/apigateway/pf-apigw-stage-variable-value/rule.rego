@@ -3,8 +3,9 @@ package cdk_preflight
 import rego.v1
 
 # Allowed per the service error itself: alphanumerics plus space and
-# - . _ : / ? & = , (note: space IS legal).
-_pf_apgsvv_ok(v) if regex.match(`^[a-zA-Z0-9 ._:/?&=,-]*$`, v)
+# - . _ : / ? & = , (note: space IS legal). # and ~ are accepted as well, although
+# only the developer guide names them.
+_pf_apgsvv_ok(v) if regex.match(`^[a-zA-Z0-9 ._:/?&=,#~-]*$`, v)
 
 violation contains make_diag_full("pf-apigw-stage-variable-value", "ERROR", name,
 	sprintf("Properties.Variables.%s", [k]),

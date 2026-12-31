@@ -3,8 +3,12 @@ package cdk_preflight
 import rego.v1
 
 # Location.Type decides which of the other Location fields may appear; API is
-# the measured case (it takes none of them).
-_pf_apgdpl_set(name, key) if is_string(resolve(name, sprintf("Properties.Location.%s", [key])))
+# the measured case (it takes none of them). An empty string counts as not set.
+_pf_apgdpl_set(name, key) if {
+	v := resolve(name, sprintf("Properties.Location.%s", [key]))
+	is_string(v)
+	v != ""
+}
 
 violation contains make_diag_full("pf-apigw-documentation-part-location", "ERROR", name,
 	"Properties.Location",

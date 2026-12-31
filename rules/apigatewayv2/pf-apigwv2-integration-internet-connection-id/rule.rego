@@ -4,10 +4,10 @@ import rego.v1
 
 # ConnectionType defaults to INTERNET: an omitted ConnectionType fails the
 # same way as an explicit one. HTTP and WebSocket APIs, HTTP_PROXY and
-# AWS_PROXY integrations answer the same (real API 2026-12-10).
+# AWS_PROXY integrations answer the same (real API 2026-12-10). An empty ConnectionId counts as not set.
 _pf_agvicid_present(props, k) if {
 	object.get(props, k, "__pf_absent") != "__pf_absent"
-	props[k] != null
+	not props[k] in {null, ""}
 }
 
 violation contains make_diag_full("pf-apigwv2-integration-internet-connection-id", "ERROR", name,

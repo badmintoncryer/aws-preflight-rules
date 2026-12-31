@@ -6,13 +6,25 @@ import rego.v1
 # the second CreateResource fails with ConflictException. The api and parent are
 # compared as the template writes them (the same Ref / GetAtt is the same value);
 # the path part only when it is a literal. Path parts are case-sensitive.
-_pf_apgrpd_key(name) := [json.marshal(api), json.marshal(parent), p] if {
+# The engine writes one marker for every Fn::Select it cannot resolve (and drops
+# the parts of an Fn::Join, the variables of an Fn::Sub), so equal markers prove an
+# equal value only for the forms that name their source.
+_pf_apgrpd_vague(s) if {
+	some m in regex.find_n(`"__dynamic":"[^"]*`, s, -1)
+	not regex.match(`^"__dynamic":"(parameter |cross-stack import: |dynamic reference: )`, m)
+}
+
+_pf_apgrpd_key(name) := [a, r, p] if {
 	props := input.resources[name].properties
 	is_object(props)
 	api := object.get(props, "RestApiId", null)
 	parent := object.get(props, "ParentId", null)
 	api != null
 	parent != null
+	a := json.marshal(api)
+	r := json.marshal(parent)
+	not _pf_apgrpd_vague(a)
+	not _pf_apgrpd_vague(r)
 	p := _pf_lit(name, "Properties.PathPart")
 	is_string(p)
 }
