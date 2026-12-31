@@ -15,6 +15,16 @@
     ],
     "ScheduleExpression": "rate(5 minutes)"
    }
+  },
+  "DefaultBusByArn": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "State": "DISABLED",
+    "ScheduleExpression": "rate(5 minutes)",
+    "EventBusName": {
+     "Fn::Sub": "arn:aws:events:us-east-1:${AWS::AccountId}:event-bus/default"
+    }
+   }
   }
  }
 }
