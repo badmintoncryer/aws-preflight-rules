@@ -100,7 +100,8 @@ violation contains make_diag_full("pf-wafv2-label-syntax", "ERROR", name, pp,
 	not _pf_waflab_trailing(scope, parts, j)
 }
 
+# A scope that is not known yet may turn out to be NAMESPACE.
 _pf_waflab_trailing(scope, parts, j) if {
-	scope == "NAMESPACE"
+	scope != "LABEL"
 	j == count(parts) - 1
 }

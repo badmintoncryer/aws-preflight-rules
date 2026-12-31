@@ -1,0 +1,73 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of the rule was deployed with Scope NAMESPACE written out",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "P": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "W": {
+      "Type": "AWS::WAFv2::WebACL",
+      "Properties": {
+        "Scope": "REGIONAL",
+        "DefaultAction": {
+          "Allow": {}
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": false,
+          "CloudWatchMetricsEnabled": false,
+          "MetricName": "m"
+        },
+        "Rules": [
+          {
+            "Name": "a",
+            "Priority": 0,
+            "Action": {
+              "Count": {}
+            },
+            "RuleLabels": [
+              {
+                "Name": "ns:x"
+              }
+            ],
+            "Statement": {
+              "GeoMatchStatement": {
+                "CountryCodes": [
+                  "US"
+                ]
+              }
+            },
+            "VisibilityConfig": {
+              "SampledRequestsEnabled": false,
+              "CloudWatchMetricsEnabled": false,
+              "MetricName": "m"
+            }
+          },
+          {
+            "Name": "b",
+            "Priority": 1,
+            "Action": {
+              "Block": {}
+            },
+            "Statement": {
+              "LabelMatchStatement": {
+                "Scope": {
+                  "Ref": "P"
+                },
+                "Key": "ns:"
+              }
+            },
+            "VisibilityConfig": {
+              "SampledRequestsEnabled": false,
+              "CloudWatchMetricsEnabled": false,
+              "MetricName": "m"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
