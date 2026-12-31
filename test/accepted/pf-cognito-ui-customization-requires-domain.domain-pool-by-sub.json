@@ -1,0 +1,34 @@
+{
+  "Metadata": {
+    "accepted": "Fn::Sub of a logical id returns what Ref returns, and the pass template with Ref is CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "UserPoolName": "pfprobe"
+      }
+    },
+    "D": {
+      "Type": "AWS::Cognito::UserPoolDomain",
+      "Properties": {
+        "UserPoolId": {
+          "Fn::Sub": "${P}"
+        },
+        "Domain": "cdkpf-ui-domain-sub"
+      }
+    },
+    "X": {
+      "Type": "AWS::Cognito::UserPoolUICustomizationAttachment",
+      "DependsOn": "D",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "P"
+        },
+        "ClientId": "ALL",
+        "CSS": ".banner-customizable { background: #fff; }"
+      }
+    }
+  }
+}

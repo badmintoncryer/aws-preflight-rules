@@ -12,5 +12,7 @@ violation contains make_diag_full("pf-cognito-verification-link-placeholder", "E
 	m := resolve(name, "Properties.VerificationMessageTemplate.EmailMessageByLink")
 	is_string(m)
 	not input.resources[m]
-	not regex.match(`\{##.*##\}`, m)
+
+	# The service's pattern lets the link text span lines.
+	not regex.match(`(?s)\{##.*##\}`, m)
 }

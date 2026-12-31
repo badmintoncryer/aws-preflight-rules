@@ -10,6 +10,12 @@ _pf_cgucrd_has_domain(pool) if {
 	resolve(d, "Properties.UserPoolId") == pool
 }
 
+# A UserPoolId known only at deploy time (Fn::Sub "${Pool}", a parameter) may name this pool.
+_pf_cgucrd_has_domain(_) if {
+	some d in resources_of_type("AWS::Cognito::UserPoolDomain")
+	_pf_coglib_g1(d, "UserPoolId").__dynamic
+}
+
 violation contains make_diag_full("pf-cognito-ui-customization-requires-domain", "ERROR", name,
 	"Properties.UserPoolId",
 	"The pool has no AWS::Cognito::UserPoolDomain in this template; the UI customization call fails with \"A domain must be associated with this user pool.\"",

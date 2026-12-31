@@ -11,6 +11,7 @@ violation contains make_diag_full("pf-cognito-schema-custom-required", "ERROR", 
 	some a in flatten_list(name, "Properties.Schema")
 	is_object(a.value)
 	n := _pf_oval(a.value, "Name")
+	is_string(n)
 	not n in _pf_coglib_std_attrs
 	_pf_oval(a.value, "Required") == true
 }

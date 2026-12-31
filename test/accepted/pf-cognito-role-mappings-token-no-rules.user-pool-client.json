@@ -1,0 +1,139 @@
+{
+  "Metadata": {
+    "accepted": "Deployed in us-east-1 on 2026-12-31: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {}
+    },
+    "C": {
+      "Type": "AWS::Cognito::UserPoolClient",
+      "Properties": {
+        "UserPoolId": {
+          "Ref": "P"
+        }
+      }
+    },
+    "IP": {
+      "Type": "AWS::Cognito::IdentityPool",
+      "Properties": {
+        "AllowUnauthenticatedIdentities": false,
+        "CognitoIdentityProviders": [
+          {
+            "ClientId": {
+              "Ref": "C"
+            },
+            "ProviderName": {
+              "Fn::GetAtt": [
+                "P",
+                "ProviderName"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "R": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "cognito-identity.amazonaws.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "cognito-identity.amazonaws.com:aud": {
+                    "Ref": "IP"
+                  }
+                },
+                "ForAnyValue:StringLike": {
+                  "cognito-identity.amazonaws.com:amr": "authenticated"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "A": {
+      "Type": "AWS::Cognito::IdentityPoolRoleAttachment",
+      "Properties": {
+        "IdentityPoolId": {
+          "Ref": "IP"
+        },
+        "Roles": {
+          "authenticated": {
+            "Fn::GetAtt": [
+              "R",
+              "Arn"
+            ]
+          }
+        },
+        "RoleMappings": {
+          "cognito": {
+            "Type": "Token",
+            "AmbiguousRoleResolution": "Deny",
+            "RulesConfiguration": {
+              "Rules": [
+                {
+                  "Claim": "dept",
+                  "MatchType": "Equals",
+                  "Value": "eng",
+                  "RoleARN": {
+                    "Fn::GetAtt": [
+                      "R",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Claim": "dept",
+                  "MatchType": "Contains",
+                  "Value": "eng",
+                  "RoleARN": {
+                    "Fn::GetAtt": [
+                      "R",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Claim": "dept",
+                  "MatchType": "StartsWith",
+                  "Value": "eng",
+                  "RoleARN": {
+                    "Fn::GetAtt": [
+                      "R",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Claim": "dept",
+                  "MatchType": "NotEqual",
+                  "Value": "eng",
+                  "RoleARN": {
+                    "Fn::GetAtt": [
+                      "R",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            },
+            "IdentityProvider": {
+              "Fn::Sub": "cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${P}:${C}"
+            }
+          }
+        }
+      }
+    }
+  }
+}
