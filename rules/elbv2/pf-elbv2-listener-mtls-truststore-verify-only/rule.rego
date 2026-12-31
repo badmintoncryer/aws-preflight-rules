@@ -14,5 +14,6 @@ violation contains make_diag_full("pf-elbv2-listener-mtls-truststore-verify-only
 	is_object(ma)
 	_pf_elb_ohas(ma, "TrustStoreArn")
 	mode := _pf_oval(ma, "Mode")
+	is_string(mode)
 	mode != "verify"
 }

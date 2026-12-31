@@ -13,7 +13,11 @@ _pf_elbacn_attr(name, key) := v if {
 	is_string(v)
 }
 
-_pf_elbacn_has(name, key) if _pf_elbacn_attr(name, key)
+# The name may be a value that is only known at deploy time.
+_pf_elbacn_has(name, key) if {
+	some v in _pf_elb_attrset(name, "TargetGroupAttributes", key)
+	v != null
+}
 
 violation contains make_diag_full("pf-elbv2-app-cookie-name", "ERROR", name,
 	"Properties.TargetGroupAttributes",
@@ -24,4 +28,5 @@ violation contains make_diag_full("pf-elbv2-app-cookie-name", "ERROR", name,
 	_pf_elbacn_attr(name, "stickiness.enabled") == "true"
 	_pf_elbacn_attr(name, "stickiness.type") == "app_cookie"
 	not _pf_elbacn_has(name, "stickiness.app_cookie.cookie_name")
+	not _pf_elb_attrkey_unknown(name, "TargetGroupAttributes")
 }

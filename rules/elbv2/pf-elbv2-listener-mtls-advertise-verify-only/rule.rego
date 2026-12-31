@@ -14,5 +14,6 @@ violation contains make_diag_full("pf-elbv2-listener-mtls-advertise-verify-only"
 	is_object(ma)
 	_pf_elb_ohas(ma, "AdvertiseTrustStoreCaNames")
 	mode := _pf_oval(ma, "Mode")
+	is_string(mode)
 	mode != "verify"
 }
