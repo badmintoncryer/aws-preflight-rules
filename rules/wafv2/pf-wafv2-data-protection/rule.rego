@@ -18,7 +18,8 @@ _pf_wafdp_path(k) := sprintf("Properties.DataProtectionConfig.DataProtections[%d
 
 _pf_wafdp_nkeys(d) := count(d.Field.FieldKeys) if is_array(d.Field.FieldKeys)
 
-_pf_wafdp_nkeys(d) := 0 if not is_array(object.get(d.Field, "FieldKeys", null))
+# A FieldKeys behind an intrinsic has a count only the deploy knows, so it gets none.
+_pf_wafdp_nkeys(d) := 0 if _pf_doc_unset(d.Field, "FieldKeys")
 
 violation contains make_diag_full("pf-wafv2-data-protection", "ERROR", name, _pf_wafdp_path(k),
 	sprintf("%s needs FieldKeys naming the fields to protect; the create call fails with \"FieldKeys cannot be null or empty for %s type\"", [ft, ft]),
