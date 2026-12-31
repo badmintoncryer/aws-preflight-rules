@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "accepted": "Same request as the pass template (two vocabularies with different names were created in us-east-1): each name takes another element of the list",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Names": {
+      "Type": "CommaDelimitedList"
+    }
+  },
+  "Resources": {
+    "TermsVocabulary": {
+      "Type": "AWS::Transcribe::Vocabulary",
+      "Properties": {
+        "VocabularyName": {
+          "Fn::Select": [
+            0,
+            {
+              "Ref": "Names"
+            }
+          ]
+        },
+        "LanguageCode": "en-US",
+        "Phrases": [
+          "alpha"
+        ]
+      }
+    },
+    "PeopleVocabulary": {
+      "Type": "AWS::Transcribe::Vocabulary",
+      "Properties": {
+        "VocabularyName": {
+          "Fn::Select": [
+            1,
+            {
+              "Ref": "Names"
+            }
+          ]
+        },
+        "LanguageCode": "en-US",
+        "Phrases": [
+          "alpha"
+        ]
+      }
+    }
+  }
+}

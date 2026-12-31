@@ -1,0 +1,65 @@
+{
+  "Metadata": {
+    "accepted": "Same request as the pass template (two vocabularies with different names were created in us-east-1): each name takes another key of the map",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Stage": {
+      "Type": "String",
+      "AllowedValues": [
+        "dev",
+        "prod"
+      ]
+    }
+  },
+  "Mappings": {
+    "Names": {
+      "dev": {
+        "Terms": "dev-terms",
+        "People": "dev-people"
+      },
+      "prod": {
+        "Terms": "prod-terms",
+        "People": "prod-people"
+      }
+    }
+  },
+  "Resources": {
+    "TermsVocabulary": {
+      "Type": "AWS::Transcribe::Vocabulary",
+      "Properties": {
+        "VocabularyName": {
+          "Fn::FindInMap": [
+            "Names",
+            {
+              "Ref": "Stage"
+            },
+            "Terms"
+          ]
+        },
+        "LanguageCode": "en-US",
+        "Phrases": [
+          "alpha"
+        ]
+      }
+    },
+    "PeopleVocabulary": {
+      "Type": "AWS::Transcribe::Vocabulary",
+      "Properties": {
+        "VocabularyName": {
+          "Fn::FindInMap": [
+            "Names",
+            {
+              "Ref": "Stage"
+            },
+            "People"
+          ]
+        },
+        "LanguageCode": "en-US",
+        "Phrases": [
+          "alpha"
+        ]
+      }
+    }
+  }
+}
