@@ -19,6 +19,5 @@ violation contains make_diag_full("pf-asg-wp-hibernated-requires-encrypted-root"
 	ebs := object.get(m, "Ebs", null)
 	is_object(ebs)
 	e := object.get(ebs, "Encrypted", _pf_default("pf-asg-wp-hibernated-requires-encrypted-root", "Encrypted"))
-	not is_object(e)
-	e != true
+	coerce_to_bool(e) == false
 }
