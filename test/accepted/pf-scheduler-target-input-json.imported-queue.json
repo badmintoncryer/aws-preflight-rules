@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "accepted": "aws-cdk integ.sqs-send-message deployed plain text as the Input of a queue; here the ARN of the queue is imported",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "S1": {
+      "Type": "AWS::Scheduler::Schedule",
+      "Properties": {
+        "FlexibleTimeWindow": {
+          "Mode": "OFF"
+        },
+        "ScheduleExpression": "rate(5 minutes)",
+        "State": "DISABLED",
+        "Target": {
+          "Arn": {
+            "Fn::ImportValue": "SharedQueueArn"
+          },
+          "RoleArn": {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          },
+          "Input": "hello"
+        }
+      }
+    },
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "scheduler.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

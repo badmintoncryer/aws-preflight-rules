@@ -18,6 +18,20 @@ _pf_sti_text_target(name) if {
 	regex.match(`^arn:[^:]+:(sqs|sns):`, t)
 }
 
+# An ARN that cannot be read (an import, a parameter) can be a queue or a topic, unless
+# the literal part of an Fn::Sub or Fn::Join names another service.
+_pf_sti_text_target(name) if {
+	_pf_unknown(name, "Properties.Target.Arn")
+	not _pf_sti_other_service(name)
+}
+
+_pf_sti_other_service(name) if {
+	d := object.get(input.resources[name].properties, ["Target", "Arn", "__dynamic"], null)
+	m := regex.find_all_string_submatch_n(`^(?:Sub|Join):arn:(?:\$\{[^}]*\}|\{dynamic\}|[^:]+):([a-z0-9-]+):`, d, 1)
+	not m[0][1] in {"sqs", "sns"}
+	count(m) == 1
+}
+
 violation contains make_diag_full("pf-scheduler-target-input-json", "ERROR", name,
 	"Properties.Target.Input",
 	"Target Input is not valid JSON; CreateSchedule fails with \"JSON syntax error in input for the target\"",
