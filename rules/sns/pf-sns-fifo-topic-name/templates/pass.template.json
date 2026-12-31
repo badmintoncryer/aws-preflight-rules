@@ -6,6 +6,13 @@
         "FifoTopic": true,
         "TopicName": "cdkpf-fifo-ok.fifo"
       }
+    },
+    "EmptyName": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "FifoTopic": true,
+        "TopicName": ""
+      }
     }
   }
 }

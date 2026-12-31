@@ -3177,6 +3177,8 @@ describe('kms / secretsmanager / ssm rules', () => {
     expect(ids(diagnoseTemplate(assoc({ Targets: [{ Key: 'InstanceIds', Values: ['*'] }] })))).toHaveLength(0);
     expect(ids(diagnoseTemplate(assoc({ Targets: [{ Key: 'resource-groups:name', Values: ['g'] }, { Key: 'tag-key', Values: ['k'] }] })))).toHaveLength(0);
     expect(ids(diagnoseTemplate(assoc({ DocumentVersion: '$DEFAULT' })))).toContain('pf-ssm-association-document');
+    // probe 2026-12-31 us-east-1: an empty version deploys, although the engine reports F3031
+    expect(ids(diagnoseTemplate(assoc({ DocumentVersion: '' })))).not.toContain('pf-ssm-association-document');
     expect(ids(diagnoseTemplate(assoc({ Name: 'arn:aws:ssm:us-west-2:123456789012:document/My-Doc' }), 'us-east-1'))).toContain('pf-ssm-association-document');
     const withDoc = (assocProps: Record<string, unknown>, docProps: Record<string, unknown>) => assoc({ Name: { Ref: 'D' }, Parameters: undefined, ...assocProps }, { D: { Type: 'AWS::SSM::Document', Properties: { DocumentType: 'Command', Content: CMD(), ...docProps } } });
     expect(ids(diagnoseTemplate(withDoc({}, { DocumentType: 'Session', Content: { schemaVersion: '1.0', description: 'd', sessionType: 'Standard_Stream', inputs: {} } })))).toContain('pf-ssm-association-document');

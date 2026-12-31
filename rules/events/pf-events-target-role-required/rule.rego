@@ -20,6 +20,12 @@ _pf_evtrole_service(arn) := s if {
 	s := parts[2]
 }
 
+# A Kinesis target can use the role of the rule itself. PutTargets words that error differently
+# ("does not have RoleArn assigned"). For the other services a role on the rule was not measured.
+_pf_evtrole_on_rule(name, "kinesis") if {
+	object.get(input.resources[name].properties, "RoleArn", "__pf_absent") != "__pf_absent"
+}
+
 violation contains make_diag_full("pf-events-target-role-required", "ERROR", name,
 	sprintf("Properties.Targets.%d.RoleArn", [t.index]),
 	sprintf("Target '%s' is a %s target, which EventBridge can only invoke by assuming a role; PutTargets fails with \"RoleArn is required for target %s\"", [tid, svc, arn]),
@@ -33,5 +39,6 @@ violation contains make_diag_full("pf-events-target-role-required", "ERROR", nam
 	svc := _pf_evtrole_service(arn)
 	svc in _pf_evtrole_services
 	object.get(t.value, "RoleArn", "__pf_absent") == "__pf_absent"
+	not _pf_evtrole_on_rule(name, svc)
 	tid := object.get(t.value, "Id", "<target>")
 }

@@ -1,5 +1,37 @@
 {
   "Resources": {
-    "T": { "Type": "AWS::SNS::Topic", "Properties": { "DeliveryStatusLogging": [{ "Protocol": "sqs", "SuccessFeedbackSampleRate": "100" }] } }
+    "T": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "DeliveryStatusLogging": [
+          {
+            "Protocol": "sqs",
+            "SuccessFeedbackSampleRate": "100"
+          }
+        ]
+      }
+    },
+    "PlusSign": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "DeliveryStatusLogging": [
+          {
+            "Protocol": "sqs",
+            "SuccessFeedbackSampleRate": "+5"
+          }
+        ]
+      }
+    },
+    "MinusZero": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "DeliveryStatusLogging": [
+          {
+            "Protocol": "sqs",
+            "SuccessFeedbackSampleRate": "-0"
+          }
+        ]
+      }
+    }
   }
 }

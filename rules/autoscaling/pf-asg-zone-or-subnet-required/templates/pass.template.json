@@ -29,6 +29,56 @@
           }
         }
       }
+    },
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.82.0.0/16"
+      }
+    },
+    "Subnet": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.82.1.0/24"
+      }
+    },
+    "SubnetLT": {
+      "Type": "AWS::EC2::LaunchTemplate",
+      "Properties": {
+        "LaunchTemplateData": {
+          "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}",
+          "InstanceType": "t3.micro",
+          "NetworkInterfaces": [
+            {
+              "DeviceIndex": 0,
+              "SubnetId": {
+                "Ref": "Subnet"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "SubnetFromLT": {
+      "Type": "AWS::AutoScaling::AutoScalingGroup",
+      "Properties": {
+        "MinSize": "0",
+        "MaxSize": "1",
+        "LaunchTemplate": {
+          "LaunchTemplateId": {
+            "Ref": "SubnetLT"
+          },
+          "Version": {
+            "Fn::GetAtt": [
+              "SubnetLT",
+              "LatestVersionNumber"
+            ]
+          }
+        }
+      }
     }
   }
 }

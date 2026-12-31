@@ -18,6 +18,116 @@
           ]
         }
       }
+    },
+    "LowerCaseKey": {
+      "Type": "AWS::SSM::Association",
+      "Properties": {
+        "Name": "AWS-RunShellScript",
+        "Parameters": {
+          "commands": [
+            "echo hi"
+          ]
+        },
+        "Targets": [
+          {
+            "Key": "instanceids",
+            "Values": [
+              "i-0123456789abcdef0"
+            ]
+          }
+        ]
+      }
+    },
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ssm.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Runbook": {
+      "Type": "AWS::SSM::Document",
+      "Properties": {
+        "DocumentType": "Automation",
+        "Content": {
+          "schemaVersion": "0.3",
+          "description": "d",
+          "assumeRole": "{{ AutomationAssumeRole }}",
+          "parameters": {
+            "InstanceId": {
+              "type": "String",
+              "default": "i-0"
+            },
+            "AutomationAssumeRole": {
+              "type": "String"
+            }
+          },
+          "mainSteps": [
+            {
+              "name": "s1",
+              "action": "aws:sleep",
+              "inputs": {
+                "Duration": "PT1S"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "WithoutTargets": {
+      "Type": "AWS::SSM::Association",
+      "Properties": {
+        "Name": {
+          "Ref": "Runbook"
+        },
+        "Parameters": {
+          "AutomationAssumeRole": [
+            {
+              "Fn::GetAtt": [
+                "Role",
+                "Arn"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "ParameterValues": {
+      "Type": "AWS::SSM::Association",
+      "Properties": {
+        "Name": {
+          "Ref": "Runbook"
+        },
+        "Parameters": {
+          "AutomationAssumeRole": [
+            {
+              "Fn::GetAtt": [
+                "Role",
+                "Arn"
+              ]
+            }
+          ]
+        },
+        "AutomationTargetParameterName": "InstanceId",
+        "Targets": [
+          {
+            "Key": "ParameterValues",
+            "Values": [
+              "i-0123456789abcdef0"
+            ]
+          }
+        ]
+      }
     }
   }
 }

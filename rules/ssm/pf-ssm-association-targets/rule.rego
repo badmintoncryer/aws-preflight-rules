@@ -18,17 +18,54 @@ _pf_ssmat_targets(name) := t if {
 	count(t) > 0
 }
 
+# Only a document that runs on nodes needs a target. An Automation runbook runs without one,
+# so the rule needs to know the kind: a Command document of this template, or one of the
+# Amazon-owned documents below. Any other name may be a runbook, and the rule stays silent.
+_pf_ssmat_node_docs := {
+	"AWS-ConfigureAWSPackage", "AWS-GatherSoftwareInventory", "AWS-RunPatchBaseline",
+	"AWS-RunPowerShellScript", "AWS-RunRemoteScript", "AWS-RunShellScript", "AWS-UpdateSSMAgent",
+}
+
+_pf_ssmat_runs_on_nodes(name) if resolve(name, "Properties.Name") in _pf_ssmat_node_docs
+
+_pf_ssmat_runs_on_nodes(name) if _pf_ssmat_doctype(name) == "Command"
+
+_pf_ssmat_doctype(name) := t if {
+	d := resolve(name, "Properties.Name")
+	d in resources_of_type("AWS::SSM::Document")
+	t := resolve(d, "Properties.DocumentType")
+}
+
+_pf_ssmat_no_target(name) if {
+	props := _pf_ssmat_props(name)
+	object.get(props, "InstanceId", "__pf_absent") == "__pf_absent"
+	# a reference or an Fn::If in place of the list may still hold targets
+	object.get(props, "Targets", null) in [null, []]
+}
+
 violation contains make_diag_full("pf-ssm-association-targets", "ERROR", name,
 	"Properties.Targets",
 	"neither InstanceId nor Targets is set; CreateAssociation fails with \"Instance ID or targets must be specified\"",
 	_pf_ssmat_fix, _pf_ssmat_url) if {
 	some name in resources_of_type("AWS::SSM::Association")
-	_pf_ssmat_props(name)
-	not _pf_ssmat_targets(name)
-	object.get(_pf_ssmat_props(name), "InstanceId", "__pf_absent") == "__pf_absent"
+	_pf_ssmat_no_target(name)
+	_pf_ssmat_runs_on_nodes(name)
 }
 
-_pf_ssmat_key_ok(k) if k in ["InstanceIds", "aws:NoOpAutomationTag", "tag-key"]
+violation contains make_diag_full("pf-ssm-association-targets", "ERROR", name,
+	"Properties.AutomationTargetParameterName",
+	"AutomationTargetParameterName is set but Targets is not; CreateAssociation fails with \"Must specify both Automation Target Parameter Name and Targets\"",
+	"Add Targets, or drop AutomationTargetParameterName to run the runbook once without targets", _pf_ssmat_url) if {
+	some name in resources_of_type("AWS::SSM::Association")
+	_pf_ssmat_no_target(name)
+	_pf_ssmat_doctype(name) == "Automation"
+	object.get(_pf_ssmat_props(name), "AutomationTargetParameterName", "__pf_absent") != "__pf_absent"
+}
+
+# ParameterValues is not in the message, but an Automation association takes it.
+_pf_ssmat_key_ok(k) if k in ["ParameterValues", "aws:NoOpAutomationTag", "tag-key"]
+
+_pf_ssmat_key_ok(k) if lower(k) == "instanceids"
 
 _pf_ssmat_key_ok(k) if lower(k) == "resource-groups:name"
 

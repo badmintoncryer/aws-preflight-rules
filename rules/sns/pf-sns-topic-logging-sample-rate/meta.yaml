@@ -8,7 +8,7 @@ constraintSource: https://docs.aws.amazon.com/sns/latest/dg/sns-topic-attributes
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-12-09 us-east-1 (account workload-dev): fail, DeliveryStatusLogging sqs SuccessFeedbackSampleRate \"101\" -> \"Invalid parameter: Attributes Reason: SQSSuccessFeedbackSampleRate: 101 value provided is not an integer between 0-100\" (ROLLBACK_COMPLETE); pass \"100\" -> CREATE_COMPLETE. Also measured 2026-12-09 with CreateTopic: -1 and 50.5 are rejected with the same message."
+  evidence: "bench 2026-12-09 us-east-1 (account workload-dev): fail, DeliveryStatusLogging sqs SuccessFeedbackSampleRate \"101\" -> \"Invalid parameter: Attributes Reason: SQSSuccessFeedbackSampleRate: 101 value provided is not an integer between 0-100\" (ROLLBACK_COMPLETE); pass \"100\" -> CREATE_COMPLETE. Also measured 2026-12-09 with CreateTopic: -1 and 50.5 are rejected with the same message. probe 2026-12-31 us-east-1: \"+5\" and \"-0\", each with a SuccessFeedbackRoleArn -> CREATE_COMPLETE; an empty string and \" 5\" -> the same error."
   expect: "value provided is not an integer between 0-100"
 addedOn: 2026-12-09
 variants:
@@ -16,3 +16,4 @@ variants:
   - { path: "DeliveryStatusLogging.0.Protocol", to: "lambda", why: "CreateTopic 2026-12-09 us-east-1 (workload-dev): HTTPSuccessFeedbackSampleRate, LambdaSuccessFeedbackSampleRate, FirehoseSuccessFeedbackSampleRate and ApplicationSuccessFeedbackSampleRate 101 are each rejected with the same value provided is not an integer between 0-100 as the measured SQS attribute" }
   - { path: "DeliveryStatusLogging.0.Protocol", to: "firehose", why: "CreateTopic 2026-12-09 us-east-1 (workload-dev): HTTPSuccessFeedbackSampleRate, LambdaSuccessFeedbackSampleRate, FirehoseSuccessFeedbackSampleRate and ApplicationSuccessFeedbackSampleRate 101 are each rejected with the same value provided is not an integer between 0-100 as the measured SQS attribute" }
   - { path: "DeliveryStatusLogging.0.Protocol", to: "application", why: "CreateTopic 2026-12-09 us-east-1 (workload-dev): HTTPSuccessFeedbackSampleRate, LambdaSuccessFeedbackSampleRate, FirehoseSuccessFeedbackSampleRate and ApplicationSuccessFeedbackSampleRate 101 are each rejected with the same value provided is not an integer between 0-100 as the measured SQS attribute" }
+  - { path: "DeliveryStatusLogging.0.SuccessFeedbackSampleRate", to: "*", why: "measured on other values than '101': 50.5 and -1 with CreateTopic 2026-12-09, an empty string and ' 5' with a stack 2026-12-31 us-east-1, each rejected with the same value provided is not an integer between 0-100" }

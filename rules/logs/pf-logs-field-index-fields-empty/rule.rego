@@ -2,6 +2,7 @@ package cdk_preflight
 
 import rego.v1
 
+# FieldsV2 carries the fields as well, and an empty Fields beside it is accepted.
 violation contains make_diag_full("pf-logs-field-index-fields-empty", "ERROR", name,
 	sprintf("Properties.FieldIndexPolicies.%d.Fields", [item.index]),
 	"The field index policy has an empty Fields list; PutIndexPolicy fails with \"Policy document should contain at least 1 field.\"",
@@ -13,4 +14,5 @@ violation contains make_diag_full("pf-logs-field-index-fields-empty", "ERROR", n
 	fields := object.get(item.value, "Fields", null)
 	is_array(fields)
 	count(fields) == 0
+	object.get(item.value, "FieldsV2", "__pf_absent") == "__pf_absent"
 }

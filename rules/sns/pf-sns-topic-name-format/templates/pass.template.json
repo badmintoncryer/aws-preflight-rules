@@ -5,6 +5,12 @@
       "Properties": {
         "TopicName": "my-topic"
       }
+    },
+    "EmptyName": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": ""
+      }
     }
   }
 }
