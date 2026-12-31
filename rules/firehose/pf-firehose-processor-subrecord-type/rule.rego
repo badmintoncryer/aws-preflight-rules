@@ -25,11 +25,5 @@ violation contains make_diag_full("pf-firehose-processor-subrecord-type", "ERROR
 	"https://docs.aws.amazon.com/firehose/latest/APIReference/API_Processor.html") if {
 	some [name, path, i, t, pr] in _pf_fhlib_procs
 	t == "RecordDeAggregation"
-	ps := object.get(pr, "Parameters", [])
-	is_array(ps)
-	every p in ps {
-		is_object(p)
-		_pf_fhlib_lit(object.get(p, "ParameterName", null))
-	}
-	not _pf_fhlib_has_param(pr, "SubRecordType")
+	_pf_fhlib_lacks_param(pr, "SubRecordType")
 }

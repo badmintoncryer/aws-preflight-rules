@@ -19,14 +19,15 @@ violation contains make_diag_full("pf-msk-unauthenticated-only-requires-no-tls-o
 	not _pf_mskuorn_unknown(props)
 }
 
-_pf_mskuorn_authenticated(props) if object.get(props, ["ClientAuthentication", "Sasl", "Iam", "Enabled"], _pf_default("pf-msk-unauthenticated-only-requires-no-tls-only", "ClientAuthentication.Sasl.Iam.Enabled")) == true
+# CloudFormation reads "true" as true.
+_pf_mskuorn_authenticated(props) if coerce_to_bool(object.get(props, ["ClientAuthentication", "Sasl", "Iam", "Enabled"], _pf_default("pf-msk-unauthenticated-only-requires-no-tls-only", "ClientAuthentication.Sasl.Iam.Enabled"))) == true
 
-_pf_mskuorn_authenticated(props) if _pf_oval(props, ["ClientAuthentication", "Sasl", "Scram", "Enabled"]) == true
+_pf_mskuorn_authenticated(props) if coerce_to_bool(_pf_oval(props, ["ClientAuthentication", "Sasl", "Scram", "Enabled"])) == true
 
-_pf_mskuorn_authenticated(props) if _pf_oval(props, ["ClientAuthentication", "Tls", "Enabled"]) == true
+_pf_mskuorn_authenticated(props) if coerce_to_bool(_pf_oval(props, ["ClientAuthentication", "Tls", "Enabled"])) == true
 
 # An authentication flag known only at deploy time (a parameter without a default) may enable authentication.
 _pf_mskuorn_unknown(props) if {
 	some path in [["ClientAuthentication", "Sasl", "Iam", "Enabled"], ["ClientAuthentication", "Sasl", "Scram", "Enabled"], ["ClientAuthentication", "Tls", "Enabled"]]
-	_pf_marker(object.get(props, path, null))
+	_pf_ll_marker(object.get(props, path, null))
 }

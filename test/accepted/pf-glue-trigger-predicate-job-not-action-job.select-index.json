@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "accepted": "two jobs, as in the pass template, which reached CREATE_COMPLETE; the names come from one list",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Main": {
+      "Type": "AWS::Glue::Trigger",
+      "Properties": {
+        "Type": "CONDITIONAL",
+        "StartOnCreation": false,
+        "Predicate": {
+          "Logical": "ANY",
+          "Conditions": [
+            {
+              "LogicalOperator": "EQUALS",
+              "JobName": {
+                "Fn::Select": [
+                  0,
+                  {
+                    "Ref": "Jobs"
+                  }
+                ]
+              },
+              "State": "SUCCEEDED"
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "JobName": {
+              "Fn::Select": [
+                1,
+                {
+                  "Ref": "Jobs"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Parameters": {
+    "Jobs": {
+      "Type": "CommaDelimitedList"
+    }
+  }
+}

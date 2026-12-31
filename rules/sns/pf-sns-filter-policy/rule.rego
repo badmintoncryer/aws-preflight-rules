@@ -82,7 +82,8 @@ violation contains make_diag_full("pf-sns-filter-policy", "ERROR", name,
 	is_array(e)
 }
 
-_pf_snsfp_attr_scope(sub) if object.get(sub, "FilterPolicyScope", _pf_default("pf-sns-filter-policy", "FilterPolicyScope")) == "MessageAttributes"
+# SNS takes the scope in any case.
+_pf_snsfp_attr_scope(sub) if lower(object.get(sub, "FilterPolicyScope", _pf_default("pf-sns-filter-policy", "FilterPolicyScope"))) == "messageattributes"
 
 violation contains make_diag_full("pf-sns-filter-policy", "ERROR", name,
 	sprintf("%s.FilterPolicy.%s", [path, k]),
@@ -102,5 +103,5 @@ violation contains make_diag_full("pf-sns-filter-policy", "ERROR", name,
 	s := resolve(name, sprintf("%s.FilterPolicyScope", [path]))
 	is_string(s)
 	not input.resources[s]
-	not s in {"MessageAttributes", "MessageBody"}
+	not lower(s) in {"messageattributes", "messagebody"}
 }

@@ -1,0 +1,31 @@
+{
+  "Metadata": {
+    "accepted": "with a bucket ARN in the parameter AWS gets the same request as with the pass template, which reached CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "BucketArns": {
+      "Type": "CommaDelimitedList",
+      "Description": "Bucket ARNs to include, e.g. arn:aws:s3:::bucket-a,arn:aws:s3:::bucket-b"
+    }
+  },
+  "Resources": {
+    "SL": {
+      "Type": "AWS::S3::StorageLens",
+      "Properties": {
+        "StorageLensConfiguration": {
+          "Id": "fp04sle",
+          "IsEnabled": true,
+          "AccountLevel": {
+            "BucketLevel": {}
+          },
+          "Include": {
+            "Buckets": {
+              "Ref": "BucketArns"
+            }
+          }
+        }
+      }
+    }
+  }
+}

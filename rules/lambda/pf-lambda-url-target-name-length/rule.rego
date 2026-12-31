@@ -12,7 +12,7 @@ violation contains make_diag_full("pf-lambda-url-target-name-length", "ERROR", n
 	_pf_lutn_fix, _pf_lutn_url) if {
 	some name in _pf_lam_url
 	v := resolve(name, "Properties.TargetFunctionArn")
-	is_string(v)
+	_pf_lam_lit(v)
 	not startswith(v, "arn:")
 	count(v) > 64
 }

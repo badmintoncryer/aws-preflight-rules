@@ -1,0 +1,39 @@
+{
+  "Metadata": {
+    "accepted": "BlockPublicAcls is false, as in the pass template, which reached CREATE_COMPLETE; a parameter gives the value as text",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "B": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "AccessControl": "PublicRead",
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "ObjectWriter"
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": {
+            "Ref": "BlockAcls"
+          },
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "BlockAcls": {
+      "Type": "String",
+      "Default": "false",
+      "AllowedValues": [
+        "true",
+        "false"
+      ]
+    }
+  }
+}

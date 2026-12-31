@@ -249,19 +249,47 @@ _pf_lam_vpc_of(v) := vpc if {
 
 # 比べるとき用の VPC の識別子。`{"Ref": "V"}` と `{"Fn::GetAtt": ["V", "VpcId"]}` は同じ VPC
 # でもマーカーの形が違うので、参照先の論理 ID にそろえる。リテラルの vpc-... はそのまま。
-_pf_lam_vpc_key(v) := id if id := _pf_lam_ref(_pf_lam_vpc_of(v))
+# `{"Fn::GetAtt": ["Subnet", "VpcId"]}` や Fn::ImportValue は、書き方が違っても同じ VPC で
+# ありうるので未定義にする。
+_pf_lam_vpc_key(v) := id if {
+	id := _pf_lam_ref(_pf_lam_vpc_of(v))
+	id in resources_of_type("AWS::EC2::VPC")
+}
 
 _pf_lam_vpc_key(v) := vpc if {
 	vpc := _pf_lam_vpc_of(v)
-	not _pf_lam_ref(vpc)
+	is_string(vpc)
 }
 
-# EFS マウントターゲットが置かれているサブネットの AZ。
-_pf_lam_mt_azs contains az if {
-	some id in resources_of_type("AWS::EFS::MountTarget")
-	sub := object.get(_pf_lam_res_props(id), "SubnetId", null)
-	az := object.get(_pf_lam_res_props(_pf_lam_ref(sub)), "AvailabilityZone", "__pf_absent")
-	az != "__pf_absent"
+# テンプレート内の EFS ファイルシステム fs のマウントターゲットがあるサブネットの AZ。
+# AZ かファイルシステムを読めないマウントターゲットが 1 つでもあれば、足りない AZ は
+# そこかもしれないので未定義にする。
+_pf_lam_mt_azs(fs) := azs if {
+	every id in resources_of_type("AWS::EFS::MountTarget") {
+		_pf_lam_mt_readable(id, fs)
+	}
+	azs := {_pf_lam_mt_az(id) |
+		some id in resources_of_type("AWS::EFS::MountTarget")
+		_pf_lam_mt_fs(id) == fs
+	}
+}
+
+_pf_lam_mt_readable(id, fs) if _pf_lam_mt_fs(id) != fs
+
+_pf_lam_mt_readable(id, _) if _pf_lam_mt_az(id)
+
+_pf_lam_mt_fs(id) := fs if fs := _pf_lam_ref(_pf_lam_res_props(id).FileSystemId)
+
+_pf_lam_mt_fs(id) := fs if {
+	fs := _pf_lam_res_props(id).FileSystemId
+	is_string(fs)
+}
+
+_pf_lam_mt_az(id) := _pf_lam_subnet_az(_pf_lam_res_props(id).SubnetId)
+
+_pf_lam_subnet_az(sub) := az if {
+	az := _pf_lam_res_props(_pf_lam_ref(sub)).AvailabilityZone
+	is_string(az)
 }
 
 # 関数にぶら下がる ProvisionedConcurrencyConfig の割り当て量。

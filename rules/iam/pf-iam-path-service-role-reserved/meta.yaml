@@ -1,6 +1,6 @@
 id: pf-iam-path-service-role-reserved
 service: iam
-resourceTypes: [AWS::IAM::Role, AWS::IAM::User, AWS::IAM::Group, AWS::IAM::InstanceProfile, AWS::IAM::ManagedPolicy]
+resourceTypes: [AWS::IAM::Role]
 severity: ERROR
 title: The /aws-service-role/ path is reserved
 constraintSource: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html

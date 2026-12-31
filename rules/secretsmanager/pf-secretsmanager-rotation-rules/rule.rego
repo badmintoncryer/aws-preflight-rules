@@ -11,14 +11,22 @@ _pf_smrot_props(name) := props if {
 	is_object(props)
 }
 
-_pf_smrot_rules(name) := r if {
+# An empty ScheduleExpression or Duration counts as absent.
+_pf_smrot_rules(name) := rules if {
 	r := object.get(_pf_smrot_props(name), "RotationRules", null)
 	is_object(r)
+	rules := {k: v | some k, v in r; not _pf_smrot_unset(k, v)}
+}
+
+_pf_smrot_unset(k, v) if {
+	k in {"ScheduleExpression", "Duration"}
+	v == ""
 }
 
 _pf_smrot_expr(name) := e if {
 	e := resolve(name, "Properties.RotationRules.ScheduleExpression")
 	is_string(e)
+	e != ""
 	not input.resources[e]
 }
 
@@ -57,9 +65,10 @@ _pf_smrot_outside(n, lo, _) if n < lo
 
 _pf_smrot_outside(n, _, hi) if n > hi
 
+# Leading zeros (04 hours, 01h) are accepted, and to_number does not take them.
 # rate(): [n, unit] or undefined when the expression is not a well-formed rate
 _pf_smrot_rate(e) := [_pf_tonum(m[0][1]), m[0][2]] if {
-	m := regex.find_all_string_submatch_n("^rate\\(([0-9]+) (hour|hours|day|days)\\)$", e, 1)
+	m := regex.find_all_string_submatch_n("^rate\\(0*([0-9]+) (hour|hours|day|days)\\)$", e, 1)
 	count(m) == 1
 }
 
@@ -167,11 +176,12 @@ violation contains make_diag_full("pf-secretsmanager-rotation-rules", "ERROR", n
 _pf_smrot_duration(name) := d if {
 	d := resolve(name, "Properties.RotationRules.Duration")
 	is_string(d)
+	d != ""
 	not input.resources[d]
 }
 
 _pf_smrot_dur_hours(d) := _pf_tonum(m[0][1]) if {
-	m := regex.find_all_string_submatch_n("^([0-9]+)h$", d, 1)
+	m := regex.find_all_string_submatch_n("^0*([0-9]+)h$", d, 1)
 	count(m) == 1
 }
 

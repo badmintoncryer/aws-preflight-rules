@@ -1,0 +1,59 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of pf-msk-unauthenticated-only-requires-no-tls-only, which reached CREATE_COMPLETE, with true given by a parameter with AllowedValues: AWS gets the same request",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Cluster": {
+      "Type": "AWS::MSK::Cluster",
+      "Properties": {
+        "ClusterName": "cdkpf-msk-uorn-pass",
+        "KafkaVersion": "3.9.x",
+        "NumberOfBrokerNodes": 2,
+        "BrokerNodeGroupInfo": {
+          "InstanceType": "kafka.t3.small",
+          "ClientSubnets": [
+            "subnet-2e0a500f",
+            "subnet-ab11fde7"
+          ],
+          "SecurityGroups": [
+            "sg-7d699f61"
+          ],
+          "StorageInfo": {
+            "EBSStorageInfo": {
+              "VolumeSize": 1
+            }
+          }
+        },
+        "ClientAuthentication": {
+          "Sasl": {
+            "Iam": {
+              "Enabled": {
+                "Ref": "Value"
+              }
+            }
+          },
+          "Unauthenticated": {
+            "Enabled": false
+          }
+        },
+        "EncryptionInfo": {
+          "EncryptionInTransit": {
+            "ClientBroker": "TLS",
+            "InCluster": true
+          }
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "Value": {
+      "Type": "String",
+      "Default": "true",
+      "AllowedValues": [
+        "false",
+        "true"
+      ]
+    }
+  }
+}

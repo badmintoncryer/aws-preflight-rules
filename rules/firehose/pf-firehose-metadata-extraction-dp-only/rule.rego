@@ -9,5 +9,9 @@ violation contains make_diag_full("pf-firehose-metadata-extraction-dp-only", "ER
 	"https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning-partitioning-keys.html") if {
 	some [name, path, i, t, _] in _pf_fhlib_procs
 	t == "MetadataExtraction"
-	not _pf_fhlib_dp_enabled(name, path)
+	_pf_fhlib_dp_off(name, path)
+
+	# An Iceberg destination has no dynamic partitioning: there the query
+	# names the database and table that a record goes to.
+	path != "Properties.IcebergDestinationConfiguration"
 }

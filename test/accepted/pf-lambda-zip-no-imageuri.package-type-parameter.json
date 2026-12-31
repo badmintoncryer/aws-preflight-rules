@@ -1,0 +1,60 @@
+{
+  "Metadata": {
+    "accepted": "PackageType Image with an image URI is the usual image function",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "PackageType": {
+      "Type": "String",
+      "AllowedValues": [
+        "Image"
+      ]
+    },
+    "ImageUri": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+          }
+        ]
+      }
+    },
+    "F": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Role": {
+          "Fn::GetAtt": [
+            "R",
+            "Arn"
+          ]
+        },
+        "PackageType": {
+          "Ref": "PackageType"
+        },
+        "Code": {
+          "ImageUri": {
+            "Ref": "ImageUri"
+          }
+        }
+      }
+    }
+  }
+}

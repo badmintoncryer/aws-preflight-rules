@@ -9,7 +9,7 @@ violation contains make_diag_full("pf-route53-healthcheck-alarm-extended-statist
 	"https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html") if {
 	some name in resources_of_type("AWS::Route53::HealthCheck")
 	cfg := _pf_r53z_hcc(name)
-	_pf_r53z_str(cfg, "Type") == "CLOUDWATCH_METRIC"
+	_pf_r53z_hctype(cfg) == "CLOUDWATCH_METRIC"
 	al := _pf_r53z_alarm_of(cfg)
 	_pf_r53z_has(_pf_r53z_props(al), "ExtendedStatistic")
 }

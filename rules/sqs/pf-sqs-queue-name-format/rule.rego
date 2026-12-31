@@ -14,5 +14,6 @@ violation contains make_diag_full("pf-sqs-queue-name-format", "ERROR", name,
 	some name in resources_of_type("AWS::SQS::Queue")
 	n := resolve(name, "Properties.QueueName")
 	is_string(n)
+	n != "" # the same as no name: CloudFormation generates one
 	not _pf_sqsname_ok(n)
 }

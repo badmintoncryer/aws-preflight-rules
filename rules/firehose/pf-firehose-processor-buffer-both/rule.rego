@@ -6,14 +6,14 @@ _pf_fhpbb_bad contains [name, path, i, "BufferIntervalInSeconds"] if {
 	some [name, path, i, t, pr] in _pf_fhlib_procs
 	t == "Lambda"
 	_pf_fhlib_has_param(pr, "BufferSizeInMBs")
-	not _pf_fhlib_has_param(pr, "BufferIntervalInSeconds")
+	_pf_fhlib_lacks_param(pr, "BufferIntervalInSeconds")
 }
 
 _pf_fhpbb_bad contains [name, path, i, "BufferSizeInMBs"] if {
 	some [name, path, i, t, pr] in _pf_fhlib_procs
 	t == "Lambda"
 	_pf_fhlib_has_param(pr, "BufferIntervalInSeconds")
-	not _pf_fhlib_has_param(pr, "BufferSizeInMBs")
+	_pf_fhlib_lacks_param(pr, "BufferSizeInMBs")
 }
 
 violation contains make_diag_full("pf-firehose-processor-buffer-both", "ERROR", name,

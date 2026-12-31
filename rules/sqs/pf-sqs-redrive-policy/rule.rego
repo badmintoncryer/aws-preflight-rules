@@ -10,6 +10,8 @@ _pf_sqsrp_fix := "Set both deadLetterTargetArn (Fn::GetAtt Queue.Arn) and maxRec
 _pf_sqsrp_pol(name) := pol if {
 	pol := object.get(input.resources[name].properties, "RedrivePolicy", null)
 	is_object(pol)
+	# The text of an Fn::Sub or Fn::Join is not readable, and its marker is not the policy.
+	not _pf_ll_marker(pol)
 }
 
 _pf_sqsrp_pol(name) := pol if {

@@ -1,0 +1,70 @@
+{
+  "Metadata": {
+    "accepted": "distinct prefix lists reached CREATE_COMPLETE (evidence of the rule); the ARNs come from one list",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::NetworkFirewall::RuleGroup",
+      "Properties": {
+        "RuleGroupName": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf280-refuniq-f",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "Type": "STATEFUL",
+        "Capacity": 100,
+        "RuleGroup": {
+          "RulesSource": {
+            "RulesString": "pass tcp any any -> any any (msg:\"a\"; sid:1;)"
+          },
+          "ReferenceSets": {
+            "IPSetReferences": {
+              "ref0": {
+                "ReferenceArn": {
+                  "Fn::Select": [
+                    0,
+                    {
+                      "Ref": "PrefixListArns"
+                    }
+                  ]
+                }
+              },
+              "ref1": {
+                "ReferenceArn": {
+                  "Fn::Select": [
+                    1,
+                    {
+                      "Ref": "PrefixListArns"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "PrefixListArns": {
+      "Type": "CommaDelimitedList"
+    }
+  }
+}

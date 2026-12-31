@@ -10,7 +10,7 @@ violation contains make_diag_full("pf-route53-healthcheck-enablesni-https-only",
 	some name in resources_of_type("AWS::Route53::HealthCheck")
 	cfg := _pf_r53z_hcc(name)
 	_pf_r53z_has(cfg, "EnableSNI")
-	t := _pf_r53z_str(cfg, "Type")
+	t := _pf_r53z_hctype(cfg)
 	not t in _pf_r53z_https_types
 	# Only endpoint checks were seen rejecting SNI; CALCULATED, CLOUDWATCH_METRIC and RECOVERY_CONTROL are left to the service.
 	t in {"HTTP", "HTTP_STR_MATCH", "TCP"}

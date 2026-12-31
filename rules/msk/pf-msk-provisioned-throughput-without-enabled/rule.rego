@@ -16,5 +16,9 @@ violation contains make_diag_full("pf-msk-provisioned-throughput-without-enabled
 	prov := object.get(props, ["BrokerNodeGroupInfo", "StorageInfo", "EBSStorageInfo", "ProvisionedThroughput"], null)
 	is_object(prov)
 	object.get(prov, "VolumeThroughput", "__pf_absent") != "__pf_absent"
-	object.get(prov, "Enabled", _pf_default("pf-msk-provisioned-throughput-without-enabled", "ProvisionedThroughput.Enabled")) != true
+	enabled := object.get(prov, "Enabled", _pf_default("pf-msk-provisioned-throughput-without-enabled", "ProvisionedThroughput.Enabled"))
+
+	# Enabled behind an intrinsic can be true, and CloudFormation reads "true" as true.
+	not _pf_ll_marker(enabled)
+	not coerce_to_bool(enabled) == true
 }

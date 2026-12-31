@@ -59,6 +59,7 @@ _pf_ssmad_doctype(d) := t if {
 _pf_ssmad_content(d) := c if {
 	c := object.get(input.resources[d].properties, "Content", null)
 	is_object(c)
+	not _pf_ll_marker(c)
 }
 
 _pf_ssmad_content(d) := c if {
@@ -69,9 +70,12 @@ _pf_ssmad_content(d) := c if {
 	is_object(c)
 }
 
+# What the document declares. Undefined for a content that cannot be read (YAML text, an
+# intrinsic), so a rule that finds something undeclared has to bind it first.
 _pf_ssmad_params(d) := p if {
 	p := object.get(_pf_ssmad_content(d), "parameters", null)
 	is_object(p)
+	not _pf_ll_marker(p)
 }
 
 _pf_ssmad_params(d) := {} if {
@@ -106,7 +110,8 @@ violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
 	some name in resources_of_type("AWS::SSM::Association")
 	resolve(name, "Properties.SyncCompliance") == "MANUAL"
 	d := _pf_ssmad_doc(name)
-	not _pf_ssmad_params(d).AssociationId
+	params := _pf_ssmad_params(d)
+	not params.AssociationId
 }
 
 violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
@@ -131,8 +136,10 @@ violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
 	d := _pf_ssmad_doc(name)
 	given := object.get(_pf_ssmad_props(name), "Parameters", {})
 	is_object(given)
+	not _pf_ll_marker(given)
+	params := _pf_ssmad_params(d)
 	some k, _ in given
-	not _pf_ssmad_params(d)[k]
+	not params[k]
 }
 
 violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
@@ -143,8 +150,10 @@ violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
 	d := _pf_ssmad_doc(name)
 	some k, def in _pf_ssmad_params(d)
 	is_object(def)
+	not _pf_ll_marker(def)
 	object.get(def, "default", "__pf_absent") == "__pf_absent"
 	given := object.get(_pf_ssmad_props(name), "Parameters", {})
+	not _pf_ll_marker(given)
 	not _pf_ssmad_given(given, k)
 	not _pf_ssmad_target_param(name, k)
 }
@@ -152,6 +161,8 @@ violation contains make_diag_full("pf-ssm-association-document", "ERROR", name,
 # An Automation association with AutomationTargetParameterName fills that parameter from each
 # target (rate-controlled execution), and the parameter must not be passed in Parameters (#410).
 _pf_ssmad_target_param(name, k) if resolve(name, "Properties.AutomationTargetParameterName") == k
+
+_pf_ssmad_target_param(name, _) if _pf_unknown(name, "Properties.AutomationTargetParameterName")
 
 _pf_ssmad_given(given, k) if {
 	is_object(given)

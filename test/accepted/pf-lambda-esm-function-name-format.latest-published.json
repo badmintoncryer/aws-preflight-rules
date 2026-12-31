@@ -1,0 +1,23 @@
+{
+  "Metadata": {
+    "accepted": "matches the pattern that CreateEventSourceMapping names in its answer (evidence of the rule)",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Q": {
+      "Type": "AWS::SQS::Queue"
+    },
+    "E": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "FunctionName": "my-fn:$LATEST.PUBLISHED",
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "Q",
+            "Arn"
+          ]
+        }
+      }
+    }
+  }
+}
