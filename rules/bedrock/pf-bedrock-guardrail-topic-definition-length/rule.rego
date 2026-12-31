@@ -6,8 +6,13 @@ import rego.v1
 # CLASSIC tier stops at 200 and CreateGuardrail rejects longer definitions
 # (measured 2026-09-06: 201 chars fails, 200 deploys, 300 deploys once
 # TopicsTierConfig.TierName is STANDARD).
-_pf_gtdl_standard(name) if {
+_pf_gtdl_maybe_standard(name) if {
 	resolve(name, "Properties.TopicPolicyConfig.TopicsTierConfig.TierName") == "STANDARD"
+}
+
+# The tier is written but only known at deploy time.
+_pf_gtdl_maybe_standard(name) if {
+	_pf_unknown(name, "Properties.TopicPolicyConfig.TopicsTierConfig.TierName")
 }
 
 violation contains make_diag_full("pf-bedrock-guardrail-topic-definition-length", "ERROR", name,
@@ -16,7 +21,7 @@ violation contains make_diag_full("pf-bedrock-guardrail-topic-definition-length"
 	"Shorten the definition to 200 characters, or set TopicPolicyConfig.TopicsTierConfig.TierName: STANDARD (needs CrossRegionConfig)",
 	"https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html") if {
 	some name in resources_of_type("AWS::Bedrock::Guardrail")
-	not _pf_gtdl_standard(name)
+	not _pf_gtdl_maybe_standard(name)
 	p := _pf_bedrocklib_props(name)
 	ts := object.get(object.get(p, "TopicPolicyConfig", {}), "TopicsConfig", [])
 	some i, t in ts

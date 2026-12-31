@@ -1,0 +1,73 @@
+{
+  "Metadata": {
+    "accepted": "The joined string is a definition with an Input node; CloudFormation resolves it before the flow is created",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "bedrock.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "bedrock",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "bedrock:*"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Flow": {
+      "Type": "AWS::Bedrock::Flow",
+      "Properties": {
+        "Name": "cand-fdsj",
+        "ExecutionRoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "DefinitionString": {
+          "Fn::Join": [
+            "",
+            [
+              "{\"Nodes\":[{\"Name\":\"FlowInputNode\",\"Type\":\"Input\",\"Configuration\":{\"Input\":{}},\"Outputs\":[{\"Name\":\"document\",\"Type\":\"String\"}]},{\"Name\":\"Prompt1\",\"Type\":\"Prompt\",\"Configuration\":{\"Prompt\":{\"SourceConfiguration\":{\"Inline\":{\"ModelId\":\"",
+              {
+                "Fn::GetAtt": [
+                  "Role",
+                  "Arn"
+                ]
+              },
+              "\",\"TemplateType\":\"TEXT\",\"TemplateConfiguration\":{\"Text\":{\"Text\":\"Summarize: {{input}}\",\"InputVariables\":[{\"Name\":\"input\"}]}},\"InferenceConfiguration\":{\"Text\":{\"MaxTokens\":512,\"Temperature\":0.2}}}}}},\"Inputs\":[{\"Name\":\"input\",\"Type\":\"String\",\"Expression\":\"$.data\"}],\"Outputs\":[{\"Name\":\"modelCompletion\",\"Type\":\"String\"}]},{\"Name\":\"FlowOutputNode\",\"Type\":\"Output\",\"Configuration\":{\"Output\":{}},\"Inputs\":[{\"Name\":\"document\",\"Type\":\"String\",\"Expression\":\"$.data\"}]}],\"Connections\":[{\"Name\":\"c1\",\"Type\":\"Data\",\"Source\":\"FlowInputNode\",\"Target\":\"Prompt1\",\"Configuration\":{\"Data\":{\"SourceOutput\":\"document\",\"TargetInput\":\"input\"}}},{\"Name\":\"c2\",\"Type\":\"Data\",\"Source\":\"Prompt1\",\"Target\":\"FlowOutputNode\",\"Configuration\":{\"Data\":{\"SourceOutput\":\"modelCompletion\",\"TargetInput\":\"document\"}}}]}"
+            ]
+          ]
+        },
+        "DefinitionSubstitutions": {
+          "ModelId": "amazon.nova-lite-v1:0",
+          "MaxTokens": 512
+        }
+      }
+    }
+  }
+}

@@ -32,5 +32,6 @@ violation contains make_diag_full("pf-bedrock-flow-connection-condition", "ERROR
 	cond := _pf_fcc_cond(c)
 	some src in _pf_bedrocklib_flow_nodes(name)
 	src.Name == c.Source
+	_pf_bedrocklib_conditions_readable(src)
 	not _pf_bedrocklib_node_conditions(src)[cond]
 }
