@@ -110,6 +110,13 @@ _pf_cachelib_lit(v) if {
 	not input.resources[v]
 }
 
+# In-transit encryption is off: false or left out. CloudFormation turns the string
+# "true" into the boolean, and a value that is only known at deploy time may be true.
+_pf_cachelib_transit_off(name) if {
+	not coerce_to_bool(resolve(name, "Properties.TransitEncryptionEnabled")) == true
+	not _pf_unknown(name, "Properties.TransitEncryptionEnabled")
+}
+
 _pf_cachelib_absent(name, key) if {
 	props := input.resources[name].properties
 	is_object(props)
