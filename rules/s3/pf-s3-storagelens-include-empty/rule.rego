@@ -22,4 +22,9 @@ violation contains make_diag_full("pf-s3-storagelens-include-empty", "ERROR", na
 	sel := resolve(name, sprintf("Properties.StorageLensConfiguration.%v", [k]))
 	is_object(sel)
 	count(_pf_s3sle_entries(sel)) == 0
+
+	# A list that only the deploy knows is not an empty one.
+	every f in ["Buckets", "Regions"] {
+		not _pf_unknown(name, sprintf("Properties.StorageLensConfiguration.%v.%v", [k, f]))
+	}
 }
