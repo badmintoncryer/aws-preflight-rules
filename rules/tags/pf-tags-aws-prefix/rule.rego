@@ -4,9 +4,11 @@ import rego.v1
 
 # Tags survive into the template from every scope that called Tags.of(), and the
 # merge happens in cfnProperties at render time - after validateTree - so no L1
-# or L2 validation can see the final key set. Applies to every resource type.
+# or L2 validation can see the final key set. Applies to every resource type but a
+# custom resource, whose Tags is an input of its own handler and tags nothing.
 _pf_tagaws_bad contains [name, idx, key] if {
 	some name in object.keys(input.resources)
+	not name in _pf_cfn_custom_resources
 	some t in flatten_list(name, "Properties.Tags")
 	is_object(t.value)
 	key := object.get(t.value, "Key", null)
