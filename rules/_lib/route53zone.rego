@@ -46,6 +46,9 @@ _pf_r53z_hcc(name) := c if {
 	is_object(c)
 }
 
+# Route 53 はタイプの大文字小文字を区別しない（CreateHealthCheck のパターンが [Hh][Tt][Tt][Pp] の形）。
+_pf_r53z_hctype(cfg) := upper(_pf_r53z_str(cfg, "Type"))
+
 _pf_r53z_hc_types := {"CALCULATED", "CLOUDWATCH_METRIC", "HTTP", "HTTPS", "HTTP_STR_MATCH", "HTTPS_STR_MATCH", "TCP", "RECOVERY_CONTROL"}
 
 # エンドポイントを実際に叩く型。IPAddress/FullyQualifiedDomainName を持てるのはこれだけ。
@@ -181,16 +184,6 @@ _pf_r53z_svc_is(st, svc) if {
 	svc in l
 }
 
-_pf_r53z_alist(st) := [a] if {
-	a := object.get(st, "Action", null)
-	is_string(a)
-}
-
-_pf_r53z_alist(st) := a if {
-	a := object.get(st, "Action", null)
-	is_array(a)
-}
-
 _pf_r53z_dnssec_principal := "dnssec-route53.amazonaws.com"
 
 # キーポリシーが DNSSEC のサービスプリンシパルに Allow を与えているか。
@@ -200,24 +193,9 @@ _pf_r53z_key_grants(k) if {
 	_pf_r53z_svc_is(st, _pf_r53z_dnssec_principal)
 }
 
-_pf_r53z_signing_actions(k) := {a |
-	some st in _pf_r53z_stmts(k)
-	_pf_oval(st, "Effect") == "Allow"
-	_pf_r53z_svc_is(st, _pf_r53z_dnssec_principal)
-	some a in _pf_r53z_alist(st)
-}
-
-_pf_r53z_allows(acts, a) if {
-	a in acts
-}
-
-_pf_r53z_allows(acts, _) if {
-	"kms:*" in acts
-}
-
 _pf_r53z_missing_actions(k) := {a |
 	some a in {"kms:DescribeKey", "kms:GetPublicKey", "kms:Sign"}
-	not _pf_r53z_allows(_pf_r53z_signing_actions(k), a)
+	not _pf_kpol_may_allow_action(k, _pf_r53z_dnssec_principal, {a, "kms:*"})
 }
 
 # 同じゾーンに付いている KSK の論理 ID。

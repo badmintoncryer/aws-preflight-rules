@@ -10,7 +10,7 @@ violation contains make_diag_full("pf-route53-healthcheck-regions-endpoint-types
 	some name in resources_of_type("AWS::Route53::HealthCheck")
 	cfg := _pf_r53z_hcc(name)
 	_pf_r53z_has(cfg, "Regions")
-	t := _pf_r53z_str(cfg, "Type")
+	t := _pf_r53z_hctype(cfg)
 	not t in _pf_r53z_endpoint_types
 	# Only CALCULATED was seen rejecting Regions; the other non-endpoint types are left to the service.
 	t == "CALCULATED"

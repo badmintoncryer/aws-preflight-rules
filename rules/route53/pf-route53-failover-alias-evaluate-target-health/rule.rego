@@ -12,8 +12,10 @@ violation contains make_diag_full("pf-route53-failover-alias-evaluate-target-hea
 	_pf_r53lib_str(rs, "Failover") == "PRIMARY"
 	a := _pf_r53lib_alias(rs)
 	not _pf_r53lib_has(rs, "HealthCheckId")
-	object.get(a, "EvaluateTargetHealth", _pf_default("pf-route53-failover-alias-evaluate-target-health", "AliasTarget.EvaluateTargetHealth")) != true
-	not _pf_marker(object.get(a, "EvaluateTargetHealth", null))
+
+	# CloudFormation reads "true" as true.
+	not coerce_to_bool(object.get(a, "EvaluateTargetHealth", _pf_default("pf-route53-failover-alias-evaluate-target-health", "AliasTarget.EvaluateTargetHealth"))) == true
+	not _pf_ll_marker(object.get(a, "EvaluateTargetHealth", null))
 }
 
 violation contains make_diag_full("pf-route53-failover-alias-evaluate-target-health", "ERROR", name,
@@ -28,6 +30,8 @@ violation contains make_diag_full("pf-route53-failover-alias-evaluate-target-hea
 	_pf_r53lib_str(rs, "Failover") == "PRIMARY"
 	a := _pf_r53lib_alias(rs)
 	not _pf_r53lib_has(rs, "HealthCheckId")
-	object.get(a, "EvaluateTargetHealth", _pf_default("pf-route53-failover-alias-evaluate-target-health", "AliasTarget.EvaluateTargetHealth")) != true
-	not _pf_marker(object.get(a, "EvaluateTargetHealth", null))
+
+	# CloudFormation reads "true" as true.
+	not coerce_to_bool(object.get(a, "EvaluateTargetHealth", _pf_default("pf-route53-failover-alias-evaluate-target-health", "AliasTarget.EvaluateTargetHealth"))) == true
+	not _pf_ll_marker(object.get(a, "EvaluateTargetHealth", null))
 }
