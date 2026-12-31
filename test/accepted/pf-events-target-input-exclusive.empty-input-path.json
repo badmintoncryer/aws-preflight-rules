@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "CREATE_COMPLETE in us-east-1",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "EventPattern": {
+          "source": [
+            "esv.test"
+          ]
+        },
+        "State": "DISABLED",
+        "Targets": [
+          {
+            "Id": "t1",
+            "Arn": {
+              "Fn::Sub": "arn:aws:lambda:us-east-1:${AWS::AccountId}:function:F"
+            },
+            "Input": "{}",
+            "InputPath": ""
+          }
+        ]
+      }
+    }
+  }
+}

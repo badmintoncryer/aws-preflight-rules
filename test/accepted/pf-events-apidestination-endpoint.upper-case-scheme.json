@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "accepted": "CREATE_COMPLETE in us-east-1",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "C": {
+      "Type": "AWS::Events::Connection",
+      "Properties": {
+        "AuthorizationType": "API_KEY",
+        "AuthParameters": {
+          "ApiKeyAuthParameters": {
+            "ApiKeyName": "k",
+            "ApiKeyValue": "v"
+          }
+        }
+      }
+    },
+    "D": {
+      "Type": "AWS::Events::ApiDestination",
+      "Properties": {
+        "ConnectionArn": {
+          "Fn::GetAtt": [
+            "C",
+            "Arn"
+          ]
+        },
+        "HttpMethod": "POST",
+        "InvocationEndpoint": "HTTPS://example.com/x"
+      }
+    }
+  }
+}

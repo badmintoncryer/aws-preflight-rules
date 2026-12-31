@@ -23,11 +23,12 @@ _pf_evipp_bad(p) if not startswith(p, "$")
 
 _pf_evipp_bad(p) if regex.match(`\[\s*['"]`, p)
 
-# A wildcard segment ($.detail.*, $.a[*]) and the deep scan (..) are refused the
-# same way. Measured 2026-12-09, events:PutTargets, us-east-1: '$.detail.*' as
+# A wildcard segment ($.detail.*, $.detail.*.id) and the deep scan (..) are refused
+# the same way. Measured 2026-12-09, events:PutTargets, us-east-1: '$.detail.*' as
 # InputPath and '$.detail..x' as InputPath and as an InputPathsMap value each
-# give "InputPath for target <id> is invalid."
-_pf_evipp_bad(p) if regex.match(`(\.\*|\[\s*\*\s*\]|\.\.)`, p)
+# give "InputPath for target <id> is invalid." An index wildcard is not refused:
+# '$.detail.a[*].id' deployed.
+_pf_evipp_bad(p) if regex.match(`(\.\*|\.\.)`, p)
 
 violation contains make_diag_full("pf-events-input-path-jsonpath", "ERROR", name,
 	sprintf("Properties.Targets.%d.InputPath", [t.index]),
@@ -39,6 +40,8 @@ violation contains make_diag_full("pf-events-input-path-jsonpath", "ERROR", name
 	is_object(t.value)
 	p := object.get(t.value, "InputPath", null)
 	is_string(p)
+	# InputPath "" is the same as none: next to Input, PutTargets took it
+	p != ""
 	_pf_evipp_bad(p)
 	tid := object.get(t.value, "Id", "<target>")
 }
