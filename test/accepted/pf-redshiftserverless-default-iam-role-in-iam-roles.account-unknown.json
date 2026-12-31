@@ -1,0 +1,19 @@
+{
+  "Metadata": {
+    "accepted": "Deployed to account 111111111111 both ARNs are the same role; the template is synthesized without a Region or an account"
+  },
+  "Resources": {
+    "NS": {
+      "Type": "AWS::RedshiftServerless::Namespace",
+      "Properties": {
+        "NamespaceName": "cdkpf-ns",
+        "DefaultIamRoleArn": {
+          "Fn::Sub": "arn:aws:iam::${AWS::AccountId}:role/redshift-default"
+        },
+        "IamRoles": [
+          "arn:aws:iam::111111111111:role/redshift-default"
+        ]
+      }
+    }
+  }
+}
