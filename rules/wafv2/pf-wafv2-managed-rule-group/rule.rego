@@ -62,6 +62,7 @@ violation contains make_diag_full("pf-wafv2-managed-rule-group", "ERROR", name, 
 	some c
 	some g in _pf_wafmrg_special
 	cfgs[c][g]
+	is_string(m.Name)
 	m.Name != g
 }
 

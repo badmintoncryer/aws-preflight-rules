@@ -248,6 +248,7 @@ violation contains make_diag_full("pf-wafv2-country-codes", "ERROR", name, sprin
 	"Write the upper-case ISO 3166-1 alpha-2 code (US, JP, ...)", _pf_wafcc_url) if {
 	some [name, i, p, kind, body] in _pf_waflib_leaves
 	kind == "GeoMatchStatement"
+	is_array(body.CountryCodes)
 	some k
 	c := body.CountryCodes[k]
 	is_string(c)

@@ -9,6 +9,7 @@ _pf_wafip_fix := "Write every address as network/prefix (192.0.2.44/32, 192.0.2.
 _pf_wafip contains [name, k, a, ver] if {
 	some name in resources_of_type("AWS::WAFv2::IPSet")
 	addrs := input.resources[name].properties.Addresses
+	is_array(addrs)
 	some k
 	a := addrs[k]
 	is_string(a)

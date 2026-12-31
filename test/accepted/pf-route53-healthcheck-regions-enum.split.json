@@ -1,0 +1,31 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of the rule was deployed with the same values written out",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "P": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "H": {
+      "Type": "AWS::Route53::HealthCheck",
+      "Properties": {
+        "HealthCheckConfig": {
+          "Type": "HTTP",
+          "FullyQualifiedDomainName": "example.com",
+          "Port": 80,
+          "Regions": {
+            "Fn::Split": [
+              ",",
+              {
+                "Ref": "P"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

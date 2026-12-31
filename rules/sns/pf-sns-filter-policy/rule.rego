@@ -93,6 +93,7 @@ violation contains make_diag_full("pf-sns-filter-policy", "ERROR", name,
 	_pf_snsfp_attr_scope(sub)
 	some k, v in _pf_snsfp_pol(sub)
 	is_object(v)
+	not _pf_ll_marker(v)
 }
 
 violation contains make_diag_full("pf-sns-filter-policy", "ERROR", name,

@@ -1,0 +1,28 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of the rule was deployed with the same values written out",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "P": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "I": {
+      "Type": "AWS::WAFv2::IPSet",
+      "Properties": {
+        "Scope": "REGIONAL",
+        "IPAddressVersion": "IPV4",
+        "Addresses": {
+          "Fn::Split": [
+            ",",
+            {
+              "Ref": "P"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
