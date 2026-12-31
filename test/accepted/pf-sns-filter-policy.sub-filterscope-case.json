@@ -1,0 +1,37 @@
+{
+  "Metadata": {
+    "accepted": "reached CREATE_COMPLETE in us-east-1 on 2026-12-31",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "T": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {}
+    },
+    "Q": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {}
+    },
+    "S": {
+      "Type": "AWS::SNS::Subscription",
+      "Properties": {
+        "TopicArn": {
+          "Ref": "T"
+        },
+        "Protocol": "sqs",
+        "Endpoint": {
+          "Fn::GetAtt": [
+            "Q",
+            "Arn"
+          ]
+        },
+        "FilterPolicy": {
+          "a": [
+            "1"
+          ]
+        },
+        "FilterPolicyScope": "messagebody"
+      }
+    }
+  }
+}

@@ -108,7 +108,9 @@ violation contains make_diag_full("pf-sns-delivery-policy", "ERROR", name,
 	some [name, path, hr] in _pf_snsdp_retry
 	b := object.get(hr, "backoffFunction", null)
 	is_string(b)
-	not b in {"arithmetic", "exponential", "geometric", "linear"}
+
+	# SNS takes the name in any case.
+	not lower(b) in {"arithmetic", "exponential", "geometric", "linear"}
 }
 
 violation contains make_diag_full("pf-sns-delivery-policy", "ERROR", name,
