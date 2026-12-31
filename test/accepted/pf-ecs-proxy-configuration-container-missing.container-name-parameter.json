@@ -1,0 +1,65 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of pf-ecs-proxy-configuration-container-missing deployed; with ProxyName envoy this is the same request",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "TD": {
+      "Type": "AWS::ECS::TaskDefinition",
+      "Properties": {
+        "Family": "pfproxyconfigurationcontainermissing",
+        "NetworkMode": "awsvpc",
+        "RequiresCompatibilities": [
+          "EC2"
+        ],
+        "ContainerDefinitions": [
+          {
+            "Name": "app",
+            "Image": "public.ecr.aws/nginx/nginx:latest",
+            "Memory": 512,
+            "Essential": true
+          },
+          {
+            "Name": {
+              "Ref": "ProxyName"
+            },
+            "Image": "public.ecr.aws/nginx/nginx:latest",
+            "Essential": false,
+            "Memory": 256
+          }
+        ],
+        "ProxyConfiguration": {
+          "Type": "APPMESH",
+          "ContainerName": "envoy",
+          "ProxyConfigurationProperties": [
+            {
+              "Name": "IgnoredUID",
+              "Value": "1337"
+            },
+            {
+              "Name": "ProxyIngressPort",
+              "Value": "15000"
+            },
+            {
+              "Name": "ProxyEgressPort",
+              "Value": "15001"
+            },
+            {
+              "Name": "AppPorts",
+              "Value": "80"
+            },
+            {
+              "Name": "EgressIgnoredIPs",
+              "Value": "169.254.170.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "ProxyName": {
+      "Type": "String"
+    }
+  }
+}

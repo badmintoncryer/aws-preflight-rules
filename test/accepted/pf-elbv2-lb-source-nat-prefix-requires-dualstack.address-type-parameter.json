@@ -1,0 +1,33 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "CreateLoadBalancer asks for exactly this (\"'EnablePrefixForIpv6SourceNat' can only be specified when using IpAddressType 'dualstack'\"); dualstack is the only allowed value of the parameter",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "SubnetIds": {
+      "Type": "List<AWS::EC2::Subnet::Id>"
+    },
+    "IpAddressType": {
+      "Type": "String",
+      "AllowedValues": [
+        "dualstack"
+      ]
+    }
+  },
+  "Resources": {
+    "LB": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "network",
+        "Subnets": {
+          "Ref": "SubnetIds"
+        },
+        "EnablePrefixForIpv6SourceNat": "on",
+        "IpAddressType": {
+          "Ref": "IpAddressType"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of pf-elasticache-user-group-default-user deployed; the import gives the id of a user named default",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "AppUser": {
+      "Type": "AWS::ElastiCache::User",
+      "Properties": {
+        "Engine": "redis",
+        "UserId": "pf-app-user",
+        "UserName": "app",
+        "Passwords": [
+          "abcdefghijklmnopqrstuvwxyz012345"
+        ],
+        "AccessString": "on ~app:* +@read"
+      }
+    },
+    "UG": {
+      "Type": "AWS::ElastiCache::UserGroup",
+      "Properties": {
+        "Engine": "redis",
+        "UserGroupId": "pf-app-group",
+        "UserIds": [
+          {
+            "Fn::ImportValue": "shared-redis-default-user-id"
+          },
+          {
+            "Ref": "AppUser"
+          }
+        ]
+      }
+    }
+  }
+}

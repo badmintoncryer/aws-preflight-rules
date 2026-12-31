@@ -1,0 +1,65 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of pf-ecs-proxy-configuration-missing-required-props deployed; with PfUnknown ProxyIngressPort this is the same request",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "TD": {
+      "Type": "AWS::ECS::TaskDefinition",
+      "Properties": {
+        "Family": "pfproxyconfigurationmissingrequiredprops",
+        "NetworkMode": "awsvpc",
+        "RequiresCompatibilities": [
+          "EC2"
+        ],
+        "ContainerDefinitions": [
+          {
+            "Name": "app",
+            "Image": "public.ecr.aws/nginx/nginx:latest",
+            "Memory": 512,
+            "Essential": true
+          },
+          {
+            "Name": "envoy",
+            "Image": "public.ecr.aws/nginx/nginx:latest",
+            "Essential": false,
+            "Memory": 256
+          }
+        ],
+        "ProxyConfiguration": {
+          "Type": "APPMESH",
+          "ContainerName": "envoy",
+          "ProxyConfigurationProperties": [
+            {
+              "Name": "IgnoredUID",
+              "Value": "1337"
+            },
+            {
+              "Name": {
+                "Ref": "PfUnknown"
+              },
+              "Value": "15000"
+            },
+            {
+              "Name": "ProxyEgressPort",
+              "Value": "15001"
+            },
+            {
+              "Name": "AppPorts",
+              "Value": "80"
+            },
+            {
+              "Name": "EgressIgnoredIPs",
+              "Value": "169.254.170.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "PfUnknown": {
+      "Type": "String"
+    }
+  }
+}

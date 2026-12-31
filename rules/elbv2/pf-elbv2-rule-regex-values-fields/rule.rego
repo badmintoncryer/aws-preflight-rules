@@ -14,5 +14,6 @@ violation contains make_diag_full("pf-elbv2-rule-regex-values-fields", "ERROR", 
 	some c in _pf_elb_conditions(name)
 	count(_pf_elb_cond_of(c.value, "RegexValues")) > 0
 	f := _pf_oval(c.value, "Field")
+	is_string(f)
 	not f in {"http-header", "host-header", "path-pattern"}
 }

@@ -15,5 +15,6 @@ violation contains make_diag_full("pf-elbv2-action-oidc-on-unauthenticated-value
 	some cfg in _pf_elb_auth_configs
 	oc := _pf_elb_oget(a.value, cfg)
 	v := _pf_elb_oget(oc, "OnUnauthenticatedRequest")
+	is_string(v)
 	not v in {"deny", "allow", "authenticate"}
 }

@@ -12,11 +12,8 @@ violation contains make_diag_full("pf-elasticache-auth-token", "ERROR", name,
 	_pf_ecauth_fix, _pf_ecauth_url) if {
 	some name in resources_of_type("AWS::ElastiCache::ReplicationGroup")
 	not _pf_cachelib_absent(name, "AuthToken")
-	not _pf_ecauth_transit(name)
-	not _pf_unknown(name, "Properties.TransitEncryptionEnabled")
+	_pf_cachelib_transit_off(name)
 }
-
-_pf_ecauth_transit(name) if resolve(name, "Properties.TransitEncryptionEnabled") == true
 
 violation contains make_diag_full("pf-elasticache-auth-token", "ERROR", name,
 	"Properties.AuthToken",

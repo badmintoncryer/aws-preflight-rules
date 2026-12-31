@@ -15,4 +15,5 @@ violation contains make_diag_full("pf-ecs-taskset-lb-container-missing", "ERROR"
 	_pf_ecs_lit(cn)
 	td := _pf_ecs_reftd(name, "Properties.TaskDefinition")
 	not cn in _pf_ecs_names(td)
+	not _pf_ecs_names_unknown(td)
 }

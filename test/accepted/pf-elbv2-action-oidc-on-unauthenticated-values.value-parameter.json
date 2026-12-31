@@ -1,0 +1,110 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "the pass template of pf-elbv2-action-oidc-on-unauthenticated-values deployed with the default, authenticate, which OnUnauthenticated can be",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "OnUnauthenticated": {
+      "Type": "String"
+    },
+    "CertificateArn": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "SubA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.0.1.0/24",
+        "AvailabilityZone": "us-east-1a"
+      }
+    },
+    "SubB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.0.2.0/24",
+        "AvailabilityZone": "us-east-1b"
+      }
+    },
+    "LB": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "application",
+        "Scheme": "internal",
+        "Subnets": [
+          {
+            "Ref": "SubA"
+          },
+          {
+            "Ref": "SubB"
+          }
+        ]
+      }
+    },
+    "TG": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "Protocol": "HTTP",
+        "Port": 80,
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "TargetType": "instance"
+      }
+    },
+    "Listener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": {
+          "Ref": "LB"
+        },
+        "DefaultActions": [
+          {
+            "Type": "authenticate-oidc",
+            "Order": 1,
+            "AuthenticateOidcConfig": {
+              "Issuer": "https://idp.example.com",
+              "AuthorizationEndpoint": "https://idp.example.com/authorize",
+              "TokenEndpoint": "https://idp.example.com/token",
+              "UserInfoEndpoint": "https://idp.example.com/userinfo",
+              "ClientId": "abc",
+              "ClientSecret": "shh",
+              "OnUnauthenticatedRequest": {
+                "Ref": "OnUnauthenticated"
+              }
+            }
+          },
+          {
+            "Type": "forward",
+            "Order": 2,
+            "TargetGroupArn": {
+              "Ref": "TG"
+            }
+          }
+        ],
+        "Port": 443,
+        "Protocol": "HTTPS",
+        "Certificates": [
+          {
+            "CertificateArn": {
+              "Ref": "CertificateArn"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

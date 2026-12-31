@@ -1,0 +1,41 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "the pass template of pf-elbv2-tg-matcher-grpc-range deployed; GRPC, the only allowed value, gives the same target group",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "ProtocolVersion": {
+      "Type": "String",
+      "AllowedValues": [
+        "GRPC"
+      ]
+    }
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "TG": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "Protocol": "HTTP",
+        "Port": 80,
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "TargetType": "instance",
+        "ProtocolVersion": {
+          "Ref": "ProtocolVersion"
+        },
+        "HealthCheckPath": "/AWS.ALB/healthcheck",
+        "Matcher": {
+          "GrpcCode": "12"
+        }
+      }
+    }
+  }
+}

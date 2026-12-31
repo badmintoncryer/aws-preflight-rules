@@ -15,4 +15,5 @@ violation contains make_diag_full("pf-ecs-dependson-container-missing", "ERROR",
 	t := object.get(d, "ContainerName", null)
 	_pf_ecs_lit(t)
 	not t in _pf_ecs_names(name)
+	not _pf_ecs_names_unknown(name)
 }

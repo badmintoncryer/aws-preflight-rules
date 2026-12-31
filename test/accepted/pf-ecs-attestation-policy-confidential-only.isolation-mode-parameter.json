@@ -1,0 +1,38 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "AttestationPolicy is documented for IsolationMode CONFIDENTIAL_SANDBOX, which the parameter can be",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Td": {
+      "Type": "AWS::ECS::TaskDefinition",
+      "Properties": {
+        "RequiresCompatibilities": [
+          "MANAGED_INSTANCES"
+        ],
+        "NetworkMode": "awsvpc",
+        "Cpu": "256",
+        "Memory": "512",
+        "ContainerDefinitions": [
+          {
+            "Name": "c",
+            "Image": "public.ecr.aws/docker/library/busybox:latest",
+            "Essential": true
+          }
+        ],
+        "TrustedExecutionConfiguration": {
+          "IsolationMode": {
+            "Ref": "Isolation"
+          },
+          "AttestationPolicy": "eyJwbGFjZWhvbGRlciI6InJlcGxhY2Ugd2l0aCB5b3VyIGJhc2U2NCBhdHRlc3RhdGlvbiBwb2xpY3kgZW52ZWxvcGUifQ=="
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "Isolation": {
+      "Type": "String"
+    }
+  }
+}

@@ -15,6 +15,7 @@ violation contains make_diag_full("pf-elbv2-tg-attr-anomaly-mitigation-requires-
 	p.key == "load_balancing.algorithm.anomaly_mitigation"
 	p.value == "on"
 	alg := _pf_elbgamw_alg(name)
+	is_string(alg)
 	alg != "weighted_random"
 }
 
@@ -26,4 +27,5 @@ _pf_elbgamw_alg(name) := a if {
 
 _pf_elbgamw_alg(name) := "round_robin" if {
 	count(_pf_elb_attrset(name, "TargetGroupAttributes", "load_balancing.algorithm.type")) == 0
+	not _pf_elb_attrkey_unknown(name, "TargetGroupAttributes")
 }

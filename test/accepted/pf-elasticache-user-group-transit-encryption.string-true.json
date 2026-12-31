@@ -1,0 +1,64 @@
+{
+  "Metadata": {
+    "accepted": "CreateReplicationGroup asks for exactly this (\"User group based access control requires encryption-in-transit to be enabled\"); CloudFormation turns \"true\" into the boolean",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "SubnetGroupName": {
+      "Type": "String"
+    },
+    "TransitEncryption": {
+      "Type": "String",
+      "Default": "true",
+      "AllowedValues": [
+        "true",
+        "false"
+      ]
+    }
+  },
+  "Resources": {
+    "DefaultUser": {
+      "Type": "AWS::ElastiCache::User",
+      "Properties": {
+        "Engine": "redis",
+        "UserId": "pf-default-user",
+        "UserName": "default",
+        "NoPasswordRequired": true,
+        "AccessString": "on ~* +@all"
+      }
+    },
+    "UG": {
+      "Type": "AWS::ElastiCache::UserGroup",
+      "Properties": {
+        "Engine": "redis",
+        "UserGroupId": "pf-tls-group",
+        "UserIds": [
+          {
+            "Ref": "DefaultUser"
+          }
+        ]
+      }
+    },
+    "RG": {
+      "Type": "AWS::ElastiCache::ReplicationGroup",
+      "Properties": {
+        "ReplicationGroupDescription": "rbac with tls",
+        "CacheNodeType": "cache.t4g.micro",
+        "Engine": "redis",
+        "NumCacheClusters": 1,
+        "AutomaticFailoverEnabled": false,
+        "CacheSubnetGroupName": {
+          "Ref": "SubnetGroupName"
+        },
+        "UserGroupIds": [
+          {
+            "Ref": "UG"
+          }
+        ],
+        "TransitEncryptionEnabled": {
+          "Ref": "TransitEncryption"
+        }
+      }
+    }
+  }
+}

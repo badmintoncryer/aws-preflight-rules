@@ -1,0 +1,60 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "CreateLoadBalancer asks for exactly this (\"private IPv4 addresses for Network Load Balancers with scheme 'internal'\"); internal is the only allowed value of Scheme",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Scheme": {
+      "Type": "String",
+      "AllowedValues": [
+        "internal"
+      ]
+    }
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "SubA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.0.1.0/24",
+        "AvailabilityZone": "us-east-1a"
+      }
+    },
+    "SubB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.0.2.0/24",
+        "AvailabilityZone": "us-east-1b"
+      }
+    },
+    "LB": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "network",
+        "SubnetMappings": [
+          {
+            "SubnetId": {
+              "Ref": "SubA"
+            },
+            "PrivateIPv4Address": "10.0.1.10"
+          }
+        ],
+        "Scheme": {
+          "Ref": "Scheme"
+        }
+      }
+    }
+  }
+}

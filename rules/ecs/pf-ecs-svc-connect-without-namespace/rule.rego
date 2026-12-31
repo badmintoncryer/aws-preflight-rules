@@ -2,11 +2,13 @@ package cdk_preflight
 
 import rego.v1
 
-# The cluster carries a default namespace, so the service may omit its own.
-_pf_ecs_clusterns(name) if {
+# A cluster with a default namespace lets the service omit its own. The defaults
+# of a cluster from outside the template (or of the default cluster, when Cluster
+# is left out) cannot be read here, so only a cluster of this template is judged.
+_pf_ecs_cluster_without_ns(name) if {
 	cl := resolve(name, "Properties.Cluster")
 	input.resources[cl].resourceType == "AWS::ECS::Cluster"
-	_pf_ecs_has(cl, "ServiceConnectDefaults")
+	not _pf_ecs_has(cl, "ServiceConnectDefaults")
 }
 
 violation contains make_diag_full("pf-ecs-svc-connect-without-namespace", "ERROR", name,
@@ -18,5 +20,5 @@ violation contains make_diag_full("pf-ecs-svc-connect-without-namespace", "ERROR
 	scc := _pf_ecs_get(name, "ServiceConnectConfiguration")
 	_pf_ecs_oget(scc, "Enabled") == true
 	not _pf_ecs_ohas(scc, "Namespace")
-	not _pf_ecs_clusterns(name)
+	_pf_ecs_cluster_without_ns(name)
 }
