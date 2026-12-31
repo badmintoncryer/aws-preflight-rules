@@ -13,5 +13,6 @@ violation contains make_diag_full("pf-route53resolver-rule-targetip-protocol-mat
 	some t in _pf_r53r_arr(p, "TargetIps")
 	v := _pf_r53r_str(t, "Protocol")
 	v in {"Do53", "DoH", "DoH-FIPS"}
+	_pf_r53r_protos_known(_pf_r53r_props(e))
 	not v in _pf_r53r_protos(_pf_r53r_props(e))
 }

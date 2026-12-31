@@ -74,7 +74,8 @@ _pf_r53r_ips(p) := v if {
 	v := _pf_r53r_arr(p, "IpAddresses")
 }
 
-# 実効プロトコル。省略時の既定は Do53 の 1 つだけ。
+# 実効プロトコル。省略時の既定は Do53 の 1 つだけ。読めない要素は数えないので、
+# 「含まれない」の根拠には _pf_r53r_protos_known を先に通すこと。
 _pf_r53r_protos(p) := s if {
 	s := {x | some x in _pf_r53r_arr(p, "Protocols"); is_string(x)}
 	count(s) > 0
@@ -82,6 +83,15 @@ _pf_r53r_protos(p) := s if {
 
 _pf_r53r_protos(p) := {"Do53"} if {
 	not _pf_r53r_has(p, "Protocols")
+}
+
+# Protocols の要素がすべて文字列で読める（省略も含む）。
+_pf_r53r_protos_known(p) if not _pf_r53r_has(p, "Protocols")
+
+_pf_r53r_protos_known(p) if {
+	every x in _pf_r53r_arr(p, "Protocols") {
+		is_string(x)
+	}
 }
 
 # IpAddresses[] が参照する、同一テンプレート内のサブネットの論理 ID。
@@ -185,8 +195,12 @@ _pf_r53r_qlca_dest(p) := svc if {
 	svc := _pf_r53r_dest_svc(t)
 }
 
-_pf_r53r_qlca_dest(p) := "unknown" if {
+# テンプレートの外の config は送信先タイプを読めない。別の config なら別のタイプでありうるので、
+# 同じ config だと分かるときだけ同じ鍵になるよう、config の値そのものを返す。
+_pf_r53r_qlca_dest(p) := sprintf("config %v", [c]) if {
 	not _pf_r53r_target(p, "ResolverQueryLogConfigId", "AWS::Route53Resolver::ResolverQueryLoggingConfig")
+	c := _pf_r53r_get(p, "ResolverQueryLogConfigId")
+	_pf_names_its_value(c)
 }
 
 _pf_r53r_dest_svc(t) := "logs" if {

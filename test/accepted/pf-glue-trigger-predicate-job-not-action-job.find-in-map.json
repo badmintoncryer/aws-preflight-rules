@@ -1,0 +1,59 @@
+{
+  "Metadata": {
+    "accepted": "two jobs, as in the pass template, which reached CREATE_COMPLETE; the names come from one mapping",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Main": {
+      "Type": "AWS::Glue::Trigger",
+      "Properties": {
+        "Type": "CONDITIONAL",
+        "StartOnCreation": false,
+        "Predicate": {
+          "Logical": "ANY",
+          "Conditions": [
+            {
+              "LogicalOperator": "EQUALS",
+              "JobName": {
+                "Fn::FindInMap": [
+                  "M",
+                  {
+                    "Ref": "Env"
+                  },
+                  "a"
+                ]
+              },
+              "State": "SUCCEEDED"
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "JobName": {
+              "Fn::FindInMap": [
+                "M",
+                {
+                  "Ref": "Env"
+                },
+                "b"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Parameters": {
+    "Env": {
+      "Type": "String"
+    }
+  },
+  "Mappings": {
+    "M": {
+      "dev": {
+        "a": "ja",
+        "b": "jb"
+      }
+    }
+  }
+}

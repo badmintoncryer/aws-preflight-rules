@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "accepted": "the limit is one association per VPC and destination type, and two imported configurations can have different types",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "ToS3": {
+      "Type": "AWS::Route53Resolver::ResolverQueryLoggingConfigAssociation",
+      "Properties": {
+        "ResolverQueryLogConfigId": {
+          "Fn::ImportValue": "central-logging-s3-query-log-config-id"
+        },
+        "ResourceId": {
+          "Ref": "Vpc"
+        }
+      }
+    },
+    "ToLogs": {
+      "Type": "AWS::Route53Resolver::ResolverQueryLoggingConfigAssociation",
+      "Properties": {
+        "ResolverQueryLogConfigId": {
+          "Fn::ImportValue": "central-logging-cwl-query-log-config-id"
+        },
+        "ResourceId": {
+          "Ref": "Vpc"
+        }
+      }
+    }
+  }
+}
