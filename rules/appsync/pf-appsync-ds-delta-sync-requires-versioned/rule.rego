@@ -14,4 +14,5 @@ violation contains make_diag_full("pf-appsync-ds-delta-sync-requires-versioned",
 	some name in resources_of_type("AWS::AppSync::DataSource")
 	is_object(resolve(name, "Properties.DynamoDBConfig.DeltaSyncConfig"))
 	not _pf_dsdeltasyncrequiresversioned_versioned(name)
+	not _pf_unknown(name, "Properties.DynamoDBConfig.Versioned")
 }
