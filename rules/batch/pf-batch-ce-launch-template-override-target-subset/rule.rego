@@ -8,6 +8,8 @@ violation contains make_diag_full("pf-batch-ce-launch-template-override-target-s
 	"Target only instance types the compute environment lists",
 	"https://docs.aws.amazon.com/batch/latest/APIReference/API_LaunchTemplateSpecificationOverride.html") if {
 	some name in resources_of_type("AWS::Batch::ComputeEnvironment")
+	# A type that is only known at deploy time may be the targeted one.
+	not _pf_list_unknown(name, "Properties.ComputeResources.InstanceTypes")
 	its := {v | some v in _pf_batch_ce_itypes(name)}
 	count(its) > 0
 	some o in _pf_batch_lt_overrides(name)

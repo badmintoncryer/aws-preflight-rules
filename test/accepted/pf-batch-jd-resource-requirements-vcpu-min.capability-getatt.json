@@ -1,0 +1,44 @@
+{
+  "Metadata": {
+    "accepted": "With FARGATE at deploy time, the request is that of the pass template of pf-batch-fargate-cpu-memory, which CloudFormation created",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Base": {
+      "Type": "AWS::CloudFormation::Stack",
+      "Properties": {
+        "TemplateURL": "https://s3.amazonaws.com/bucket/batch-base.json"
+      }
+    },
+    "Main": {
+      "Type": "AWS::Batch::JobDefinition",
+      "Properties": {
+        "Type": "container",
+        "PlatformCapabilities": [
+          {
+            "Fn::GetAtt": [
+              "Base",
+              "Outputs.PlatformCapability"
+            ]
+          }
+        ],
+        "ContainerProperties": {
+          "Image": "public.ecr.aws/amazonlinux/amazonlinux:2",
+          "ExecutionRoleArn": {
+            "Fn::Sub": "arn:aws:iam::${AWS::AccountId}:role/cdkpf-ecs-probe"
+          },
+          "ResourceRequirements": [
+            {
+              "Type": "VCPU",
+              "Value": "0.25"
+            },
+            {
+              "Type": "MEMORY",
+              "Value": "512"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
