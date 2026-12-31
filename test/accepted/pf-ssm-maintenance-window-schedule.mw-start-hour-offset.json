@@ -1,0 +1,19 @@
+{
+  "Metadata": {
+    "accepted": "reached CREATE_COMPLETE in us-east-1 on 2026-12-31",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "W": {
+      "Type": "AWS::SSM::MaintenanceWindow",
+      "Properties": {
+        "Name": "pfesv-window",
+        "AllowUnassociatedTargets": false,
+        "Schedule": "cron(0 4 ? * SUN *)",
+        "Duration": 4,
+        "Cutoff": 1,
+        "StartDate": "2030-01-01T00:00:00+09"
+      }
+    }
+  }
+}

@@ -163,7 +163,8 @@ _pf_ssmms_date(name, k) := d if {
 	not input.resources[d]
 }
 
-_pf_ssmms_iso(d) if regex.match("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$", d)
+# The offset may be hours alone (+09).
+_pf_ssmms_iso(d) if regex.match("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}(:[0-9]{2})?)$", d)
 
 violation contains make_diag_full("pf-ssm-maintenance-window-schedule", "ERROR", name,
 	sprintf("Properties.%s", [k]),
