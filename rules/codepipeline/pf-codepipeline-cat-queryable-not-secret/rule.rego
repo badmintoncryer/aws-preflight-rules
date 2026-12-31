@@ -26,6 +26,7 @@ _pf_cpcqns_maybe_ok(secret, required) if {
 	_pf_cpcqns_is_or_unknown(required, true)
 }
 
-_pf_cpcqns_is_or_unknown(v, want) if v == want
+# CloudFormation takes "true" and "false" as booleans.
+_pf_cpcqns_is_or_unknown(v, want) if coerce_to_bool(v) == want
 
-_pf_cpcqns_is_or_unknown(v, _) if _pf_marker(v)
+_pf_cpcqns_is_or_unknown(v, _) if _pf_ll_marker(v)
