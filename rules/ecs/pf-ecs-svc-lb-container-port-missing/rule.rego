@@ -20,4 +20,5 @@ violation contains make_diag_full("pf-ecs-svc-lb-container-port-missing", "ERROR
 	pms := _pf_ecs_cget(c, "PortMappings")
 	is_array(pms)
 	not cp in {_pf_onum(pm, "ContainerPort") | some pm in pms}
+	every pm in pms { not _pf_ecs_unread(pm, "ContainerPort") }
 }

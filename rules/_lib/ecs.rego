@@ -73,6 +73,27 @@ _pf_ecs_volnames(name) := {n |
 	_pf_ecs_lit(n)
 }
 
+# An entry of a list that is a Ref or another intrinsic, or whose key k is one: its
+# value is only known at deploy time, so no rule may conclude that k is not a
+# given name.
+_pf_ecs_unread(o, _) if _pf_ll_marker(o)
+
+_pf_ecs_unread(o, k) if _pf_ll_marker(_pf_ecs_oget(o, k))
+
+# _pf_ecs_names / _pf_ecs_volnames hold the literal names only. While one of these
+# holds, a name missing from the set may still be declared.
+_pf_ecs_names_unknown(name) if {
+	some c in _pf_ecs_containers(name)
+	_pf_ecs_unread(c.value, "Name")
+}
+
+_pf_ecs_volnames_unknown(name) if _pf_unknown(name, "Properties.Volumes")
+
+_pf_ecs_volnames_unknown(name) if {
+	some v in flatten_list(name, "Properties.Volumes")
+	_pf_ecs_unread(v.value, "Name")
+}
+
 # Every port mapping of the task definition, flattened across containers.
 _pf_ecs_portmappings(name) := [pm |
 	some c in _pf_ecs_containers(name)

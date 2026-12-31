@@ -1,0 +1,58 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of pf-ecs-ephemeral-storage-range deployed; with PfUnknown FARGATE this is the same request",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "TD": {
+      "Type": "AWS::ECS::TaskDefinition",
+      "Properties": {
+        "RequiresCompatibilities": [
+          {
+            "Ref": "PfUnknown"
+          }
+        ],
+        "NetworkMode": "awsvpc",
+        "Cpu": "256",
+        "Memory": "512",
+        "ContainerDefinitions": [
+          {
+            "Name": "app",
+            "Image": "public.ecr.aws/nginx/nginx:latest",
+            "Essential": true
+          }
+        ],
+        "EphemeralStorage": {
+          "SizeInGiB": 21
+        }
+      }
+    },
+    "TD2": {
+      "Type": "AWS::ECS::TaskDefinition",
+      "Properties": {
+        "RequiresCompatibilities": [
+          "FARGATE"
+        ],
+        "NetworkMode": "awsvpc",
+        "Cpu": "256",
+        "Memory": "512",
+        "ContainerDefinitions": [
+          {
+            "Name": "app",
+            "Image": "public.ecr.aws/nginx/nginx:latest",
+            "Essential": true
+          }
+        ],
+        "EphemeralStorage": {
+          "SizeInGiB": 200
+        }
+      },
+      "DependsOn": "TD"
+    }
+  },
+  "Parameters": {
+    "PfUnknown": {
+      "Type": "String"
+    }
+  }
+}

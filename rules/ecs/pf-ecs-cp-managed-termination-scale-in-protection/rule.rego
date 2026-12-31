@@ -19,4 +19,5 @@ violation contains make_diag_full("pf-ecs-cp-managed-termination-scale-in-protec
 	g := resolve(name, "Properties.AutoScalingGroupProvider.AutoScalingGroupArn")
 	input.resources[g].resourceType == "AWS::AutoScaling::AutoScalingGroup"
 	not _pf_ecs_scalein(input.resources[g].properties)
+	not _pf_unknown(g, "Properties.NewInstancesProtectedFromScaleIn")
 }
