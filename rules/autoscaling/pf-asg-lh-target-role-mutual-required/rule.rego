@@ -10,8 +10,12 @@ violation contains make_diag_full("pf-asg-lh-target-role-mutual-required", "ERRO
 	"Set NotificationTargetARN to the SNS topic or SQS queue, or drop RoleARN", _pf_asglhtr_url) if {
 	some name in resources_of_type("AWS::AutoScaling::LifecycleHook")
 	not _pf_aslib_absent(name, "RoleARN")
-	_pf_aslib_absent(name, "NotificationTargetARN")
+	_pf_asglhtr_no_target(name)
 }
+
+_pf_asglhtr_no_target(name) if _pf_aslib_absent(name, "NotificationTargetARN")
+
+_pf_asglhtr_no_target(name) if _pf_lit(name, "Properties.NotificationTargetARN") == ""
 
 # Only an SNS topic or an SQS queue needs the role; a Lambda function takes none. The
 # target has to be known to be one of the two: a literal, or a topic or queue of this
