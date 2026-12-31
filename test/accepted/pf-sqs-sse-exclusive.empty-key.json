@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "accepted": "reached CREATE_COMPLETE in us-east-1 on 2026-12-31",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "KmsEmpty": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "KmsMasterKeyId": "",
+        "SqsManagedSseEnabled": true
+      }
+    }
+  }
+}

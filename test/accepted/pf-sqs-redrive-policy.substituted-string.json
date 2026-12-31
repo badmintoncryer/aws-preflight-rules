@@ -1,0 +1,20 @@
+{
+  "Metadata": {
+    "accepted": "CloudFormation takes the policy as a JSON string, and the substituted text has both keys",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {}
+    },
+    "Q": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "RedrivePolicy": {
+          "Fn::Sub": "{\"deadLetterTargetArn\":\"${D.Arn}\",\"maxReceiveCount\":5}"
+        }
+      }
+    }
+  }
+}
