@@ -1,0 +1,35 @@
+{
+  "Metadata": {
+    "accepted": "The document is the value of the SSM parameter, not its logical ID",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Ws": {
+      "Type": "AWS::APS::Workspace",
+      "Properties": {}
+    },
+    "Doc": {
+      "Type": "AWS::SSM::Parameter",
+      "Properties": {
+        "Type": "String",
+        "Value": {
+          "Fn::Sub": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"${AWS::AccountId}\"},\"Action\":\"aps:QueryMetrics\",\"Resource\":\"${Ws.Arn}\"}]}"
+        }
+      }
+    },
+    "P": {
+      "Type": "AWS::APS::ResourcePolicy",
+      "Properties": {
+        "WorkspaceArn": {
+          "Ref": "Ws"
+        },
+        "PolicyDocument": {
+          "Fn::GetAtt": [
+            "Doc",
+            "Value"
+          ]
+        }
+      }
+    }
+  }
+}

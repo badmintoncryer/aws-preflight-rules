@@ -1,0 +1,28 @@
+{
+  "Metadata": {
+    "accepted": "The Arn attribute of a log group ends in :*, which is what the service asks for",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "AmpLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/vendedlogs/prometheus/fp59"
+      }
+    },
+    "Ws": {
+      "Type": "AWS::APS::Workspace",
+      "Properties": {
+        "LoggingConfiguration": {
+          "LogGroupArn": {
+            "Fn::GetAtt": [
+              "AmpLogs",
+              "Arn"
+            ]
+          }
+        },
+        "Alias": "fp59"
+      }
+    }
+  }
+}

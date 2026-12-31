@@ -6,10 +6,11 @@ import rego.v1
 
 # A property value, but only when it resolved to a literal string. A Fn::Sub /
 # Fn::Join that still references a resource is undefined under resolve(), and a
-# Ref comes back as a marker object, so every rule built on this stays silent on
-# the templates CDK ordinarily emits for a composed YAML/JSON body (#258 family).
+# Ref / Fn::GetAtt of a resource comes back as its logical id, which _pf_lit drops,
+# so every rule built on this stays silent on the templates CDK ordinarily emits
+# for a composed YAML/JSON body (#258 family).
 _pf_aps_str(name, path) := s if {
-	s := resolve(name, path)
+	s := _pf_lit(name, path)
 	is_string(s)
 }
 
