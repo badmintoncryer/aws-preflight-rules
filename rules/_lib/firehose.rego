@@ -81,6 +81,24 @@ _pf_fhlib_params(pr, k) := vs if {
 
 _pf_fhlib_has_param(pr, k) if count(_pf_fhlib_params(pr, k)) > 0
 
+# The processor certainly has no parameter k: every name in the list is a
+# literal. A name behind an intrinsic could be k, so it is not "missing".
+_pf_fhlib_lacks_param(pr, k) if {
+	ps := _pf_fhlib_param_list(pr)
+	every p in ps {
+		is_object(p)
+		_pf_fhlib_lit(object.get(p, "ParameterName", null))
+	}
+	not _pf_fhlib_has_param(pr, k)
+}
+
+_pf_fhlib_param_list(pr) := [] if _pf_doc_unset(pr, "Parameters")
+
+_pf_fhlib_param_list(pr) := ps if {
+	ps := object.get(pr, "Parameters", null)
+	is_array(ps)
+}
+
 # ---- the !{namespace:value} prefix DSL ----------------------------------
 
 _pf_fhlib_exprs(s) := regex.find_n(`!\{[^{}]*\}`, s, -1)
@@ -109,13 +127,23 @@ _pf_fhlib_namespaces := {"timestamp", "firehose", "partitionKeyFromQuery", "part
 # character" (measured 2026-09-10 over all 52 ASCII letters).
 _pf_fhlib_ts_bad := {"C", "I", "J", "P", "R", "T", "U", "V", "b", "f", "i", "j", "l", "o", "p", "r", "t"}
 
-_pf_fhlib_dp_enabled(name, path) if {
+# Dynamic partitioning is certainly off: not configured, or Enabled is a
+# literal other than true. An Enabled behind an intrinsic can still be true.
+_pf_fhlib_dp_off(name, path) if {
 	some [nm, p, c] in _pf_fhlib_dests
 	nm == name
 	p == path
-	dp := object.get(c, "DynamicPartitioningConfiguration", null)
-	is_object(dp)
-	coerce_to_bool(_pf_oval(dp, "Enabled")) == true
+	_pf_fhlib_dp_off_in(c)
+}
+
+_pf_fhlib_dp_off_in(c) if _pf_doc_unset(c, "DynamicPartitioningConfiguration")
+
+_pf_fhlib_dp_off_in(c) if _pf_doc_unset(c.DynamicPartitioningConfiguration, "Enabled")
+
+_pf_fhlib_dp_off_in(c) if {
+	v := c.DynamicPartitioningConfiguration.Enabled
+	_pf_is_lit(v)
+	not coerce_to_bool(v) == true
 }
 
 # A user-written literal, not an intrinsic (those arrive as marker objects).

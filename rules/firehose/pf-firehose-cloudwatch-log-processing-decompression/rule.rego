@@ -9,5 +9,11 @@ violation contains make_diag_full("pf-firehose-cloudwatch-log-processing-decompr
 	"https://docs.aws.amazon.com/firehose/latest/APIReference/API_Processor.html") if {
 	some [name, path, i, t, _] in _pf_fhlib_procs
 	t == "CloudWatchLogProcessing"
-	count([j | some [nm, p, j, tt, _] in _pf_fhlib_procs; nm == name; p == path; tt == "Decompression"]) == 0
+
+	# A processor whose Type is an intrinsic could be the Decompression one.
+	count([j | some [nm, p, j, tt, _] in _pf_fhlib_procs; nm == name; p == path; _pf_fhcwd_maybe(tt)]) == 0
 }
+
+_pf_fhcwd_maybe(t) if t == "Decompression"
+
+_pf_fhcwd_maybe(t) if not _pf_fhlib_lit(t)

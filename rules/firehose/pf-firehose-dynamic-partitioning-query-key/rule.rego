@@ -26,6 +26,10 @@ _pf_fhdpq_prefix_keys(c) := ks if {
 _pf_fhdpq_bad contains [name, path, k] if {
 	some [name, path, _, t, pr] in _pf_fhlib_procs
 	t == "MetadataExtraction"
+
+	# An Iceberg destination has no Prefix: there the query names the
+	# database and table that a record goes to.
+	path != "Properties.IcebergDestinationConfiguration"
 	some [nm, p, c] in _pf_fhlib_dests
 	nm == name
 	p == path

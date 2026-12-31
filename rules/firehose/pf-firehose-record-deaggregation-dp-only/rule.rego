@@ -9,5 +9,5 @@ violation contains make_diag_full("pf-firehose-record-deaggregation-dp-only", "E
 	"https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning-multirecord-deaggergation.html") if {
 	some [name, path, i, t, _] in _pf_fhlib_procs
 	t == "RecordDeAggregation"
-	not _pf_fhlib_dp_enabled(name, path)
+	_pf_fhlib_dp_off(name, path)
 }
