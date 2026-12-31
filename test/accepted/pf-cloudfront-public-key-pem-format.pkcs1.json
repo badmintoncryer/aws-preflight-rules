@@ -1,0 +1,22 @@
+{
+  "Metadata": {
+    "accepted": "Deployed in us-east-1 on 2026-12-31: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "K": {
+      "Type": "AWS::CloudFront::PublicKey",
+      "Properties": {
+        "PublicKeyConfig": {
+          "Name": {
+            "Ref": "AWS::StackName"
+          },
+          "CallerReference": {
+            "Ref": "AWS::StackName"
+          },
+          "EncodedKey": "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAtqew3SiPu6BPpfebOU9tlEV6322j3Ncj/AsBDsPqFGb055JwLhEN\ns0zhLIx+S+y7D4vuWUylA3XlQomP/IkGxq7mEJ3AecxL6zttbVtxFUk/HdCSfW+u\nLVWU/5CKnTCasJqjRcDVWoxILASFb8IRpR87yFnnQX3xv98fxqz/02Z0N9zF4+WC\nSu/gh8cRtPci+kJnALRjbLsrYeI2vI5PEaL6xx4sHCVaXTRPqTHN/WOrfBsUorqT\n7oFIn9EuMc4BCtFIKhH3VeKxsarD6LRd7S8mRDl1Vs2UzeVB2mw0Dqxzs+8s9bp6\nEeiHdC9IwksyZdt+RLTpx4TsWAEptZLx5QIDAQAB\n-----END RSA PUBLIC KEY-----\n"
+        }
+      }
+    }
+  }
+}

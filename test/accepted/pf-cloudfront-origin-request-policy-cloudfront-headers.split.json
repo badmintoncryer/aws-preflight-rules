@@ -1,0 +1,38 @@
+{
+  "Metadata": {
+    "accepted": "Headers is Fn::Split of a parameter; with the literal it replaces this is the pass template of pf-cloudfront-origin-request-policy-cloudfront-headers, which deploys",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::CloudFront::OriginRequestPolicy",
+      "Properties": {
+        "OriginRequestPolicyConfig": {
+          "Name": "p1",
+          "HeadersConfig": {
+            "HeaderBehavior": "allViewerAndWhitelistCloudFront",
+            "Headers": {
+              "Fn::Split": [
+                ",",
+                {
+                  "Ref": "PfP"
+                }
+              ]
+            }
+          },
+          "CookiesConfig": {
+            "CookieBehavior": "none"
+          },
+          "QueryStringsConfig": {
+            "QueryStringBehavior": "none"
+          }
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "PfP": {
+      "Type": "String"
+    }
+  }
+}

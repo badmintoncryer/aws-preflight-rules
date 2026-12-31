@@ -31,7 +31,11 @@ _pf_cflib_origin_groups(name) := [{"path": sprintf("Properties.DistributionConfi
 	some it in flatten_list(name, "Properties.DistributionConfig.OriginGroups.Items")]
 
 # TargetOriginId が指せる Id の全体（Origins と OriginGroups の両方）。
+# 読めない Id が 1 つでもあれば全体が分からないので未定義。
 _pf_cflib_origin_ids(name) := a | b if {
+	every o in array.concat(_pf_cflib_origins(name), _pf_cflib_origin_groups(name)) {
+		is_string(_pf_oval(o.value, "Id"))
+	}
 	a := {id |
 		some o in _pf_cflib_origins(name)
 		id := object.get(o.value, "Id", null)
@@ -43,3 +47,15 @@ _pf_cflib_origin_ids(name) := a | b if {
 		is_string(id)
 	}
 }
+
+# 空文字列は CloudFront では「指定なし」になる。デプロイ時にも空でないと分かる値だけで成り立つ:
+# 空でない文字列、リソースへの参照、リテラルで始まる Fn::Sub / Fn::Join。
+# パラメータや Fn::ImportValue は空文字列かもしれないので降りる。
+_pf_cflib_nonempty(v) if {
+	is_string(v)
+	v != ""
+}
+
+_pf_cflib_nonempty(v) if v.__ref
+
+_pf_cflib_nonempty(v) if regex.match(`^(Sub:[^$]|Join:[^{])`, v.__dynamic)
