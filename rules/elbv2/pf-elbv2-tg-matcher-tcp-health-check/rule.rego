@@ -20,7 +20,7 @@ _pf_elbtmtc_tcp_hc(name) if _pf_elb_str(name, "HealthCheckProtocol") == "TCP"
 _pf_elbtmtc_tcp_hc(name) if {
 	_pf_elb_absent(name, "HealthCheckProtocol")
 	_pf_elb_str(name, "Protocol") in {"TCP", "TLS", "UDP", "TCP_UDP"}
-	_pf_elb_tgtype(name) != "alb"
+	_pf_elb_tgtype(name) in {"instance", "ip"}
 }
 
 violation contains make_diag_full("pf-elbv2-tg-matcher-tcp-health-check", "ERROR", name,

@@ -11,7 +11,7 @@ violation contains make_diag_full("pf-apigw-authorizer-uri-format", "ERROR", nam
 	"Use arn:<partition>:apigateway:<region>:lambda:path/2015-03-31/functions/<function arn>/invocations",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigateway-authorizer.html") if {
 	some name in resources_of_type("AWS::ApiGateway::Authorizer")
-	_pf_lit(name, "Properties.Type") != "COGNITO_USER_POOLS"
+	_pf_lit(name, "Properties.Type") in {"TOKEN", "REQUEST"}
 	uri := resolve(name, "Properties.AuthorizerUri")
 	is_string(uri)
 	startswith(uri, "arn:")
