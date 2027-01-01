@@ -57,6 +57,10 @@ if cmd == 'cloudtrail lookup-events':
     out([json.dumps({'eventName': e[0], 'userIdentity': {'arn': e[1]}})] if e else [])
 if cmd == 'kms describe-key': out('Enabled')
 if cmd == 'ec2 describe-volumes': out('in-use' if opt('--volume-ids') in s.get('attached', []) else 'available')
+if cmd == 'secretsmanager list-secrets':
+    out([[r[2], r[3]] for r in s['res'] if r[0] == 'AWS::SecretsManager::Secret' and r[1] == region])
+if cmd == 'secretsmanager delete-secret':
+    s['res'] = [r for r in s['res'] if r[2] != opt('--secret-id')]; save(); sys.exit(0)
 if a[0] in ('rds', 'ec2', 'elasticache', 'redshift', 'opensearch', 'fsx'):
     kind = {'describe-db-snapshots': 'RDS snapshot'}.get(a[1])
     if a[1] == 'delete-db-snapshot':
@@ -124,6 +128,10 @@ untouched "clean check"
 export CDKPF_TYPES="AWS::S3::Bucket AWS::IAM::Role AWS::Logs::LogGroup AWS::AppSync::GraphQLApi AWS::RedshiftServerless::Namespace AWS::EC2::Volume AWS::EC2::NetworkInterface AWS::DynamoDB::Table AWS::KMS::Key AWS::Kinesis::Stream AWS::AppSync::Resolver AWS::WAFv2::WebACL AWS::SQS::Queue"
 want 0 "$(lo snapshot --out "$tmp/base.json")" "snapshot"
 
+# シークレットの値は読まない。Cloud Control の一覧と取得は、裏で他の用途のものまで GetSecretValue を呼ぶ
+grep -q 'secretsmanager list-secrets' "$FAKE.calls" || fail "secrets must still be listed"
+grep -q 'cloudcontrol.*AWS::SecretsManager::Secret\b\|get-secret-value' "$FAKE.calls" && fail "listing secrets must not read their values"
+
 # 12/25 に見つかった残り方を、わざと残す
 put 's["res"] += [
   ["AWS::AppSync::GraphQLApi", R, "arn:aws:appsync:us-east-1:1:apis/abc", {"Name": "api1", "ApiId": "abc"}],
@@ -132,6 +140,8 @@ put 's["res"] += [
   ["AWS::EC2::Volume", R, "vol-052dd0bdd0b09c107", {"Size": 80}],
   ["AWS::IAM::Role", R, "cdkpf-emu-lam-20234", {"RoleName": "cdkpf-emu-lam-20234"}],
   ["RDS snapshot", R, "cdkpf-pf-rds-x-pass-snapshot-db-1", {}],
+  ["AWS::SecretsManager::Secret", R, "arn:aws:secretsmanager:us-east-1:1:secret:S-abc-1", {"Name": "S-abc", "Tags": [{"Key": "aws:cloudformation:stack-name", "Value": "cdkpf-pf-gone-fail"}]}],
+  ["AWS::SecretsManager::Secret", R, "arn:aws:secretsmanager:us-east-1:1:secret:app-key-1", {"Name": "app-key", "Tags": [{"Key": "aws:cloudformation:stack-name", "Value": "myapp"}]}],
   ["AWS::S3::Bucket", R, "someone-elses-new-bucket", {"BucketName": "someone-elses-new-bucket"}],
   ["AWS::IAM::Role", R, "cdkpf-probe-role", {"RoleName": "cdkpf-probe-role"}],
   ["AWS::EC2::NetworkInterface", R, "eni-0123456789abcdef0", {}],
@@ -144,7 +154,8 @@ s["trail"] = {"abc": ["CreateGraphqlApi", "arn:aws:sts::1:assumed-role/cdkpf-mon
 cp "$FAKE" "$tmp/leaked.json"
 want 3 "$(GITHUB_ACTIONS=1 lo check --baseline "$tmp/base.json" --delete)" "leftovers must not read as clean"
 untouched "monthly check"
-for i in arn:aws:appsync:us-east-1:1:apis/abc "pfrss-$U" /aws/lambda/cdkpf-pf-x-fail-Fn-1 cdkpf-pf-rds-x-pass-snapshot-db-1 cdkpf-probe-role; do
+for i in arn:aws:appsync:us-east-1:1:apis/abc "pfrss-$U" /aws/lambda/cdkpf-pf-x-fail-Fn-1 cdkpf-pf-rds-x-pass-snapshot-db-1 cdkpf-probe-role \
+  arn:aws:secretsmanager:us-east-1:1:secret:S-abc-1; do
   has "$i" && fail "$i was made by the verification and is still there"
   grep -qF "sweep: reclaimed" "$tmp/out" && grep -qF "$i" "$tmp/out" || fail "the reclaimed $i was not named"
 done
@@ -153,6 +164,7 @@ for i in vol-052dd0bdd0b09c107 cdkpf-emu-lam-20234; do
   has "$i" || fail "$i was deleted without evidence"
   grep -q "^LEFTOVER: .*$i" "$tmp/out" || fail "$i survived and nobody was told"
 done
+has arn:aws:secretsmanager:us-east-1:1:secret:app-key-1 || fail "deleted the secret of a stack that still exists"
 has someone-elses-new-bucket || fail "deleted a bucket someone else made during the run"
 grep -q '^LEFTOVER: AWS::S3::Bucket <name withheld' "$tmp/out" || fail "an unexplained new bucket must be reported"
 grep -q 'someone-elses' "$tmp/out" && fail "the name of a resource that is not ours went into a public log"
