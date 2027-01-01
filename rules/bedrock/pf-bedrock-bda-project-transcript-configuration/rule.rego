@@ -13,5 +13,6 @@ violation contains make_diag_full("pf-bedrock-bda-project-transcript-configurati
 	_pf_bedrocklib_has(object.get(cat, "TypeConfiguration", {}), "Transcript")
 	types := object.get(cat, "Types", [])
 	is_array(types)
+	every t in types { _pf_is_lit(t) }
 	not "TRANSCRIPT" in types
 }

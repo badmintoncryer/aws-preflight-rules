@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of the rule was deployed with the same values written out",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "P": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "T": {
+      "Type": "AWS::SNS::Topic"
+    },
+    "S": {
+      "Type": "AWS::SNS::Subscription",
+      "Properties": {
+        "TopicArn": {
+          "Ref": "T"
+        },
+        "Protocol": "email",
+        "Endpoint": "a@example.com",
+        "FilterPolicy": {
+          "a": {
+            "Fn::Split": [
+              ",",
+              {
+                "Ref": "P"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

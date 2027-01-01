@@ -12,4 +12,5 @@ violation contains make_diag_full("pf-ecs-proxy-configuration-container-missing"
 	cn := _pf_ecs_oget(pc, "ContainerName")
 	_pf_ecs_lit(cn)
 	not cn in _pf_ecs_names(name)
+	not _pf_ecs_names_unknown(name)
 }

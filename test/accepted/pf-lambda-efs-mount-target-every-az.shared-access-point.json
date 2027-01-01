@@ -1,0 +1,129 @@
+{
+  "Metadata": {
+    "accepted": "Lambda looks at the mount targets of the file system behind the access point (its own message), not at another file system in the template",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "SharedAccessPointArn": {
+      "Type": "String",
+      "Description": "access point of a file system managed outside this stack, with a mount target reachable from us-east-1b"
+    }
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+          },
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess"
+          }
+        ]
+      }
+    },
+    "VPC": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "SUBA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VPC"
+        },
+        "CidrBlock": "10.0.1.0/24",
+        "AvailabilityZone": "us-east-1a"
+      }
+    },
+    "SUBB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VPC"
+        },
+        "CidrBlock": "10.0.2.0/24",
+        "AvailabilityZone": "us-east-1b"
+      }
+    },
+    "SG": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "g",
+        "VpcId": {
+          "Ref": "VPC"
+        }
+      }
+    },
+    "FS": {
+      "Type": "AWS::EFS::FileSystem"
+    },
+    "MT": {
+      "Type": "AWS::EFS::MountTarget",
+      "Properties": {
+        "FileSystemId": {
+          "Ref": "FS"
+        },
+        "SubnetId": {
+          "Ref": "SUBA"
+        },
+        "SecurityGroups": [
+          {
+            "Ref": "SG"
+          }
+        ]
+      }
+    },
+    "F": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Role": {
+          "Fn::GetAtt": [
+            "R",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "def handler(e, c):\n    return 0\n"
+        },
+        "Runtime": "python3.13",
+        "Handler": "index.handler",
+        "VpcConfig": {
+          "SubnetIds": [
+            {
+              "Ref": "SUBB"
+            }
+          ],
+          "SecurityGroupIds": [
+            {
+              "Ref": "SG"
+            }
+          ]
+        },
+        "FileSystemConfigs": [
+          {
+            "Arn": {
+              "Ref": "SharedAccessPointArn"
+            },
+            "LocalMountPath": "/mnt/shared"
+          }
+        ]
+      }
+    }
+  }
+}

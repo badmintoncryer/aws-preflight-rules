@@ -12,6 +12,6 @@ violation contains make_diag_full("pf-route53-healthcheck-childhealthchecks-only
 	_pf_r53z_has(cfg, "ChildHealthChecks")
 	# An empty list counts as absent (#573).
 	cfg.ChildHealthChecks != []
-	t := _pf_r53z_str(cfg, "Type")
+	t := _pf_r53z_hctype(cfg)
 	t != "CALCULATED"
 }

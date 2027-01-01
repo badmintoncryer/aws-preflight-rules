@@ -1,0 +1,34 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: the ${...} form of the expression",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": {
+          "Ref": "AWS::StackName"
+        },
+        "ProtocolType": "HTTP"
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGatewayV2::Authorizer",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "Name": "a",
+        "AuthorizerType": "REQUEST",
+        "AuthorizerUri": {
+          "Fn::Sub": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:${AWS::AccountId}:function:f/invocations"
+        },
+        "AuthorizerPayloadFormatVersion": "2.0",
+        "IdentitySource": [
+          "${request.header.Authorization}"
+        ]
+      }
+    }
+  }
+}

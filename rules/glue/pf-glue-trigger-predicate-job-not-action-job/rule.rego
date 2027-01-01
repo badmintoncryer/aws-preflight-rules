@@ -18,5 +18,5 @@ violation contains make_diag_full("pf-glue-trigger-predicate-job-not-action-job"
 	is_array(acts)
 	some a in acts
 	is_object(a)
-	object.get(a, "JobName", null) == j
+	_pf_same_value(object.get(a, "JobName", null), j)
 }

@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "accepted": "the pass template of pf-elasticache-user-group-default-user deployed; the parameter gives the id of a user named default",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "UserIds": {
+      "Type": "CommaDelimitedList",
+      "Description": "ids of existing ElastiCache users, the first being the default user"
+    }
+  },
+  "Resources": {
+    "UG": {
+      "Type": "AWS::ElastiCache::UserGroup",
+      "Properties": {
+        "Engine": "redis",
+        "UserGroupId": "pf-app-group",
+        "UserIds": {
+          "Ref": "UserIds"
+        }
+      }
+    }
+  }
+}

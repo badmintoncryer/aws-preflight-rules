@@ -1,0 +1,32 @@
+{
+  "Metadata": {
+    "accepted": "PermissionModel is known only at deploy time; with SERVICE_MANAGED, DELEGATED_ADMIN is the documented way for a delegated administrator",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "S": {
+      "Type": "AWS::CloudFormation::StackSet",
+      "Properties": {
+        "StackSetName": "cand51-ss",
+        "TemplateBody": "{\"Resources\":{\"X\":{\"Type\":\"AWS::CloudFormation::WaitConditionHandle\"}}}",
+        "PermissionModel": {
+          "Ref": "PM"
+        },
+        "CallAs": "DELEGATED_ADMIN",
+        "AutoDeployment": {
+          "Enabled": true,
+          "RetainStacksOnAccountRemoval": false
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "PM": {
+      "Type": "String",
+      "AllowedValues": [
+        "SERVICE_MANAGED",
+        "SELF_MANAGED"
+      ]
+    }
+  }
+}

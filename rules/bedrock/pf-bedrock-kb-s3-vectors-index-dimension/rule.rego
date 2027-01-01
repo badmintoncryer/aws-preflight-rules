@@ -8,12 +8,15 @@ import rego.v1
 # IndexArn is a Fn::GetAtt of an AWS::S3Vectors::Index in the same template.
 _pf_kbsd_default := {"amazon.titan-embed-text-v2": 1024, "amazon.titan-embed-text-v1": 1536, "cohere.embed-": 1024}
 
-_pf_kbsd_size(name) := d if {
-	d := _pf_num(name, "Properties.KnowledgeBaseConfiguration.VectorKnowledgeBaseConfiguration.EmbeddingModelConfiguration.BedrockEmbeddingModelConfiguration.Dimensions")
-}
+_pf_kbsd_path := "Properties.KnowledgeBaseConfiguration.VectorKnowledgeBaseConfiguration.EmbeddingModelConfiguration.BedrockEmbeddingModelConfiguration.Dimensions"
 
 _pf_kbsd_size(name) := d if {
-	not resolve(name, "Properties.KnowledgeBaseConfiguration.VectorKnowledgeBaseConfiguration.EmbeddingModelConfiguration.BedrockEmbeddingModelConfiguration.Dimensions")
+	d := _pf_num(name, _pf_kbsd_path)
+}
+
+# The model default applies when Dimensions is left out, not when it is a reference.
+_pf_kbsd_size(name) := d if {
+	_pf_ll_raw(name, _pf_kbsd_path) in {"__pf_absent", null}
 	id := _pf_bedrocklib_kb_embed_model(name)
 	some prefix, d in _pf_kbsd_default
 	startswith(id, prefix)

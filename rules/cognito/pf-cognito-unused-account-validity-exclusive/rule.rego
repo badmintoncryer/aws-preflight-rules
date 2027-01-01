@@ -8,6 +8,8 @@ violation contains make_diag_full("pf-cognito-unused-account-validity-exclusive"
 	"Keep TemporaryPasswordValidityDays (the successor) and drop UnusedAccountValidityDays",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cognito-userpool.html") if {
 	some name in resources_of_type("AWS::Cognito::UserPool")
-	_pf_coglib_set(_pf_coglib_g2(name, "AdminCreateUserConfig", "UnusedAccountValidityDays"))
+
+	# 0 counts as not set: it deploys beside TemporaryPasswordValidityDays.
+	_pf_num(name, "Properties.AdminCreateUserConfig.UnusedAccountValidityDays") != 0
 	_pf_coglib_set(_pf_coglib_g3(name, "Policies", "PasswordPolicy", "TemporaryPasswordValidityDays"))
 }

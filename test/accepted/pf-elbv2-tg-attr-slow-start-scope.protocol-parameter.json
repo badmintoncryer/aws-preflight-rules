@@ -1,0 +1,43 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "the pass template of pf-elbv2-tg-slow-start-range deployed; with TargetProtocol HTTP this is the same target group",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "TargetProtocol": {
+      "Type": "String",
+      "AllowedValues": [
+        "HTTP",
+        "HTTPS"
+      ]
+    }
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "TG": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "Port": 80,
+        "Protocol": {
+          "Ref": "TargetProtocol"
+        },
+        "TargetType": "ip",
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "TargetGroupAttributes": [
+          {
+            "Key": "slow_start.duration_seconds",
+            "Value": "30"
+          }
+        ]
+      }
+    }
+  }
+}

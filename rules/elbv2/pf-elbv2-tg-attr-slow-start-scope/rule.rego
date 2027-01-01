@@ -16,6 +16,8 @@ violation contains make_diag_full("pf-elbv2-tg-attr-slow-start-scope", "ERROR", 
 	f := object.get(_pf_elb_family_of, object.get(_pf_elb_props(name), "Protocol", "__pf_absent"), _pf_default("pf-elbv2-tg-attr-slow-start-scope", "Protocol.family"))
 	t := _pf_elb_tgtype(name)
 	not _pf_elbgss_ok(f, t)
+	# the lookup above gives the family of an omitted Protocol to an unreadable one
+	not _pf_unknown(name, "Properties.Protocol")
 }
 
 _pf_elbgss_ok(f, t) if {

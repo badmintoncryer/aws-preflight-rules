@@ -14,7 +14,5 @@ violation contains make_diag_full("pf-elasticache-user-group-transit-encryption"
 	groups := resolve(name, "Properties.UserGroupIds")
 	is_array(groups)
 	count(groups) > 0
-	not _pf_ecugt_transit(name)
+	_pf_cachelib_transit_off(name)
 }
-
-_pf_ecugt_transit(name) if resolve(name, "Properties.TransitEncryptionEnabled") == true

@@ -2,7 +2,7 @@ package cdk_preflight
 
 import rego.v1
 
-_pf_cgpcrs_secret(name) if resolve(name, "Properties.GenerateSecret") == true
+_pf_cgpcrs_secret(name) if coerce_to_bool(resolve(name, "Properties.GenerateSecret")) == true
 
 violation contains make_diag_full("pf-cognito-propagate-context-requires-secret", "ERROR", name,
 	"Properties.EnablePropagateAdditionalUserContextData",

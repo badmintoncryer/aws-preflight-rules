@@ -237,5 +237,19 @@ _pf_bedrocklib_node_outputs(n) := {o.Name | some o in object.get(n, "Outputs", [
 
 _pf_bedrocklib_node_inputs(n) := {i.Name | some i in object.get(n, "Inputs", []); is_object(i); is_string(i.Name)}
 
+# Every port of a node ("Outputs" / "Inputs") has a readable name, so a name that is
+# not among them is really undeclared.
+_pf_bedrocklib_ports_readable(n, key) if {
+	ports := object.get(n, key, [])
+	is_array(ports)
+	every p in ports { is_string(p.Name) }
+}
+
 # Condition names declared on a Condition node.
 _pf_bedrocklib_node_conditions(n) := {c.Name | some c in object.get(object.get(object.get(n, "Configuration", {}), "Condition", {}), "Conditions", []); is_object(c); is_string(c.Name)}
+
+_pf_bedrocklib_conditions_readable(n) if {
+	conds := object.get(n, ["Configuration", "Condition", "Conditions"], [])
+	is_array(conds)
+	every c in conds { is_string(c.Name) }
+}

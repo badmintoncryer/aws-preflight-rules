@@ -11,7 +11,7 @@ violation contains make_diag_full("pf-ds-msad-password-no-admin", "ERROR", name,
 	"Choose a password that does not contain 'admin' (in any letter case)",
 	"https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started.html") if {
 	some name in resources_of_type("AWS::DirectoryService::MicrosoftAD")
-	pw := resolve(name, "Properties.Password")
+	pw := _pf_lit(name, "Properties.Password")
 	is_string(pw)
 	not contains(pw, "{{resolve:")
 	contains(lower(pw), "admin")

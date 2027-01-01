@@ -1,0 +1,44 @@
+{
+  "Metadata": {
+    "accepted": "With STANDARD at deploy time, a 300-character definition was created by CloudFormation (evidence of the rule)",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Tier": {
+      "Type": "String",
+      "AllowedValues": [
+        "CLASSIC",
+        "STANDARD"
+      ]
+    }
+  },
+  "Resources": {
+    "Guardrail": {
+      "Type": "AWS::Bedrock::Guardrail",
+      "Properties": {
+        "Name": "g",
+        "BlockedInputMessaging": "b",
+        "BlockedOutputsMessaging": "b",
+        "TopicPolicyConfig": {
+          "TopicsConfig": [
+            {
+              "Name": "t1",
+              "Type": "DENY",
+              "Definition": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "TopicsTierConfig": {
+            "TierName": {
+              "Ref": "Tier"
+            }
+          }
+        },
+        "CrossRegionConfig": {
+          "GuardrailProfileArn": {
+            "Fn::Sub": "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:guardrail-profile/us.guardrail.v1:0"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "accepted": "reached CREATE_COMPLETE in us-east-1 on 2026-12-31",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "X": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "s3:ListAllMyBuckets",
+              "Resource": "*"
+            }
+          ]
+        },
+        "Path": "/aws-service-role/"
+      }
+    }
+  }
+}

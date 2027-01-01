@@ -1,0 +1,38 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "an HTTP or HTTPS target group takes TargetControlPort (API_CreateTargetGroup), and the parameter is one of them",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "TargetProtocol": {
+      "Type": "String",
+      "AllowedValues": [
+        "HTTP",
+        "HTTPS"
+      ]
+    }
+  },
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.0.0.0/16"
+      }
+    },
+    "TG": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "Protocol": {
+          "Ref": "TargetProtocol"
+        },
+        "Port": 80,
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "TargetType": "instance",
+        "TargetControlPort": 3000
+      }
+    }
+  }
+}

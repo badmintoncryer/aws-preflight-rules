@@ -1,0 +1,56 @@
+{
+  "Metadata": {
+    "accepted": "with aws:kms in the parameter AWS gets the same request as with the pass template",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "SseAlgorithm": {
+      "Type": "String",
+      "Description": "aws:kms or aws:kms:dsse"
+    }
+  },
+  "Resources": {
+    "K": {
+      "Type": "AWS::KMS::Key",
+      "Properties": {
+        "KeyPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"
+                }
+              },
+              "Action": "kms:*",
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "B": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": {
+                  "Ref": "SseAlgorithm"
+                },
+                "KMSMasterKeyID": {
+                  "Fn::GetAtt": [
+                    "K",
+                    "Arn"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

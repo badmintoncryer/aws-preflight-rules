@@ -16,6 +16,8 @@ violation contains make_diag_full("pf-events-target-input-json", "ERROR", name,
 	is_object(t.value)
 	inp := object.get(t.value, "Input", null)
 	is_string(inp)
+	# Input "" is the same as none: next to InputPath, PutTargets took it
+	inp != ""
 	not json.is_valid(inp)
 	tid := object.get(t.value, "Id", "<target>")
 }

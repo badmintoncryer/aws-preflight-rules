@@ -1,0 +1,60 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "a dualstack load balancer takes a UDP listener when EnablePrefixForIpv6SourceNat is on, which the parameter can be; the rejection names the value off",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "LB": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "network",
+        "Subnets": [
+          "subnet-2e0a500f",
+          "subnet-ab11fde7"
+        ],
+        "IpAddressType": "dualstack",
+        "EnablePrefixForIpv6SourceNat": {
+          "Ref": "SourceNat"
+        }
+      }
+    },
+    "TG": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "Protocol": "UDP",
+        "Port": 80,
+        "VpcId": "vpc-4331593e",
+        "TargetType": "ip",
+        "IpAddressType": "ipv6"
+      }
+    },
+    "Listener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": {
+          "Ref": "LB"
+        },
+        "DefaultActions": [
+          {
+            "Type": "forward",
+            "TargetGroupArn": {
+              "Ref": "TG"
+            }
+          }
+        ],
+        "Port": 80,
+        "Protocol": "UDP"
+      }
+    }
+  },
+  "Parameters": {
+    "SourceNat": {
+      "Type": "String",
+      "AllowedValues": [
+        "on",
+        "off"
+      ]
+    }
+  }
+}

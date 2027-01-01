@@ -13,4 +13,12 @@ violation contains make_diag_full("pf-codepipeline-non-source-stage-required", "
 	cats := {c | some st in stages; some a in _pf_cplib_actions(st); c := _pf_cplib_category(a)}
 	count(cats) > 0
 	every c in cats {c == "Source"}
+	not _pf_cpnssr_unread(name)
+}
+
+# An action whose category is known only at deploy time may be the one that is not Source.
+_pf_cpnssr_unread(name) if {
+	some st in _pf_cplib_stages(name)
+	some a in _pf_cplib_actions(st)
+	not _pf_cplib_category(a)
 }

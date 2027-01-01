@@ -18,7 +18,8 @@ violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", 
 	ep := resolve(name, "Properties.InvocationEndpoint")
 	is_string(ep)
 	not input.resources[ep]
-	not startswith(ep, "https://")
+	# the scheme is case-insensitive: HTTPS://example.com/x was created
+	not startswith(lower(ep), "https://")
 }
 
 violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", name,

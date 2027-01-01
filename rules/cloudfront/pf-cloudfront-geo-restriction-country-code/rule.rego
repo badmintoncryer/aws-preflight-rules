@@ -14,7 +14,11 @@ violation contains make_diag_full("pf-cloudfront-geo-restriction-country-code", 
 	is_object(rs)
 	gr := object.get(rs, "GeoRestriction", null)
 	is_object(gr)
-	some c in object.get(gr, "Locations", [])
+	locs := object.get(gr, "Locations", [])
+
+	# A list known only at deploy time (Fn::Split of a parameter) is a marker object here.
+	is_array(locs)
+	some c in locs
 	is_string(c)
 	not regex.match("^[A-Z]{2}$", c)
 }

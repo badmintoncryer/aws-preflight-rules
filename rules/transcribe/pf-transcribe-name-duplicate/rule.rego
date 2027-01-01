@@ -7,7 +7,9 @@ import rego.v1
 # one type whose name is the same literal, or the same expression (the same
 # Fn::Sub text, which yields the same value in one stack), collide: the handler
 # answers AlreadyExists for the second one, or CloudFormation reports the clash
-# itself when the two creates race (bench 2026-12-18, us-east-1).
+# itself when the two creates race (bench 2026-12-18, us-east-1). An expression
+# whose arguments the document does not keep (Fn::Join, Fn::Select, Fn::FindInMap
+# over a parameter) can look equal and yield two names, so it proves nothing.
 
 _pf_trdup_fix := "Give each resource its own name, for example by appending a suffix to the shared expression (${AWS::StackName}-a, ${AWS::StackName}-b). Names are unique per account and Region, so the same name in another stack of the same account fails the same way"
 
@@ -25,7 +27,7 @@ _pf_trdup_pairs(t, prop) := {[a, b] |
 	some a in resources_of_type(t)
 	some b in resources_of_type(t)
 	a < b
-	_pf_trdup_name(a, prop) == _pf_trdup_name(b, prop)
+	_pf_same_value(_pf_trdup_name(a, prop), _pf_trdup_name(b, prop))
 }
 
 violation contains make_diag_full("pf-transcribe-name-duplicate", "ERROR", b,

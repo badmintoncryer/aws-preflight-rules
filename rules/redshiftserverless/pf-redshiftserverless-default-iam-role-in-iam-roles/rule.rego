@@ -16,14 +16,35 @@ _pf_rssdir_ref(v) if {
 	input.resources[v]
 }
 
-_pf_rssdir_comparable(a, b) if {
-	_pf_rssdir_lit(a)
-	_pf_rssdir_lit(b)
+_pf_rssdir_known(v) if _pf_rssdir_lit(v)
+
+_pf_rssdir_known(v) if _pf_rssdir_ref(v)
+
+# What the engine writes for a pseudo parameter it has no value for: the stack name
+# always, the account and the Region when the environment is not known. An ARN that
+# holds one and an ARN that does not can still be the same role.
+_pf_rssdir_placeholder contains "teststack"
+
+_pf_rssdir_placeholder contains "123456789012" if not data.cdk_preflight.deploy_account
+
+_pf_rssdir_placeholder contains "us-east-1" if not data.cdk_preflight.deploy_region
+
+_pf_rssdir_placeholder_apart(a, b) if {
+	some p in _pf_rssdir_placeholder
+	contains(a, p) != contains(b, p)
 }
 
 _pf_rssdir_comparable(a, b) if {
-	_pf_rssdir_ref(a)
-	_pf_rssdir_ref(b)
+	_pf_rssdir_lit(a)
+	_pf_rssdir_lit(b)
+	not _pf_rssdir_placeholder_apart(a, b)
+}
+
+# Two logical ids are two roles only when both are roles: an attribute of another
+# resource (the Value of an SSM parameter) can hold the ARN of the role in the list.
+_pf_rssdir_comparable(a, b) if {
+	a in resources_of_type("AWS::IAM::Role")
+	b in resources_of_type("AWS::IAM::Role")
 }
 
 # The raw IamRoles list; an absent list reads as empty, which the service rejects too
@@ -62,7 +83,7 @@ violation contains make_diag_full("pf-redshiftserverless-default-iam-role-in-iam
 	"https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateNamespace.html") if {
 	some name in resources_of_type("AWS::RedshiftServerless::Namespace")
 	d := resolve(name, "Properties.DefaultIamRoleArn")
-	_pf_rssdir_comparable(d, d)
+	_pf_rssdir_known(d)
 	not _pf_rssdir_odd[name]
 	not _pf_rssdir_role[[name, d]]
 	roles := [r | _pf_rssdir_role[[name, r]]]

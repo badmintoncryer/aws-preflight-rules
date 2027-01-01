@@ -21,7 +21,7 @@ violation contains make_diag_full("pf-networkfirewall-rulegroup-ipset-reference-
 	"Keep one reference per prefix list; several Suricata rules can use the same @name",
 	"https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html") if {
 	some [name, key, arn] in _pf_nfwrua
-	sharing := {k | some [nm, k, a] in _pf_nfwrua; nm == name; a == arn}
+	sharing := {k | some [nm, k, a] in _pf_nfwrua; nm == name; _pf_same_value(a, arn)}
 	count(sharing) > 1
 	key == max(sharing)
 	names := concat(", ", sort(sharing))

@@ -11,5 +11,5 @@ violation contains make_diag_full("pf-firehose-processor-deaggregation-delimiter
 	t == "RecordDeAggregation"
 	some v in _pf_fhlib_params(pr, "SubRecordType")
 	v == "DELIMITED"
-	not _pf_fhlib_has_param(pr, "Delimiter")
+	_pf_fhlib_lacks_param(pr, "Delimiter")
 }

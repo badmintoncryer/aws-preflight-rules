@@ -19,7 +19,7 @@ _pf_ssmas_expr(name) := s if {
 
 _pf_ssmas_apply(name) if resolve(name, "Properties.ApplyOnlyAtCronInterval") in {true, "true"}
 
-_pf_ssmas_kind(s) := "rate" if startswith(s, "rate(")
+_pf_ssmas_kind(s) := "rate" if regex.match("^[Rr]ate\\(", s)
 
 _pf_ssmas_kind(s) := "cron" if startswith(s, "cron(")
 
@@ -34,8 +34,9 @@ violation contains make_diag_full("pf-ssm-association-schedule", "ERROR", name,
 	not _pf_ssmas_kind(s)
 }
 
+# Rate(...), several spaces and leading zeros are all accepted; to_number takes no leading zeros.
 _pf_ssmas_rate(s) := [_pf_tonum(m[0][1]), m[0][2]] if {
-	m := regex.find_all_string_submatch_n("^rate\\(([0-9]+) (minute|minutes|hour|hours|day|days)\\)$", s, 1)
+	m := regex.find_all_string_submatch_n("^[Rr]ate\\(0*([0-9]+) +(minute|minutes|hour|hours|day|days)\\)$", s, 1)
 	count(m) == 1
 }
 

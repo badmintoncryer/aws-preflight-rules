@@ -23,6 +23,7 @@ violation contains make_diag_full("pf-bedrock-flow-connection-ports", "ERROR", n
 	so := c.Configuration.Data.SourceOutput
 	is_string(so)
 	src := _pf_fcp_node(name, c.Source)
+	_pf_bedrocklib_ports_readable(src, "Outputs")
 	not _pf_bedrocklib_node_outputs(src)[so]
 }
 
@@ -37,5 +38,6 @@ violation contains make_diag_full("pf-bedrock-flow-connection-ports", "ERROR", n
 	ti := c.Configuration.Data.TargetInput
 	is_string(ti)
 	tgt := _pf_fcp_node(name, c.Target)
+	_pf_bedrocklib_ports_readable(tgt, "Inputs")
 	not _pf_bedrocklib_node_inputs(tgt)[ti]
 }

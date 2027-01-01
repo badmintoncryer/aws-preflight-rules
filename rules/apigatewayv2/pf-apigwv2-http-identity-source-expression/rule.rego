@@ -3,8 +3,13 @@ package cdk_preflight
 import rego.v1
 
 # HTTP APIs take $-prefixed selection expressions; the WebSocket form
-# (route.request.header.X) is a different rule.
+# (route.request.header.X) is a different rule. ${...} is the same expression in
+# braces, and an empty entry is ignored.
 _pf_agvhise_ok(s) if regex.match(`^\$(request\.(header|querystring)\.[^ ]+|context\.[^ ]+|stageVariables\.[^ ]+)$`, s)
+
+_pf_agvhise_ok(s) if regex.match(`^\$\{(request\.(header|querystring)\.[^ }]+|context\.[^ }]+|stageVariables\.[^ }]+)\}$`, s)
+
+_pf_agvhise_ok(s) if s == ""
 
 violation contains make_diag_full("pf-apigwv2-http-identity-source-expression", "ERROR", name,
 	"Properties.IdentitySource",

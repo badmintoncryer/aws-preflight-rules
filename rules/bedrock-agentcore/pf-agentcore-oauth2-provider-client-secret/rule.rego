@@ -31,6 +31,15 @@ _pf_oacs_secret_method(name) if {
 
 _pf_oacs_external(name) if resolve(name, sprintf("%s.ClientSecretSource", [_pf_oacs_path])) == "EXTERNAL"
 
+# A source that is only known at deploy time may be EXTERNAL, and ClientSecretConfig is
+# then all it needs.
+_pf_oacs_maybe_external(name, _) if _pf_oacs_external(name)
+
+_pf_oacs_maybe_external(name, cfg) if {
+	_pf_unknown(name, sprintf("%s.ClientSecretSource", [_pf_oacs_path]))
+	_pf_oacs_has(cfg, "ClientSecretConfig")
+}
+
 violation contains make_diag_full("pf-agentcore-oauth2-provider-client-secret", "ERROR", name,
 	sprintf("%s.ClientSecret", [_pf_oacs_path]),
 	"ClientSecretSource is MANAGED (the default) but ClientSecret is missing; CreateOauth2CredentialProvider fails with \"clientSecret is required for CLIENT_SECRET_BASIC and CLIENT_SECRET_POST authentication methods\"",
@@ -39,7 +48,7 @@ violation contains make_diag_full("pf-agentcore-oauth2-provider-client-secret", 
 	some name in resources_of_type("AWS::BedrockAgentCore::OAuth2CredentialProvider")
 	cfg := _pf_oacs_cfg(name)
 	_pf_oacs_secret_method(name)
-	not _pf_oacs_external(name)
+	not _pf_oacs_maybe_external(name, cfg)
 	not _pf_oacs_has(cfg, "ClientSecret")
 }
 

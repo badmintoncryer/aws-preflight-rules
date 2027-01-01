@@ -16,4 +16,4 @@ violation contains make_diag_full("pf-ecs-attestation-policy-confidential-only",
 _pf_ecapc_mode(name) := m if {
 	m := resolve(name, "Properties.TrustedExecutionConfiguration.IsolationMode")
 	is_string(m)
-} else := "SHARED"
+} else := "SHARED" if not _pf_unknown(name, "Properties.TrustedExecutionConfiguration.IsolationMode")

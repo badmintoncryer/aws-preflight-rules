@@ -1,8 +1,8 @@
 id: pf-cognito-role-mappings-token-no-rules
 service: cognito
-resourceTypes: [AWS::Cognito::IdentityPoolRoleAttachment]
+resourceTypes: [AWS::Cognito::IdentityPoolRoleAttachment, AWS::Cognito::IdentityPool]
 severity: ERROR
-title: "A Token role mapping takes no RulesConfiguration"
+title: "A Token role mapping needs a user pool client on the identity pool"
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cognito-identitypoolroleattachment.html
 upstream: none
 benchRegion: us-east-1

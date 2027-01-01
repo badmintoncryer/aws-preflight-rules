@@ -9,7 +9,9 @@ violation contains make_diag_full("pf-batch-jd-device-permissions-value", "ERROR
 	"https://docs.aws.amazon.com/batch/latest/APIReference/API_Device.html") if {
 	some name in resources_of_type("AWS::Batch::JobDefinition")
 	some d in flatten_list(name, "Properties.ContainerProperties.LinuxParameters.Devices")
-	some p in object.get(d.value, "Permissions", [])
+	ps := object.get(d.value, "Permissions", [])
+	is_array(ps)
+	some p in ps
 	_pf_batch_lit(p)
 	not p in {"READ", "WRITE", "MKNOD"}
 }

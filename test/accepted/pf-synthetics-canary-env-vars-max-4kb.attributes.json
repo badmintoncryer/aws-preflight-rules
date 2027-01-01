@@ -1,0 +1,692 @@
+{
+  "Metadata": {
+    "accepted": "The deployed values (21 characters each) add up to less than 4096 bytes, which was created in us-east-1",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "canary",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:PutObject",
+                    "s3:GetObject",
+                    "s3:GetBucketLocation",
+                    "s3:ListAllMyBuckets"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:aws:s3:::cdkpf-fixtures-${AWS::AccountId}"
+                    },
+                    {
+                      "Fn::Sub": "arn:aws:s3:::cdkpf-fixtures-${AWS::AccountId}/*"
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListAllMyBuckets",
+                    "cloudwatch:PutMetricData",
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Canary": {
+      "Type": "AWS::Synthetics::Canary",
+      "Properties": {
+        "Name": "cdkpf-env4k-p",
+        "ArtifactS3Location": {
+          "Fn::Sub": "s3://cdkpf-fixtures-${AWS::AccountId}/canary-artifacts/cdkpf-env4k-p"
+        },
+        "ExecutionRoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "RuntimeVersion": "syn-nodejs-puppeteer-17.0",
+        "StartCanaryAfterCreation": false,
+        "ProvisionedResourceCleanup": "AUTOMATIC",
+        "Schedule": {
+          "Expression": "rate(60 minutes)"
+        },
+        "Code": {
+          "Handler": "index.handler",
+          "Script": "exports.handler = async () => {};"
+        },
+        "RunConfig": {
+          "EnvironmentVariables": {
+            "Q_0": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_1": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_2": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_3": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_4": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_5": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_6": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_7": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_8": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_9": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_10": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_11": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_12": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_13": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_14": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_15": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_16": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_17": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_18": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_19": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_20": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_21": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_22": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_23": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_24": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_25": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_26": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_27": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_28": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_29": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_30": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_31": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_32": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_33": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_34": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_35": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_36": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_37": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_38": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_39": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_40": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_41": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_42": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_43": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_44": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_45": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_46": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_47": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_48": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_49": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_50": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_51": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_52": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_53": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_54": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_55": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_56": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_57": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_58": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_59": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_60": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_61": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_62": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_63": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_64": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_65": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_66": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_67": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_68": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_69": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_70": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_71": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_72": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_73": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_74": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_75": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_76": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_77": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_78": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_79": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_80": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_81": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_82": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_83": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_84": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_85": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_86": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_87": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_88": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_89": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_90": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_91": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_92": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_93": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_94": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_95": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_96": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_97": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_98": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            },
+            "Q_99": {
+              "Fn::GetAtt": [
+                "Role",
+                "RoleId"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

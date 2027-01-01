@@ -1,0 +1,46 @@
+{
+  "Metadata": {
+    "accepted": "With \"enabled\" at deploy time, the request is that of the pass template of pf-backup-advanced-setting-backup-options-values, which CloudFormation created",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Zz": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "Vault": {
+      "Type": "AWS::Backup::BackupVault",
+      "Properties": {
+        "BackupVaultName": "cdkpf-advanced-setting-backup-options"
+      }
+    },
+    "Plan": {
+      "Type": "AWS::Backup::BackupPlan",
+      "Properties": {
+        "BackupPlan": {
+          "BackupPlanName": "cdkpf-plan-69",
+          "BackupPlanRule": [
+            {
+              "RuleName": "cdkpf-rule-69",
+              "TargetBackupVault": {
+                "Ref": "Vault"
+              },
+              "ScheduleExpression": "cron(0 0 1 1 ? 2035)"
+            }
+          ],
+          "AdvancedBackupSettings": [
+            {
+              "ResourceType": "EC2",
+              "BackupOptions": {
+                "WindowsVSS": {
+                  "Ref": "Zz"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -9,5 +9,5 @@ violation contains make_diag_full("pf-route53-keysigningkey-kms-key-policy-princ
 	"https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html") if {
 	some name in resources_of_type("AWS::Route53::KeySigningKey")
 	k := _pf_r53z_key_of(name)
-	not _pf_r53z_key_grants(k)
+	not _pf_kpol_may_allow(k, _pf_r53z_dnssec_principal)
 }

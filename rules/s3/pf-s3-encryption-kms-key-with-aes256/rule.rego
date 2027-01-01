@@ -16,6 +16,7 @@ violation contains make_diag_full("pf-s3-encryption-kms-key-with-aes256", "ERROR
 	d := object.get(c.value, "ServerSideEncryptionByDefault", {})
 	is_object(d)
 	alg := _pf_oval(d, "SSEAlgorithm")
+	is_string(alg)
 	not alg in {"aws:kms", "aws:kms:dsse"}
 	object.get(d, "KMSMasterKeyID", "__pf_absent") != "__pf_absent"
 }

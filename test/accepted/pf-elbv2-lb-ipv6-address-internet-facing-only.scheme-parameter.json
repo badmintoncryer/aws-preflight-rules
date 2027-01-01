@@ -1,0 +1,44 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "an internet-facing network load balancer takes one IPv6 address per subnet (API_SubnetMapping), and the parameter can be internet-facing",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "SubnetId": {
+      "Type": "AWS::EC2::Subnet::Id"
+    },
+    "Ipv6Address": {
+      "Type": "String"
+    },
+    "Scheme": {
+      "Type": "String",
+      "AllowedValues": [
+        "internet-facing",
+        "internal"
+      ]
+    }
+  },
+  "Resources": {
+    "LB": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "network",
+        "SubnetMappings": [
+          {
+            "SubnetId": {
+              "Ref": "SubnetId"
+            },
+            "IPv6Address": {
+              "Ref": "Ipv6Address"
+            }
+          }
+        ],
+        "Scheme": {
+          "Ref": "Scheme"
+        },
+        "IpAddressType": "dualstack"
+      }
+    }
+  }
+}

@@ -7,7 +7,9 @@ import rego.v1
 # supported for TCP health checks". HealthCheckProtocol defaults to TCP on TCP, TLS,
 # UDP and TCP_UDP target groups (measured: each of the four with a Matcher and no
 # HealthCheckProtocol was rejected with the same message). GENEVE has its own rule
-# (pf-elbv2-tg-matcher-range-geneve).
+# (pf-elbv2-tg-matcher-range-geneve). An alb target group is a TCP one too, but its
+# health checks are HTTP or HTTPS only, so its default is not TCP
+# (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html).
 
 _pf_elbtmtc_fix := "Remove Matcher, or set HealthCheckProtocol to HTTP or HTTPS (an NLB target group accepts HTTP health checks with a Matcher)"
 
@@ -18,6 +20,7 @@ _pf_elbtmtc_tcp_hc(name) if _pf_elb_str(name, "HealthCheckProtocol") == "TCP"
 _pf_elbtmtc_tcp_hc(name) if {
 	_pf_elb_absent(name, "HealthCheckProtocol")
 	_pf_elb_str(name, "Protocol") in {"TCP", "TLS", "UDP", "TCP_UDP"}
+	_pf_elb_tgtype(name) in {"instance", "ip"}
 }
 
 violation contains make_diag_full("pf-elbv2-tg-matcher-tcp-health-check", "ERROR", name,

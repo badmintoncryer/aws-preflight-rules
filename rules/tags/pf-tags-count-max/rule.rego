@@ -3,9 +3,11 @@ package cdk_preflight
 import rego.v1
 
 # The AWS-wide limit is 50 user tags per resource. Counted on the rendered
-# template, which is the only place the merged Tags.of() result exists.
+# template, which is the only place the merged Tags.of() result exists. The Tags of a
+# custom resource is an input of its own handler: nothing limits it.
 _pf_tagcount_bad contains [name, n] if {
 	some name in object.keys(input.resources)
+	not name in _pf_cfn_custom_resources
 	_pf_static_list(name, "Properties.Tags")
 	tags := flatten_list(name, "Properties.Tags")
 	n := count(tags)

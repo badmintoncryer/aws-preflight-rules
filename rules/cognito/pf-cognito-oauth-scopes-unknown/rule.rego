@@ -13,6 +13,27 @@ _pf_cgosu_custom(pool, v) if {
 	startswith(v, concat("", [id, "/"]))
 }
 
+# A resource server whose pool or Identifier is known only at deploy time may own any
+# scope of the form <identifier>/<scope>.
+_pf_cgosu_custom(pool, v) if {
+	contains(v, "/")
+	some rs in resources_of_type("AWS::Cognito::UserPoolResourceServer")
+	_pf_cgosu_fits(rs, "UserPoolId", pool)
+	_pf_coglib_g1(rs, "Identifier").__dynamic
+}
+
+_pf_cgosu_custom(pool, v) if {
+	some rs in resources_of_type("AWS::Cognito::UserPoolResourceServer")
+	_pf_coglib_g1(rs, "UserPoolId").__dynamic
+	id := resolve(rs, "Properties.Identifier")
+	is_string(id)
+	startswith(v, concat("", [id, "/"]))
+}
+
+_pf_cgosu_fits(rs, k, want) if resolve(rs, sprintf("Properties.%s", [k])) == want
+
+_pf_cgosu_fits(rs, k, _) if _pf_coglib_g1(rs, k).__dynamic
+
 violation contains make_diag_full("pf-cognito-oauth-scopes-unknown", "ERROR", name,
 	sprintf("Properties.AllowedOAuthScopes.%d", [s.index]),
 	sprintf("OAuth scope '%s' is neither a standard scope nor a scope of a resource server on this pool; the client create fails with \"Invalid scope requested: %s\"", [v, v]),

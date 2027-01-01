@@ -1,0 +1,263 @@
+{
+  "Metadata": {
+    "accepted": "CloudFormation passes the properties of a custom resource to its handler and tags nothing",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+          }
+        ]
+      }
+    },
+    "Fn": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Runtime": "python3.13",
+        "Handler": "index.handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "import cfnresponse\ndef handler(event, context):\n    print(event['ResourceProperties']['Tags'])\n    cfnresponse.send(event, context, cfnresponse.SUCCESS, {})\n"
+        }
+      }
+    },
+    "Lookup": {
+      "Type": "Custom::TagLookup",
+      "Properties": {
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "Fn",
+            "Arn"
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "key0",
+            "Value": "v"
+          },
+          {
+            "Key": "key1",
+            "Value": "v"
+          },
+          {
+            "Key": "key2",
+            "Value": "v"
+          },
+          {
+            "Key": "key3",
+            "Value": "v"
+          },
+          {
+            "Key": "key4",
+            "Value": "v"
+          },
+          {
+            "Key": "key5",
+            "Value": "v"
+          },
+          {
+            "Key": "key6",
+            "Value": "v"
+          },
+          {
+            "Key": "key7",
+            "Value": "v"
+          },
+          {
+            "Key": "key8",
+            "Value": "v"
+          },
+          {
+            "Key": "key9",
+            "Value": "v"
+          },
+          {
+            "Key": "key10",
+            "Value": "v"
+          },
+          {
+            "Key": "key11",
+            "Value": "v"
+          },
+          {
+            "Key": "key12",
+            "Value": "v"
+          },
+          {
+            "Key": "key13",
+            "Value": "v"
+          },
+          {
+            "Key": "key14",
+            "Value": "v"
+          },
+          {
+            "Key": "key15",
+            "Value": "v"
+          },
+          {
+            "Key": "key16",
+            "Value": "v"
+          },
+          {
+            "Key": "key17",
+            "Value": "v"
+          },
+          {
+            "Key": "key18",
+            "Value": "v"
+          },
+          {
+            "Key": "key19",
+            "Value": "v"
+          },
+          {
+            "Key": "key20",
+            "Value": "v"
+          },
+          {
+            "Key": "key21",
+            "Value": "v"
+          },
+          {
+            "Key": "key22",
+            "Value": "v"
+          },
+          {
+            "Key": "key23",
+            "Value": "v"
+          },
+          {
+            "Key": "key24",
+            "Value": "v"
+          },
+          {
+            "Key": "key25",
+            "Value": "v"
+          },
+          {
+            "Key": "key26",
+            "Value": "v"
+          },
+          {
+            "Key": "key27",
+            "Value": "v"
+          },
+          {
+            "Key": "key28",
+            "Value": "v"
+          },
+          {
+            "Key": "key29",
+            "Value": "v"
+          },
+          {
+            "Key": "key30",
+            "Value": "v"
+          },
+          {
+            "Key": "key31",
+            "Value": "v"
+          },
+          {
+            "Key": "key32",
+            "Value": "v"
+          },
+          {
+            "Key": "key33",
+            "Value": "v"
+          },
+          {
+            "Key": "key34",
+            "Value": "v"
+          },
+          {
+            "Key": "key35",
+            "Value": "v"
+          },
+          {
+            "Key": "key36",
+            "Value": "v"
+          },
+          {
+            "Key": "key37",
+            "Value": "v"
+          },
+          {
+            "Key": "key38",
+            "Value": "v"
+          },
+          {
+            "Key": "key39",
+            "Value": "v"
+          },
+          {
+            "Key": "key40",
+            "Value": "v"
+          },
+          {
+            "Key": "key41",
+            "Value": "v"
+          },
+          {
+            "Key": "key42",
+            "Value": "v"
+          },
+          {
+            "Key": "key43",
+            "Value": "v"
+          },
+          {
+            "Key": "key44",
+            "Value": "v"
+          },
+          {
+            "Key": "key45",
+            "Value": "v"
+          },
+          {
+            "Key": "key46",
+            "Value": "v"
+          },
+          {
+            "Key": "key47",
+            "Value": "v"
+          },
+          {
+            "Key": "key48",
+            "Value": "v"
+          },
+          {
+            "Key": "key49",
+            "Value": "v"
+          },
+          {
+            "Key": "key50",
+            "Value": "v"
+          }
+        ]
+      }
+    }
+  }
+}

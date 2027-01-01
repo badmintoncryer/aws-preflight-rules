@@ -31,7 +31,7 @@ violation contains make_diag_full("pf-aps-rp-policy-resource-workspace", "ERROR"
 	_pf_apsrw_fix, _pf_apsrw_url) if {
 	some name in resources_of_type("AWS::APS::ResourcePolicy")
 	some ws in resources_of_type("AWS::APS::Workspace")
-	_pf_aps_str(name, "Properties.WorkspaceArn") == ws
+	resolve(name, "Properties.WorkspaceArn") == ws
 	some s in _pf_aps_policy_statements(name)
 	some r in _pf_aps_policy_strings(s, "Resource")
 }

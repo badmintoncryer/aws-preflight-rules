@@ -17,4 +17,5 @@ violation contains make_diag_full("pf-elbv2-listener-udp-dualstack", "ERROR", na
 	_pf_oval(_pf_elb_props(lb), "IpAddressType") == "dualstack"
 	# with IPv6 source NAT prefixes on, a dualstack NLB takes UDP listeners
 	not object.get(_pf_elb_props(lb), "EnablePrefixForIpv6SourceNat", null) == "on"
+	not _pf_unknown(lb, "Properties.EnablePrefixForIpv6SourceNat")
 }

@@ -1,0 +1,35 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: the URI of a COGNITO_USER_POOLS authorizer is not checked",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Authorizer",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Name": "a",
+        "Type": "COGNITO_USER_POOLS",
+        "IdentitySource": "method.request.header.Auth",
+        "ProviderARNs": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/us-east-1_abc123"
+          }
+        ],
+        "AuthorizerUri": {
+          "Fn::Sub": "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:f"
+        }
+      }
+    }
+  }
+}

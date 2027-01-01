@@ -2,6 +2,11 @@ package cdk_preflight
 
 import rego.v1
 
+# "$default" and parameters after the media type ("; charset=utf-8") are accepted.
+_pf_apgmct_ok(ct) if ct == "$default"
+
+_pf_apgmct_ok(ct) if regex.match(`^[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+(\s*;.*)?$`, ct)
+
 violation contains make_diag_full("pf-apigw-model-content-type", "ERROR", name,
 	"Properties.ContentType",
 	sprintf("ContentType '%s' is not a media type; the model create fails with \"Invalid content type specified: %s\"", [ct, ct]),
@@ -11,5 +16,5 @@ violation contains make_diag_full("pf-apigw-model-content-type", "ERROR", name,
 	ct := resolve(name, "Properties.ContentType")
 	is_string(ct)
 	not input.resources[ct]
-	not regex.match(`^[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+$`, ct)
+	not _pf_apgmct_ok(ct)
 }

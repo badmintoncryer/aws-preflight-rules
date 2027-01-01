@@ -1,0 +1,37 @@
+{
+  "Metadata": {
+    "accepted": "the YAML content declares the parameter that the association passes, as in the pass template",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Doc": {
+      "Type": "AWS::SSM::Document",
+      "Properties": {
+        "Content": "schemaVersion: '2.2'\ndescription: d\nparameters:\n  msg:\n    type: String\n    default: hi\nmainSteps:\n- action: aws:runShellScript\n  name: run\n  inputs:\n    runCommand:\n    - echo {{ msg }}\n",
+        "DocumentType": "Command",
+        "DocumentFormat": "YAML"
+      }
+    },
+    "A": {
+      "Type": "AWS::SSM::Association",
+      "Properties": {
+        "Name": {
+          "Ref": "Doc"
+        },
+        "Targets": [
+          {
+            "Key": "tag:cdkpf",
+            "Values": [
+              "probe"
+            ]
+          }
+        ],
+        "Parameters": {
+          "msg": [
+            "hello"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ violation contains make_diag_full("pf-eks-podidentity-policy-requires-disable-se
 	"https://docs.aws.amazon.com/eks/latest/APIReference/API_CreatePodIdentityAssociation.html") if {
 	some name in resources_of_type("AWS::EKS::PodIdentityAssociation")
 	_pf_ekslib_has(name, "Policy")
-	not _pf_ekslib_get(name, "DisableSessionTags") == true
+	# CloudFormation turns the string "true" into the boolean.
+	not coerce_to_bool(_pf_ekslib_get(name, "DisableSessionTags")) == true
 	not _pf_unknown(name, "Properties.DisableSessionTags")
 }

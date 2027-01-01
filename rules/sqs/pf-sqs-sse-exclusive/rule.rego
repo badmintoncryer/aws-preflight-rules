@@ -14,5 +14,12 @@ violation contains make_diag_full("pf-sqs-sse-exclusive", "ERROR", name,
 	resolve(name, "Properties.SqsManagedSseEnabled") in {true, "true"}
 	props := input.resources[name].properties
 	is_object(props)
-	object.get(props, "KmsMasterKeyId", "__pf_absent") != "__pf_absent"
+	k := object.get(props, "KmsMasterKeyId", null)
+	k != null
+	not _pf_sqssse_maybe_empty(k)
 }
+
+# An empty key ID counts as no key, and a parameter can be empty.
+_pf_sqssse_maybe_empty(k) if k == ""
+
+_pf_sqssse_maybe_empty(k) if startswith(object.get(k, "__dynamic", "__pf_absent"), "parameter ")

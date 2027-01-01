@@ -10,5 +10,6 @@ violation contains make_diag_full("pf-cloudtrail-trail-aes-network-requires-even
 	some name in resources_of_type("AWS::CloudTrail::Trail")
 	some i, s in _pf_ctlib_aes(name)
 	_pf_ctlib_category_is(s, "NetworkActivity")
+	_pf_ctlib_fields_known(s)
 	count(_pf_ctlib_fields_named(s, "eventSource")) == 0
 }

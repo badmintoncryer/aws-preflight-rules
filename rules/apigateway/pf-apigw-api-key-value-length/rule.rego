@@ -2,6 +2,7 @@ package cdk_preflight
 
 import rego.v1
 
+# An empty Value is the same as none: API Gateway generates the key.
 violation contains make_diag_full("pf-apigw-api-key-value-length", "ERROR", name,
 	"Properties.Value",
 	sprintf("The API key value is %d characters; the key create fails with \"API Key value should be at least 20 characters\"", [count(v)]),
@@ -11,5 +12,6 @@ violation contains make_diag_full("pf-apigw-api-key-value-length", "ERROR", name
 	v := resolve(name, "Properties.Value")
 	is_string(v)
 	not input.resources[v]
+	v != ""
 	count(v) < 20
 }

@@ -1,0 +1,105 @@
+{
+  "Metadata": {
+    "accepted": "distinct prefix lists reached CREATE_COMPLETE (evidence of the rule); the ARNs are joined from two parameters",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::NetworkFirewall::RuleGroup",
+      "Properties": {
+        "RuleGroupName": {
+          "Fn::Join": [
+            "-",
+            [
+              "cdkpf280-refuniq-f",
+              {
+                "Fn::Select": [
+                  2,
+                  {
+                    "Fn::Split": [
+                      "/",
+                      {
+                        "Ref": "AWS::StackId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "Type": "STATEFUL",
+        "Capacity": 100,
+        "RuleGroup": {
+          "RulesSource": {
+            "RulesString": "pass tcp any any -> any any (msg:\"a\"; sid:1;)"
+          },
+          "ReferenceSets": {
+            "IPSetReferences": {
+              "ref0": {
+                "ReferenceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":ec2:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":prefix-list/",
+                      {
+                        "Ref": "PrefixListA"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "ref1": {
+                "ReferenceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":ec2:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":prefix-list/",
+                      {
+                        "Ref": "PrefixListB"
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "PrefixListA": {
+      "Type": "String",
+      "Description": "pl-..."
+    },
+    "PrefixListB": {
+      "Type": "String",
+      "Description": "pl-..."
+    }
+  }
+}

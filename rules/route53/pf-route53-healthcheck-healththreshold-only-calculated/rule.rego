@@ -10,6 +10,6 @@ violation contains make_diag_full("pf-route53-healthcheck-healththreshold-only-c
 	some name in resources_of_type("AWS::Route53::HealthCheck")
 	cfg := _pf_r53z_hcc(name)
 	_pf_r53z_has(cfg, "HealthThreshold")
-	t := _pf_r53z_str(cfg, "Type")
+	t := _pf_r53z_hctype(cfg)
 	t != "CALCULATED"
 }

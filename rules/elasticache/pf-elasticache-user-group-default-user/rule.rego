@@ -25,6 +25,19 @@ _pf_ecugd_has_default(name) if {
 	not uid in resources_of_type("AWS::ElastiCache::User")
 }
 
+# So could one that is only known at deploy time. resolve() gives such a member no
+# value, so it is looked up in the document. A UserName can be unknown too.
+_pf_ecugd_unread(name) if {
+	some it in flatten_list(name, "Properties.UserIds")
+	_pf_ll_marker(it.value)
+	not it.value.__ref
+}
+
+_pf_ecugd_unread(name) if {
+	some uid in _pf_ecugd_members(name)
+	_pf_unknown(uid, "Properties.UserName")
+}
+
 violation contains make_diag_full("pf-elasticache-user-group-default-user", "ERROR", name,
 	"Properties.UserIds",
 	"the Redis user group has no member named default; CreateUserGroup fails with \"Redis user group needs to contain a user with the user name default.\"",
@@ -32,6 +45,7 @@ violation contains make_diag_full("pf-elasticache-user-group-default-user", "ERR
 	some name in resources_of_type("AWS::ElastiCache::UserGroup")
 	lower(resolve(name, "Properties.Engine")) == "redis"
 	not _pf_ecugd_has_default(name)
+	not _pf_ecugd_unread(name)
 }
 
 violation contains make_diag_full("pf-elasticache-user-group-default-user", "ERROR", name,

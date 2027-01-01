@@ -1,0 +1,27 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: an empty Target is no target",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": {
+          "Ref": "AWS::StackName"
+        },
+        "ProtocolType": "HTTP"
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "RouteKey": "GET /a",
+        "Target": ""
+      }
+    }
+  }
+}

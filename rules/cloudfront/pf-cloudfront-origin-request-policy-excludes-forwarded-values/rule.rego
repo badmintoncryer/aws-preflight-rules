@@ -12,6 +12,8 @@ violation contains make_diag_full("pf-cloudfront-origin-request-policy-excludes-
 	some name in resources_of_type("AWS::CloudFront::Distribution")
 	some b in _pf_cflib_behaviors(name)
 	is_object(b.value)
-	object.get(b.value, "OriginRequestPolicyId", "__pf_absent") != "__pf_absent"
-	object.get(b.value, "ForwardedValues", "__pf_absent") != "__pf_absent"
+
+	# An empty OriginRequestPolicyId attaches no policy, and deploys beside ForwardedValues.
+	_pf_cflib_nonempty(_pf_oval(b.value, "OriginRequestPolicyId"))
+	_pf_doc_set(b.value, "ForwardedValues")
 }

@@ -1,0 +1,30 @@
+{
+  "Metadata": {
+    "accepted": "Deployed in us-east-1 on 2026-12-31: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "X": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "ComparisonOperator": "GreaterThanThreshold",
+        "EvaluationPeriods": 1,
+        "MetricName": "EsvCw",
+        "Namespace": "EsvProbe",
+        "Statistic": "Average",
+        "Period": 60,
+        "Threshold": 1,
+        "Dimensions": [
+          {
+            "Name": "d",
+            "Value": "a"
+          },
+          {
+            "Name": "d",
+            "Value": "a"
+          }
+        ]
+      }
+    }
+  }
+}

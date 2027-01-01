@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: a media type with a charset parameter",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Model",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Name": "m1",
+        "ContentType": "application/json; charset=utf-8",
+        "Schema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

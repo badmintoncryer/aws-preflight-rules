@@ -9,5 +9,5 @@ violation contains make_diag_full("pf-firehose-processor-lambda-arn", "ERROR", n
 	"https://docs.aws.amazon.com/firehose/latest/APIReference/API_Processor.html") if {
 	some [name, path, i, t, pr] in _pf_fhlib_procs
 	t == "Lambda"
-	not _pf_fhlib_has_param(pr, "LambdaArn")
+	_pf_fhlib_lacks_param(pr, "LambdaArn")
 }

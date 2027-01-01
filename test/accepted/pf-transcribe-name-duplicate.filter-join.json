@@ -1,0 +1,56 @@
+{
+  "Metadata": {
+    "accepted": "Names from two parameters are two names, which the service creates like the vocabularies of the pass template",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "TeamA": {
+      "Type": "String"
+    },
+    "TeamB": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "A": {
+      "Type": "AWS::Transcribe::VocabularyFilter",
+      "Properties": {
+        "VocabularyFilterName": {
+          "Fn::Join": [
+            "-",
+            [
+              {
+                "Ref": "TeamA"
+              },
+              "filter"
+            ]
+          ]
+        },
+        "LanguageCode": "en-US",
+        "Words": [
+          "alpha"
+        ]
+      }
+    },
+    "B": {
+      "Type": "AWS::Transcribe::VocabularyFilter",
+      "Properties": {
+        "VocabularyFilterName": {
+          "Fn::Join": [
+            "-",
+            [
+              {
+                "Ref": "TeamB"
+              },
+              "filter"
+            ]
+          ]
+        },
+        "LanguageCode": "en-US",
+        "Words": [
+          "alpha"
+        ]
+      }
+    }
+  }
+}

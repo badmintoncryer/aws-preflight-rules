@@ -1,0 +1,52 @@
+{
+  "Metadata": {
+    "accepted": "The two indexes select different parent ids, and a path part is unique per parent only",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "UsersItems": {
+      "Type": "AWS::ApiGateway::Resource",
+      "Properties": {
+        "RestApiId": {
+          "Fn::ImportValue": "shared-api-id"
+        },
+        "ParentId": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::Split": [
+                ",",
+                {
+                  "Fn::ImportValue": "shared-api-parent-ids"
+                }
+              ]
+            }
+          ]
+        },
+        "PathPart": "items"
+      }
+    },
+    "OrdersItems": {
+      "Type": "AWS::ApiGateway::Resource",
+      "Properties": {
+        "RestApiId": {
+          "Fn::ImportValue": "shared-api-id"
+        },
+        "ParentId": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::Split": [
+                ",",
+                {
+                  "Fn::ImportValue": "shared-api-parent-ids"
+                }
+              ]
+            }
+          ]
+        },
+        "PathPart": "items"
+      }
+    }
+  }
+}

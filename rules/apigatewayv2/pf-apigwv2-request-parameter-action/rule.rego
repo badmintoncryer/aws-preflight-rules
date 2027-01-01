@@ -21,7 +21,11 @@ _pf_agvqpa_ws(name) if {
 
 _pf_agvqpa_ok(k) if startswith(k, "integration.request.")
 
-_pf_agvqpa_ok(k) if regex.match(`^(append|overwrite|remove):(header|querystring|path)\.[^ ]+$`, k)
+# The action and the location are not case-sensitive. The path is one value, so its
+# key carries no name.
+_pf_agvqpa_ok(k) if regex.match(`(?i)^(append|overwrite|remove):(header|querystring|path)\.[^ ]+$`, k)
+
+_pf_agvqpa_ok(k) if regex.match(`(?i)^overwrite:path$`, k)
 
 violation contains make_diag_full("pf-apigwv2-request-parameter-action", "ERROR", name,
 	"Properties.RequestParameters",

@@ -9,7 +9,9 @@ violation contains make_diag_full("pf-route53-healthcheck-regions-enum", "ERROR"
 	"https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html") if {
 	some name in resources_of_type("AWS::Route53::HealthCheck")
 	cfg := _pf_r53z_hcc(name)
-	some v in object.get(cfg, "Regions", [])
+	regions := object.get(cfg, "Regions", [])
+	is_array(regions)
+	some v in regions
 	is_string(v)
 	not v in _pf_r53z_checker_regions
 }

@@ -4,12 +4,6 @@ import rego.v1
 
 _pf_asgprd_url := "https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html"
 
-_pf_asgprd_returning(qs) := count([1 |
-	some q in qs
-	is_object(q)
-	_pf_oval(q, "ReturnData") == true
-])
-
 violation contains make_diag_full("pf-asg-predictive-mq-exactly-one-returndata", "ERROR", name,
 	sprintf("Properties.PredictiveScalingConfiguration.MetricSpecifications.%d.%s.MetricDataQueries", [i, k]),
 	sprintf("%d of the metric data queries return data (ReturnData defaults to true); each customized metric must resolve to one time series and the policy create fails with \"Any expressions used must create exactly one time series\"", [n]),
@@ -22,6 +16,5 @@ violation contains make_diag_full("pf-asg-predictive-mq-exactly-one-returndata",
 	is_object(spec)
 	qs := object.get(spec, "MetricDataQueries", null)
 	is_array(qs)
-	n := _pf_asgprd_returning(qs)
-	n != 1
+	n := _pf_aslib_returndata_not_one(qs)
 }

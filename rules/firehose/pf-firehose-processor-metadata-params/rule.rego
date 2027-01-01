@@ -5,24 +5,25 @@ import rego.v1
 _pf_fhmp_bad contains [name, path, i, "JsonParsingEngine"] if {
 	some [name, path, i, t, pr] in _pf_fhlib_procs
 	t == "MetadataExtraction"
-	not _pf_fhmp_jq(pr)
+	_pf_fhmp_no_jq(pr)
 }
 
 _pf_fhmp_bad contains [name, path, i, "MetadataExtractionQuery"] if {
 	some [name, path, i, t, pr] in _pf_fhlib_procs
 	t == "MetadataExtraction"
-	not _pf_fhlib_has_param(pr, "MetadataExtractionQuery")
+	_pf_fhlib_lacks_param(pr, "MetadataExtractionQuery")
 }
 
-_pf_fhmp_jq(pr) if {
-	some v in _pf_fhlib_params(pr, "JsonParsingEngine")
-	v == "JQ-1.6"
-}
+_pf_fhmp_no_jq(pr) if _pf_fhlib_lacks_param(pr, "JsonParsingEngine")
 
 # An intrinsic parameter value is unknowable, so stay quiet.
-_pf_fhmp_jq(pr) if {
-	some v in _pf_fhlib_params(pr, "JsonParsingEngine")
-	not is_string(v)
+_pf_fhmp_no_jq(pr) if {
+	vs := _pf_fhlib_params(pr, "JsonParsingEngine")
+	count(vs) > 0
+	every v in vs {
+		is_string(v)
+		v != "JQ-1.6"
+	}
 }
 
 violation contains make_diag_full("pf-firehose-processor-metadata-params", "ERROR", name,

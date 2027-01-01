@@ -10,6 +10,16 @@ violation contains make_diag_full("pf-codebuild-file-system-locations-need-privi
 	some name in resources_of_type("AWS::CodeBuild::Project")
 	_pf_unconditional_list(name, "Properties.FileSystemLocations")
 	count(flatten_list(name, "Properties.FileSystemLocations")) > 0
-	e := _pf_codebuildlib_env(name)
-	not _pf_codebuildlib_true(object.get(e, "PrivilegedMode", null))
+	_pf_codebuildlib_env(name)
+
+	# resolve() reads the default of a parameter; a parameter without one, or with
+	# AllowedValues that hold true, may be true.
+	not _pf_codebuildlib_true(resolve(name, "Properties.Environment.PrivilegedMode"))
+	not _pf_unknown(name, "Properties.Environment.PrivilegedMode")
+	not _pf_cbfslpm_allows_true(name)
+}
+
+_pf_cbfslpm_allows_true(name) if {
+	some v in _pf_ll_raw(name, "Properties.Environment.PrivilegedMode").__enum
+	_pf_codebuildlib_true(v)
 }

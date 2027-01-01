@@ -1,0 +1,44 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: a cache key may name a parameter of Integration.RequestParameters",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X": {
+      "Type": "AWS::ApiGateway::Method",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "ResourceId": {
+          "Fn::GetAtt": [
+            "Api",
+            "RootResourceId"
+          ]
+        },
+        "HttpMethod": "GET",
+        "AuthorizationType": "AWS_IAM",
+        "Integration": {
+          "Type": "MOCK",
+          "RequestTemplates": {
+            "application/json": "{\"statusCode\": 200}"
+          },
+          "CacheKeyParameters": [
+            "integration.request.header.a"
+          ],
+          "RequestParameters": {
+            "integration.request.header.a": "'x'"
+          }
+        }
+      }
+    }
+  }
+}

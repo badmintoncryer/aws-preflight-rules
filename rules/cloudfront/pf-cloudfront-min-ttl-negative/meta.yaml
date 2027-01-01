@@ -2,7 +2,7 @@ id: pf-cloudfront-min-ttl-negative
 service: cloudfront
 resourceTypes: [AWS::CloudFront::Distribution]
 severity: ERROR
-title: 'Cache behavior MinTTL must not be negative'
+title: 'MinTTL of a cache behavior without a cache policy must not be negative'
 constraintSource: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html
 upstream: none
 repro:

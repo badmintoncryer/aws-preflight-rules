@@ -1,0 +1,28 @@
+{
+  "Metadata": {
+    "accepted": "reached CREATE_COMPLETE in us-east-1 on 2026-12-31",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "X": {
+      "Type": "AWS::SSM::Association",
+      "Properties": {
+        "Name": "AWS-RunShellScript",
+        "Parameters": {
+          "commands": [
+            "echo hi"
+          ]
+        },
+        "ScheduleExpression": "Rate(30 minutes)",
+        "Targets": [
+          {
+            "Key": "tag:pfesv",
+            "Values": [
+              "none"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

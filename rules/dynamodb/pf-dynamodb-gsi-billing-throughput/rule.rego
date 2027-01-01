@@ -24,7 +24,9 @@ violation contains make_diag_full("pf-dynamodb-gsi-billing-throughput", "ERROR",
 	some name in resources_of_type("AWS::DynamoDB::Table")
 	resolve(name, "Properties.BillingMode") == "PAY_PER_REQUEST"
 	some g in flatten_list(name, "Properties.GlobalSecondaryIndexes")
-	is_object(object.get(g.value, "ProvisionedThroughput", null))
+	pt := object.get(g.value, "ProvisionedThroughput", null)
+	is_object(pt)
+	not _pf_ddbgbt_maybe_zero(pt)
 	iname := object.get(g.value, "IndexName", "<unnamed>")
 }
 
@@ -39,3 +41,14 @@ violation contains make_diag_full("pf-dynamodb-gsi-billing-throughput", "ERROR",
 	not is_object(object.get(g.value, "ProvisionedThroughput", null))
 	iname := object.get(g.value, "IndexName", "<unnamed>")
 }
+
+# 0 read and 0 write units deploy on an on-demand table as if ProvisionedThroughput were not set.
+# A unit known only at deploy time may be 0.
+_pf_ddbgbt_maybe_zero(pt) if {
+	_pf_ddbgbt_zero_or_unknown(pt, "ReadCapacityUnits")
+	_pf_ddbgbt_zero_or_unknown(pt, "WriteCapacityUnits")
+}
+
+_pf_ddbgbt_zero_or_unknown(pt, k) if _pf_onum(pt, k) == 0
+
+_pf_ddbgbt_zero_or_unknown(pt, k) if _pf_ll_marker(_pf_oval(pt, k))

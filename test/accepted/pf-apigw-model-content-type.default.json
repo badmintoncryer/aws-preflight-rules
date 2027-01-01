@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "Created by CloudFormation in us-east-1: the $default content type",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Model",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Name": "m1",
+        "ContentType": "$default",
+        "Schema": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

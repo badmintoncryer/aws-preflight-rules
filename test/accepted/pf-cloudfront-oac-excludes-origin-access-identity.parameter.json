@@ -1,0 +1,40 @@
+{
+  "Metadata": {
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-cloudfront-oac-excludes-origin-access-identity, and the evidence of that rule records only the rejection",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::CloudFront::Distribution",
+      "Properties": {
+        "DistributionConfig": {
+          "Enabled": false,
+          "Origins": [
+            {
+              "Id": "o1",
+              "DomainName": "b.s3.us-east-1.amazonaws.com",
+              "S3OriginConfig": {
+                "OriginAccessIdentity": {
+                  "Ref": "PfP"
+                }
+              },
+              "OriginAccessControlId": "E1EXAMPLE"
+            }
+          ],
+          "DefaultCacheBehavior": {
+            "TargetOriginId": "o1",
+            "ViewerProtocolPolicy": "allow-all",
+            "ForwardedValues": {
+              "QueryString": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "Parameters": {
+    "PfP": {
+      "Type": "String"
+    }
+  }
+}

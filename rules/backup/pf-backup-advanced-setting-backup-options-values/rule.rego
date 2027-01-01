@@ -13,5 +13,6 @@ violation contains make_diag_full("pf-backup-advanced-setting-backup-options-val
 	is_object(bo)
 	some k, v in bo
 	k == "WindowsVSS"
+	_pf_is_lit(v)
 	not v in ["enabled", "disabled"]
 }

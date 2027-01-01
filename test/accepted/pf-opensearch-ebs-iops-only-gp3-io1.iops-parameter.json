@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "accepted": "the example in the AWS::OpenSearchService::Domain documentation sets Iops 0 on gp2, and the parameter can be 0",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "EbsIops": {
+      "Type": "Number",
+      "Description": "0 for gp2"
+    }
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::OpenSearchService::Domain",
+      "Properties": {
+        "DomainName": "pfos-cand",
+        "EngineVersion": "OpenSearch_2.19",
+        "ClusterConfig": {
+          "InstanceType": "t3.small.search",
+          "InstanceCount": 1
+        },
+        "EBSOptions": {
+          "EBSEnabled": true,
+          "VolumeType": "gp2",
+          "VolumeSize": 10,
+          "Iops": {
+            "Ref": "EbsIops"
+          }
+        }
+      }
+    }
+  }
+}

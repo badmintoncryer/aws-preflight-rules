@@ -10,7 +10,11 @@ violation contains make_diag_full("pf-ecs-proxy-configuration-missing-required-p
 	some name in resources_of_type("AWS::ECS::TaskDefinition")
 	pc := _pf_ecs_get(name, "ProxyConfiguration")
 	_pf_oval(pc, "Type") == "APPMESH"
-	given := {n | some p in object.get(pc, "ProxyConfigurationProperties", []); n := object.get(p, "Name", null)}
+	props := object.get(pc, "ProxyConfigurationProperties", [])
+	is_array(props)
+	# An entry whose name is only known at deploy time may be the missing one.
+	every p in props { not _pf_ecs_unread(p, "Name") }
+	given := {n | some p in props; n := object.get(p, "Name", null)}
 	some req in {"ProxyIngressPort", "ProxyEgressPort", "AppPorts", "EgressIgnoredIPs"}
 	not req in given
 }

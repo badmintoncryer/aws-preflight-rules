@@ -4,6 +4,7 @@ import rego.v1
 
 _pf_asgihn_url := "https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html"
 
+# The same entry written twice is one hook; the name clashes only when the entries differ.
 violation contains make_diag_full("pf-asg-lifecyclehook-name-duplicate-rejected", "ERROR", name,
 	sprintf("Properties.LifecycleHookSpecificationList.%d.LifecycleHookName", [j]),
 	sprintf("two inline lifecycle hooks are both named '%s'; the group create fails with \"Multiple lifecycle hooks found for name '%s'\"", [v, v]),
@@ -18,4 +19,5 @@ violation contains make_diag_full("pf-asg-lifecyclehook-name-duplicate-rejected"
 	v := object.get(a, "LifecycleHookName", null)
 	_pf_aslib_lit(v)
 	object.get(b, "LifecycleHookName", null) == v
+	a != b
 }

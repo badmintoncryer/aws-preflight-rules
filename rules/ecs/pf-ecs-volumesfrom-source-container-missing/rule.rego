@@ -15,4 +15,5 @@ violation contains make_diag_full("pf-ecs-volumesfrom-source-container-missing",
 	sc := object.get(v, "SourceContainer", null)
 	_pf_ecs_lit(sc)
 	not sc in _pf_ecs_names(name)
+	not _pf_ecs_names_unknown(name)
 }

@@ -10,6 +10,13 @@ _pf_fndatasourceexists_has(api, dsn) if {
 	resolve(d, "Properties.Name") == dsn
 }
 
+# A data source whose name is only known at deploy time may be the one.
+_pf_fndatasourceexists_has(api, _) if {
+	some d in resources_of_type("AWS::AppSync::DataSource")
+	resolve(d, "Properties.ApiId") == api
+	_pf_unknown(d, "Properties.Name")
+}
+
 violation contains make_diag_full("pf-appsync-fn-data-source-exists", "ERROR", name,
 	"Properties.DataSourceName",
 	sprintf("data source '%s' is never created on API '%s' in this template; the function create fails because the data source does not exist", [dsn, api]),

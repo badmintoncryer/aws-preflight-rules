@@ -16,9 +16,19 @@ _pf_cwmqr_returns(q) if object.get(q, "ReturnData", _pf_default("pf-cloudwatch-m
 
 _pf_cwmqr_anomaly(name) if is_string(resolve(name, "Properties.ThresholdMetricId"))
 
+# A ThresholdMetricId that is a reference makes an anomaly alarm whatever id it holds.
+_pf_cwmqr_anomaly(name) if {
+	v := _pf_ll_raw(name, "Properties.ThresholdMetricId")
+	_pf_ll_marker(v)
+	not _pf_ll_conditional(v)
+}
+
 _pf_cwmqr_expected(name) := 2 if _pf_cwmqr_anomaly(name)
 
-_pf_cwmqr_expected(name) := 1 if not _pf_cwmqr_anomaly(name)
+_pf_cwmqr_expected(name) := 1 if {
+	not _pf_cwmqr_anomaly(name)
+	not _pf_unknown(name, "Properties.ThresholdMetricId")
+}
 
 _pf_cwmqr_wording := {
 	1: "Exactly one element of the metrics list should return data.",

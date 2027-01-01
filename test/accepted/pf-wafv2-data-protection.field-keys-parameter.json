@@ -1,0 +1,42 @@
+{
+  "Metadata": {
+    "accepted": "two SINGLE_HEADER entries with FieldKeys reached CREATE_COMPLETE (evidence of the rule); here a list parameter gives the keys",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Hdrs": {
+      "Type": "CommaDelimitedList"
+    }
+  },
+  "Resources": {
+    "W": {
+      "Type": "AWS::WAFv2::WebACL",
+      "Properties": {
+        "Name": "w1",
+        "Scope": "REGIONAL",
+        "DefaultAction": {
+          "Allow": {}
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": false,
+          "CloudWatchMetricsEnabled": false,
+          "MetricName": "w"
+        },
+        "Rules": [],
+        "DataProtectionConfig": {
+          "DataProtections": [
+            {
+              "Action": "HASH",
+              "Field": {
+                "FieldType": "SINGLE_HEADER",
+                "FieldKeys": {
+                  "Ref": "Hdrs"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

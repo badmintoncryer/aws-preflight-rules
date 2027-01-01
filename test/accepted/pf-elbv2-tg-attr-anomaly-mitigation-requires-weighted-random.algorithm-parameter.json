@@ -1,0 +1,66 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "the snapshot of integ.alb.weighte-random-algorithm in aws-cdk deployed; with A weighted_random these are the same attributes",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "LB": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "application",
+        "Subnets": [
+          "subnet-2e0a500f",
+          "subnet-ab11fde7"
+        ],
+        "SecurityGroups": [
+          "sg-7d699f61"
+        ]
+      }
+    },
+    "TG": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "Protocol": "HTTP",
+        "Port": 80,
+        "VpcId": "vpc-4331593e",
+        "TargetType": "instance",
+        "TargetGroupAttributes": [
+          {
+            "Key": "load_balancing.algorithm.type",
+            "Value": {
+              "Ref": "A"
+            }
+          },
+          {
+            "Key": "load_balancing.algorithm.anomaly_mitigation",
+            "Value": "on"
+          }
+        ]
+      }
+    },
+    "Listener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": {
+          "Ref": "LB"
+        },
+        "DefaultActions": [
+          {
+            "Type": "forward",
+            "TargetGroupArn": {
+              "Ref": "TG"
+            }
+          }
+        ],
+        "Port": 80,
+        "Protocol": "HTTP"
+      }
+    }
+  },
+  "Parameters": {
+    "A": {
+      "Type": "String"
+    }
+  }
+}

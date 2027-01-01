@@ -13,4 +13,5 @@ violation contains make_diag_full("pf-ecs-svc-ebs-name-not-in-taskdef", "ERROR",
 	_pf_ecs_lit(vn)
 	td := _pf_ecs_reftd(name, "Properties.TaskDefinition")
 	not vn in _pf_ecs_volnames(td)
+	not _pf_ecs_volnames_unknown(td)
 }

@@ -1,0 +1,60 @@
+{
+  "Metadata": {
+    "accepted": "Same request as the pass template (created in us-east-1): the value of the SSM parameter is the ARN of the role",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "redshift.amazonaws.com",
+                  "redshift-serverless.amazonaws.com"
+                ]
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "RoleArnParam": {
+      "Type": "AWS::SSM::Parameter",
+      "Properties": {
+        "Type": "String",
+        "Value": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        }
+      }
+    },
+    "NS": {
+      "Type": "AWS::RedshiftServerless::Namespace",
+      "Properties": {
+        "NamespaceName": "cdkpf-ns",
+        "DefaultIamRoleArn": {
+          "Fn::GetAtt": [
+            "RoleArnParam",
+            "Value"
+          ]
+        },
+        "IamRoles": [
+          {
+            "Fn::GetAtt": [
+              "Role",
+              "Arn"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

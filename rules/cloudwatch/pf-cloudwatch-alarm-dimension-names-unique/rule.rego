@@ -5,16 +5,18 @@ import rego.v1
 # Two dimensions of one metric may not share a name: PutMetricAlarm rejects the
 # alarm with "Dimension names must be unique (duplicate: <name>)", for the
 # alarm's own Dimensions and for a MetricStat's Metric.Dimensions alike.
-# Only literal names in a list without Fn::If elements are compared.
+# Only literal names in a list without Fn::If elements are compared. The same name
+# with the same value twice deploys, so the values have to be known and different.
 _pf_cwdimuniq_dups(name, path) := {n |
 	_pf_countable_list(name, path)
 	some it in flatten_list(name, path)
 	n := _pf_lit(name, sprintf("%s.%d.Name", [path, it.index]))
 	is_string(n)
-	count([1 |
+	count({v |
 		some jt in flatten_list(name, path)
 		_pf_lit(name, sprintf("%s.%d.Name", [path, jt.index])) == n
-	]) > 1
+		v := sprintf("%v", [resolve(name, sprintf("%s.%d.Value", [path, jt.index]))])
+	}) > 1
 }
 
 _pf_cwdimuniq_fix := "Give each dimension of the metric a different Name"

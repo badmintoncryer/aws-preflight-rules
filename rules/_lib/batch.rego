@@ -42,9 +42,11 @@ _pf_batch_has(name, k) if {
 # to EC2 when PlatformCapabilities is absent.
 # Undefined when the list is a Ref or sits behind an Fn::If: flatten_list returned
 # nothing for the Ref (read as "absent, so EC2") and both branches for the Fn::If
-# (read as EC2 and Fargate at once).
+# (read as EC2 and Fargate at once). An element that is only known at deploy time
+# leaves it undefined too: skipping it read as "no capability, so EC2".
 _pf_batch_caps(name) := caps if {
 	_pf_countable_list(name, "Properties.PlatformCapabilities")
+	not _pf_list_unknown(name, "Properties.PlatformCapabilities")
 	caps := {c |
 		some pc in flatten_list(name, "Properties.PlatformCapabilities")
 		c := pc.value
@@ -442,8 +444,11 @@ _pf_batch_lt_overrides(name) := os if {
 	os := flatten_list(name, "Properties.ComputeResources.LaunchTemplate.Overrides")
 }
 
+# Undefined when the list is an intrinsic: iterating its marker yields the marker's text.
 _pf_batch_targets(o) := ts if {
-	ts := [t | some t in object.get(o, "TargetInstanceTypes", []); _pf_batch_lit(t)]
+	l := object.get(o, "TargetInstanceTypes", [])
+	is_array(l)
+	ts := [t | some t in l; _pf_batch_lit(t)]
 }
 
 _pf_batch_ec2cfgs(name) := cs if {

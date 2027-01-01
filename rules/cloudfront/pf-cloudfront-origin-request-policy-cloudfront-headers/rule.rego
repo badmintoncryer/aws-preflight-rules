@@ -14,7 +14,11 @@ violation contains make_diag_full("pf-cloudfront-origin-request-policy-cloudfron
 	hc := object.get(cfgv, "HeadersConfig", null)
 	is_object(hc)
 	object.get(hc, "HeaderBehavior", null) == "allViewerAndWhitelistCloudFront"
-	some h in object.get(hc, "Headers", [])
+	hs := object.get(hc, "Headers", [])
+
+	# A list known only at deploy time (Fn::Split of a parameter) is a marker object here.
+	is_array(hs)
+	some h in hs
 	is_string(h)
 	not startswith(lower(h), "cloudfront-")
 }

@@ -1,0 +1,48 @@
+{
+  "Metadata": {
+    "accepted": "With READ,WRITE,MKNOD values at deploy time, the request is that of the pass template of pf-batch-jd-device-host-path-required, which CloudFormation created",
+    "region": "us-east-1"
+  },
+  "Parameters": {
+    "Zz": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "Main": {
+      "Type": "AWS::Batch::JobDefinition",
+      "Properties": {
+        "Type": "container",
+        "ContainerProperties": {
+          "Image": "public.ecr.aws/amazonlinux/amazonlinux:latest",
+          "ResourceRequirements": [
+            {
+              "Type": "VCPU",
+              "Value": "1"
+            },
+            {
+              "Type": "MEMORY",
+              "Value": "2048"
+            }
+          ],
+          "LinuxParameters": {
+            "Devices": [
+              {
+                "HostPath": "/dev/null",
+                "ContainerPath": "/dev/cdkpf",
+                "Permissions": {
+                  "Fn::Split": [
+                    ",",
+                    {
+                      "Ref": "Zz"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

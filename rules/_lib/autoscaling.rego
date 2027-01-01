@@ -180,6 +180,33 @@ _pf_aslib_pmetrics(name) := _pf_aslib_arr(name, ["PredictiveScalingConfiguration
 
 _pf_aslib_pcustom := ["CustomizedLoadMetricSpecification", "CustomizedScalingMetricSpecification", "CustomizedCapacityMetricSpecification"]
 
+# How many metric data queries return data, when that is certainly not one. Two or more
+# explicit true are enough; without one, every query has to be readable, and a query that
+# leaves ReturnData out returns data (the documented default).
+_pf_aslib_returndata_not_one(qs) := n if {
+	n := count([1 | some q in qs; _pf_aslib_returndata(q) == true])
+	n > 1
+}
+
+_pf_aslib_returndata_not_one(qs) := n if {
+	every q in qs { _pf_aslib_returndata_not_true(q) }
+	n := count([1 | some q in qs; _pf_aslib_returndata_omitted(q)])
+	n != 1
+}
+
+# true / false, also as a string. Undefined when omitted or only known at deploy time.
+_pf_aslib_returndata(q) := coerce_to_bool(_pf_oval(q, "ReturnData"))
+
+_pf_aslib_returndata_omitted(q) if {
+	is_object(q)
+	not _pf_ll_marker(q)
+	object.get(q, "ReturnData", "__pf_absent") == "__pf_absent"
+}
+
+_pf_aslib_returndata_not_true(q) if _pf_aslib_returndata_omitted(q)
+
+_pf_aslib_returndata_not_true(q) if _pf_aslib_returndata(q) == false
+
 _pf_aslib_hooks(name) := _pf_aslib_arr(name, ["LifecycleHookSpecificationList"])
 
 _pf_aslib_tags(name) := _pf_aslib_arr(name, ["Tags"])

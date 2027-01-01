@@ -9,7 +9,7 @@ _pf_s3sla_url := "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_
 _pf_s3sla_account(name, m) if {
 	al := resolve(name, sprintf("Properties.StorageLensConfiguration.AccountLevel.%v", [m]))
 	is_object(al)
-	_pf_oval(al, "IsEnabled") == true
+	coerce_to_bool(_pf_oval(al, "IsEnabled")) == true
 }
 
 violation contains make_diag_full("pf-s3-storagelens-bucket-level-needs-account-level", "ERROR", name,
@@ -27,5 +27,8 @@ violation contains make_diag_full("pf-s3-storagelens-bucket-level-needs-account-
 
 # The account-level flag known only at deploy time (a parameter without a default) may be true.
 _pf_s3sla_unknown(name, m) if _pf_unknown(name, sprintf("Properties.StorageLensConfiguration.AccountLevel.%v.IsEnabled", [m]))
+
+# With AllowedValues, resolve() gives the first of them, so the marker is what tells.
+_pf_s3sla_unknown(name, m) if _pf_ll_marker(_pf_ll_raw(name, sprintf("Properties.StorageLensConfiguration.AccountLevel.%v.IsEnabled", [m])))
 
 _pf_s3sla_unknown(name, m) if _pf_unknown(name, sprintf("Properties.StorageLensConfiguration.AccountLevel.%v", [m]))

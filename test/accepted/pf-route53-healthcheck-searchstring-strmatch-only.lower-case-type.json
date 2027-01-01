@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "accepted": "the pattern that Route 53 names in its answer takes the type in any case (evidence of pf-route53-healthcheck-type-enum)",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "HC": {
+      "Type": "AWS::Route53::HealthCheck",
+      "Properties": {
+        "HealthCheckConfig": {
+          "Type": "http_str_match",
+          "FullyQualifiedDomainName": "example.com",
+          "Port": 80,
+          "RequestInterval": 30,
+          "FailureThreshold": 3,
+          "SearchString": "OK"
+        }
+      }
+    }
+  }
+}

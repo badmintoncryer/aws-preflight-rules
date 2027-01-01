@@ -14,4 +14,5 @@ violation contains make_diag_full("pf-elbv2-lb-source-nat-prefix-requires-dualst
 	_pf_elb_str(name, "EnablePrefixForIpv6SourceNat") == "on"
 	ipt := object.get(_pf_elb_props(name), "IpAddressType", _pf_default("pf-elbv2-lb-source-nat-prefix-requires-dualstack", "IpAddressType"))
 	ipt != "dualstack"
+	not _pf_ll_marker(ipt)
 }

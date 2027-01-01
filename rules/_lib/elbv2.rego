@@ -110,6 +110,18 @@ _pf_elb_attr(name, prop, key) := v if {
 	some v in s
 }
 
+# An attribute whose Key is only known at deploy time may be any attribute, so a
+# key that is not found is not proven absent.
+_pf_elb_attrkey_unknown(name, prop) if {
+	some it in flatten_list(name, sprintf("Properties.%s", [prop]))
+	_pf_ll_marker(it.value)
+}
+
+_pf_elb_attrkey_unknown(name, prop) if {
+	some it in flatten_list(name, sprintf("Properties.%s", [prop]))
+	_pf_ll_marker(object.get(it.value, "Key", null))
+}
+
 _pf_elb_secure := {"HTTPS", "TLS"}
 
 # LoadBalancerAttributes: which keys the service recognises per load balancer
