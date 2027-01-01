@@ -4,7 +4,7 @@ import rego.v1
 
 _pf_asgsfo_url := "https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html"
 
-_pf_asgsfo_forbidden := ["MetricAggregationType", "EstimatedInstanceWarmup", "StepAdjustments", "TargetTrackingConfiguration"]
+_pf_asgsfo_forbidden := ["MetricAggregationType", "EstimatedInstanceWarmup", "StepAdjustments", "TargetTrackingConfiguration", "PredictiveScalingConfiguration"]
 
 violation contains make_diag_full("pf-asg-simple-forbids-other-policy-props", "ERROR", name,
 	sprintf("Properties.%s", [k]),

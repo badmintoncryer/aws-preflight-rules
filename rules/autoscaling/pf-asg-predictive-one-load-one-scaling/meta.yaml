@@ -1,0 +1,18 @@
+id: pf-asg-predictive-one-load-one-scaling
+service: autoscaling
+benchRegion: us-east-1
+resourceTypes: [AWS::AutoScaling::ScalingPolicy]
+severity: ERROR
+title: "A predictive metric specification has one metric pair, or one load and one scaling metric"
+constraintSource: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: fail (a load metric alone) -> CREATE_FAILED with \"The metric specification is invalid. A policy must have either one scaling metric and one load metric or one metric pair\"; scaling-only, two-loads, two scaling metrics and no metric at all -> the same message. One predefined load and one predefined scaling metric, and a metric pair alone -> CREATE_COMPLETE"
+  expect: "The metric specification is invalid. A policy must have either one scaling metric and one load metric or one metric pair"
+  expect-scaling-only: "The metric specification is invalid. A policy must have either one scaling metric and one load metric or one metric pair"
+  expect-two-loads: "The metric specification is invalid. A policy must have either one scaling metric and one load metric or one metric pair"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::AutoScaling::ScalingPolicy.PredictiveScalingConfiguration.MetricSpecifications.*.PredefinedScalingMetricSpecification"
+  - "AWS::AutoScaling::ScalingPolicy.PredictiveScalingConfiguration.MetricSpecifications.*.PredefinedLoadMetricSpecification"

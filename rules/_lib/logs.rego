@@ -72,6 +72,7 @@ _pf_lglib_dest_types := {
 	"AWS::KinesisFirehose::DeliveryStream": "firehose",
 	"AWS::Lambda::Function": "lambda",
 	"AWS::Logs::Destination": "logs",
+	"AWS::SQS::Queue": "sqs",
 }
 
 _pf_lglib_dest_vendor(name) := vendor if {

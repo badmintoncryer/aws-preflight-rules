@@ -1,0 +1,16 @@
+id: pf-apigw-authorizer-identity-source-header
+service: apigateway
+benchRegion: us-east-1
+resourceTypes: [AWS::ApiGateway::Authorizer]
+severity: ERROR
+title: "TOKEN and COGNITO_USER_POOLS authorizers read the token from method.request.header.<name>"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigateway-authorizer.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: fail (TOKEN, Authorization) -> CREATE_FAILED with \"Invalid token source expression: Authorization. The source must be a method request header, matching 'method.request.header.[a-zA-Z0-9._-]+'\"; COGNITO_USER_POOLS with the same value -> the same message; a leading space and Method.Request.Header.Auth on TOKEN -> the same message with the value; cognito-without (COGNITO_USER_POOLS without IdentitySource) -> \"IdentitySource cannot be empty\". Both authorizers of the pass template -> CREATE_COMPLETE"
+  expect: "Invalid token source expression: Authorization. The source must be a method request header, matching 'method.request.header.[a-zA-Z0-9._-]+'"
+  expect-cognito-without: "IdentitySource cannot be empty"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::ApiGateway::Authorizer.IdentitySource"

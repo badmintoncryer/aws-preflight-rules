@@ -1,0 +1,23 @@
+{
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Authorizer",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Name": "a",
+        "Type": "TOKEN",
+        "IdentitySource": "method.request.header.Auth"
+      }
+    }
+  }
+}

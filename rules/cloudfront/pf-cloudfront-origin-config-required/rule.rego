@@ -16,3 +16,14 @@ violation contains make_diag_full("pf-cloudfront-origin-config-required", "ERROR
 	object.get(o.value, "CustomOriginConfig", "__pf_absent") == "__pf_absent"
 	object.get(o.value, "VpcOriginConfig", "__pf_absent") == "__pf_absent"
 }
+
+# S3OriginConfig beside CustomOriginConfig was not measured.
+violation contains make_diag_full("pf-cloudfront-origin-config-required", "ERROR", name, o.path,
+	sprintf("origin %v has both VpcOriginConfig and %s; the create fails with \"Exactly one of CustomOriginConfig, VpcOriginConfig and S3OriginConfig must be specified\"", [object.get(o.value, "Id", "<unnamed>"), other]),
+	sprintf("Keep VpcOriginConfig alone for a VPC origin, or keep %s alone", [other]), _pf_cf_origin_config_required_url) if {
+	some name in resources_of_type("AWS::CloudFront::Distribution")
+	some o in _pf_cflib_origins(name)
+	_pf_doc_set(o.value, "VpcOriginConfig")
+	some other in ["S3OriginConfig", "CustomOriginConfig"]
+	_pf_doc_set(o.value, other)
+}

@@ -11,3 +11,21 @@ violation contains make_diag_full("pf-dynamodb-global-table-write-provisioned-wi
 	resolve(name, "Properties.BillingMode") == "PAY_PER_REQUEST"
 	is_object(resolve(name, "Properties.WriteProvisionedThroughputSettings"))
 }
+
+# The same for the write settings of an index and the read settings of a replica. {} is rejected too.
+violation contains make_diag_full("pf-dynamodb-global-table-write-provisioned-with-ppr", "ERROR", name,
+	sprintf("Properties.%s.%d.%s", [list, e.index, k]),
+	sprintf("%s is set while BillingMode is PAY_PER_REQUEST; the create fails with \"Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode.\"", [k]),
+	sprintf("Remove %s, or switch BillingMode to PROVISIONED", [k]),
+	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-globaltable.html") if {
+	some name in resources_of_type("AWS::DynamoDB::GlobalTable")
+	resolve(name, "Properties.BillingMode") == "PAY_PER_REQUEST"
+	some [list, k] in [
+		["GlobalSecondaryIndexes", "WriteProvisionedThroughputSettings"],
+		["Replicas", "ReadProvisionedThroughputSettings"],
+	]
+	some e in flatten_list(name, sprintf("Properties.%s", [list]))
+	v := object.get(e.value, k, null)
+	is_object(v)
+	not _pf_ll_marker(v)
+}

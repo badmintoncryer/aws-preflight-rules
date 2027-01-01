@@ -1,0 +1,13 @@
+{
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "MfaConfiguration": "ON",
+        "EnabledMfas": [
+          "SMS_MFA"
+        ]
+      }
+    }
+  }
+}

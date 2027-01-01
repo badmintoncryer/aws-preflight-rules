@@ -26,6 +26,5 @@ violation contains make_diag_full("pf-cloudfront-origin-path-format", "ERROR", n
 	is_object(o.value)
 	op := _pf_oval(o.value, "OriginPath")
 	is_string(op)
-	op != "/"
 	endswith(op, "/")
 }

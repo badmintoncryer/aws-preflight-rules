@@ -8,6 +8,7 @@ upstream: none
 benchRegion: us-east-1
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-09 us-east-1: TargetTrackingConfiguration is not supported for a StepScaling policy -> ROLLBACK_COMPLETE. pass template CREATE_COMPLETE."
+  evidence: "bench 2026-09-09 us-east-1: TargetTrackingConfiguration is not supported for a StepScaling policy -> ROLLBACK_COMPLETE. pass template CREATE_COMPLETE.; probe 2026-12-31 us-east-1: predictive (PredictiveScalingConfiguration on StepScaling) -> You can't specify PredictiveScalingConfiguration for policy type: StepScaling"
   expect: "TargetTrackingConfiguration is not supported for a StepScaling policy"
+  expect-predictive: "You can't specify PredictiveScalingConfiguration for policy type: StepScaling"
 addedOn: 2026-09-09

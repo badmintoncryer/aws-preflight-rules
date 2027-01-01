@@ -1,0 +1,36 @@
+{
+  "Resources": {
+    "A": {
+      "Type": "AWS::DynamoDB::GlobalTable",
+      "Properties": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          }
+        ],
+        "BillingMode": "PROVISIONED",
+        "Replicas": [
+          {
+            "Region": "us-east-1"
+          }
+        ],
+        "WriteProvisionedThroughputSettings": {
+          "WriteCapacityAutoScalingSettings": {
+            "MinCapacity": 1,
+            "MaxCapacity": 10,
+            "TargetTrackingScalingPolicyConfiguration": {
+              "TargetValue": 70
+            }
+          }
+        }
+      }
+    }
+  }
+}

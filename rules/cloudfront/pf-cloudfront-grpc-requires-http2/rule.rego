@@ -18,3 +18,15 @@ violation contains make_diag_full("pf-cloudfront-grpc-requires-http2", "ERROR", 
 	is_string(hv)
 	not hv in {"http2", "http2and3"}
 }
+
+# HttpVersion is http1.1 when it is left out.
+violation contains make_diag_full("pf-cloudfront-grpc-requires-http2", "ERROR", name, b.path,
+	"GrpcConfig is enabled but HttpVersion is not set, which means HTTP/1.1; the create fails with \"The parameter gRPC only supports HTTP/2\"",
+	_pf_cf_grpc_requires_http2_fix, _pf_cf_grpc_requires_http2_url) if {
+	some name in resources_of_type("AWS::CloudFront::Distribution")
+	some b in _pf_cflib_behaviors(name)
+	grpc := object.get(b.value, "GrpcConfig", null)
+	is_object(grpc)
+	_pf_oval(grpc, "Enabled") == true
+	_pf_doc_unset(_pf_cflib_config(name), "HttpVersion")
+}

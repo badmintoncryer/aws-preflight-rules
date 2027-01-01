@@ -3,11 +3,13 @@ service: dynamodb
 benchRegion: us-east-1
 resourceTypes: [AWS::DynamoDB::GlobalTable]
 severity: ERROR
-title: "WriteProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST"
+title: "Provisioned throughput settings of a GlobalTable cannot be used with PAY_PER_REQUEST"
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-globaltable.html
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-08 us-east-1: fail -> ROLLBACK_COMPLETE, \"Invalid request provided: Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode.\"; pass -> CREATE_COMPLETE."
+  evidence: "bench 2026-09-08 us-east-1: fail -> ROLLBACK_COMPLETE, \"Invalid request provided: Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode.\"; pass -> CREATE_COMPLETE.; probe 2026-12-31 us-east-1: index-write (GlobalSecondaryIndexes[].WriteProvisionedThroughputSettings) -> Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode; replica-read (Replicas[].ReadProvisionedThroughputSettings) -> the same message, and so does {} in either place"
   expect: "Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode"
+  expect-index-write: "Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode"
+  expect-replica-read: "Read or Write ProvisionedThroughputSettings cannot be used with PAY_PER_REQUEST BillingMode"
 addedOn: 2026-09-08

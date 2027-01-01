@@ -12,8 +12,12 @@ violation contains make_diag_full("pf-cloudfront-s3-website-endpoint-custom-orig
 	some name in resources_of_type("AWS::CloudFront::Distribution")
 	some o in _pf_cflib_origins(name)
 	is_object(o.value)
-	dn := object.get(o.value, "DomainName", null)
-	is_string(dn)
+	dn := _pf_cf_s3_website_text(object.get(o.value, "DomainName", null))
 	regex.match(`\.s3-website[.-]`, dn)
 	object.get(o.value, "S3OriginConfig", "__pf_absent") != "__pf_absent"
 }
+
+_pf_cf_s3_website_text(v) := v if is_string(v)
+
+# The text of an Fn::Sub keeps what is written around its variables: ${Bucket}.s3-website-us-east-1.amazonaws.com
+_pf_cf_s3_website_text(v) := trim_prefix(v.__dynamic, "Sub:") if startswith(v.__dynamic, "Sub:")

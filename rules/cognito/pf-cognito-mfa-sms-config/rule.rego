@@ -14,12 +14,21 @@ _pf_cogmsc_absent(name, key) if {
 
 violation contains make_diag_full("pf-cognito-mfa-sms-config", "ERROR", name,
 	"Properties.MfaConfiguration",
-	sprintf("MfaConfiguration '%s' with no SmsConfiguration and no EnabledMfas; the pool create fails with \"SMS configuration and Auto verification for phone_number are required when MFA is required/optional\"", [mfa]),
+	sprintf("MfaConfiguration '%s' with no SmsConfiguration and no factor but SMS; the pool create fails with \"SMS configuration and Auto verification for phone_number are required when MFA is required/optional\"", [mfa]),
 	"Configure SmsConfiguration (SMS MFA), or pick factors via EnabledMfas (e.g. SOFTWARE_TOKEN_MFA)",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cognito-userpool.html") if {
 	some name in resources_of_type("AWS::Cognito::UserPool")
 	mfa := resolve(name, "Properties.MfaConfiguration")
 	mfa in {"ON", "OPTIONAL"}
 	_pf_cogmsc_absent(name, "SmsConfiguration")
-	_pf_cogmsc_absent(name, "EnabledMfas")
+	_pf_cogmsc_only_sms(name)
+}
+
+_pf_cogmsc_only_sms(name) if _pf_cogmsc_absent(name, "EnabledMfas")
+
+# An empty list, and a list with SMS_MFA alone, get the same answer as none.
+_pf_cogmsc_only_sms(name) if {
+	l := input.resources[name].properties.EnabledMfas
+	is_array(l)
+	every f in l { f == "SMS_MFA" }
 }
