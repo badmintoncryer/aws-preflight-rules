@@ -1,0 +1,44 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::AppSync::GraphQLApi",
+      "Properties": {
+        "Name": "api1",
+        "AuthenticationType": "API_KEY"
+      }
+    },
+    "HttpApi": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": "backend",
+        "ProtocolType": "HTTP"
+      }
+    },
+    "Ds": {
+      "Type": "AWS::AppSync::DataSource",
+      "Properties": {
+        "ApiId": {
+          "Fn::GetAtt": [
+            "Api",
+            "ApiId"
+          ]
+        },
+        "Name": "backend",
+        "Type": "HTTP",
+        "HttpConfig": {
+          "Endpoint": {
+            "Fn::GetAtt": [
+              "HttpApi",
+              "ApiEndpoint"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

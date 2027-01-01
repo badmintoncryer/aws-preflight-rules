@@ -399,7 +399,7 @@ _pf_eblib_bool := {
 }
 
 _pf_eblib_enum := {
-	"aws:autoscaling:trigger|MeasureName": ["CPUUtilization", "NetworkIn", "NetworkOut", "DiskWriteOps", "DiskReadBytes", "DiskReadOps", "DiskWriteBytes", "Latency", "RequestCount", "HealthyHostCount", "UnHealthyHostCount"],
+	"aws:autoscaling:trigger|MeasureName": ["CPUUtilization", "NetworkIn", "NetworkOut", "DiskWriteOps", "DiskReadBytes", "DiskReadOps", "DiskWriteBytes", "Latency", "TargetResponseTime", "RequestCount", "HealthyHostCount", "UnHealthyHostCount"],
 	"aws:autoscaling:trigger|Unit": ["Seconds", "Percent", "Bytes", "Bits", "Count", "Bytes/Second", "Bits/Second", "Count/Second", "None"],
 	"aws:autoscaling:trigger|Statistic": ["Minimum", "Maximum", "Sum", "Average"],
 	"aws:ec2:instances|SpotAllocationStrategy": ["capacity-optimized", "lowest-price", "capacity-optimized-prioritized", "price-capacity-optimized"],
@@ -429,7 +429,7 @@ _pf_eblib_enum_cs := {
 
 _pf_eblib_rx := {
 	"aws:autoscaling:launchconfiguration|ImageId": `^ami-[a-z0-9]+$`,
-	"aws:autoscaling:launchconfiguration|SSHSourceRestriction": `^.+,\d+,\d+,.+$`,
+	"aws:autoscaling:launchconfiguration|SSHSourceRestriction": `^.+,\s*\d+\s*,\s*\d+\s*,.+$`,
 	"aws:elasticbeanstalk:application|Application Healthcheck URL": `^((HTTP|TCP|SSL|HTTPS):)?(\d*)(/.*)?$`,
 	"aws:elb:healthcheck|Target": `^((HTTP|TCP|SSL|HTTPS):)?(\d*)(/.*)?$`,
 	"aws:elasticbeanstalk:application:environment|JDBC_CONNECTION_STRING": `^\S*$`,

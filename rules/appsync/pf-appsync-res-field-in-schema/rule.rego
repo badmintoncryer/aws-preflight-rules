@@ -26,6 +26,9 @@ violation contains make_diag_full("pf-appsync-res-field-in-schema", "ERROR", nam
 	f := resolve(name, "Properties.FieldName")
 	is_string(f)
 	not input.resources[f]
-	some b in regex.find_all_string_submatch_n(sprintf(`type\s+%s\b[^{]*\{([^}]*)\}`, [t]), sdl, -1)
-	count(regex.find_n(sprintf(`\b%s\s*[(:]`, [f]), b[1], -1)) == 0
+	blocks := regex.find_all_string_submatch_n(sprintf(`type\s+%s\b[^{]*\{([^}]*)\}`, [t]), _pf_appsync_sdl(sdl), -1)
+	count(blocks) > 0
+
+	# `extend type` may hold the field
+	every b in blocks { not regex.match(sprintf(`\b%s\s*[(:]`, [f]), b[1]) }
 }

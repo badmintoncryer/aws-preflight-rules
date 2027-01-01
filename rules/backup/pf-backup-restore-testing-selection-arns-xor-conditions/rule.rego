@@ -12,6 +12,9 @@ violation contains make_diag_full("pf-backup-restore-testing-selection-arns-xor-
 	arns := _pf_bklib_get(p, "ProtectedResourceArns")
 	is_array(arns)
 	count(arns) > 0
+
+	# ["*"] is every resource, which the conditions then narrow
+	arns != ["*"]
 	conds := _pf_bklib_get(p, "ProtectedResourceConditions")
 	is_object(conds)
 	count(conds) > 0

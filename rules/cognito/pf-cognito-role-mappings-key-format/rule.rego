@@ -23,4 +23,7 @@ violation contains make_diag_full("pf-cognito-role-mappings-key-format", "ERROR"
 	# with IdentityProvider set, the key is only a label (the CloudFormation reference)
 	not _pf_crmk_has_idp(m)
 	not contains(k, ".")
+
+	# an OpenID Connect or SAML provider of IAM is named by its ARN
+	not regex.match(`^arn:[^:]*:iam::[0-9]{12}:(oidc-provider|saml-provider)/`, k)
 }

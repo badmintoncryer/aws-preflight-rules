@@ -77,6 +77,7 @@ violation contains make_diag_full("pf-ssm-parameter-value", "ERROR", name,
 	_pf_ssmpv_fix, _pf_ssmpv_url) if {
 	some name in resources_of_type("AWS::SSM::Parameter")
 	resolve(name, "Properties.DataType") == "aws:ec2:image"
-	v := _pf_ssmpv_value(name)
+	v := _pf_lit(name, "Properties.Value")
+	is_string(v)
 	not regex.match("^ami-[0-9a-f]{8,17}$", v)
 }

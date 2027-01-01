@@ -1,0 +1,16 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Net": {
+      "Type": "AWS::OpenSearchServerless::SecurityPolicy",
+      "Properties": {
+        "Name": "fp59-ui",
+        "Type": "network",
+        "Policy": "[{\"Description\": \"OpenSearch UI access\", \"Rules\": [{\"ResourceType\": \"collection\", \"Resource\": [\"collection/fp59\"]}], \"SourceServices\": [\"application.opensearchservice.amazonaws.com\"], \"AllowFromPublic\": false}]"
+      }
+    }
+  }
+}

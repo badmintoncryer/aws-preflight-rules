@@ -1,0 +1,65 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::CloudFront::Distribution",
+      "Properties": {
+        "DistributionConfig": {
+          "Enabled": false,
+          "Origins": [
+            {
+              "Id": "o1",
+              "DomainName": "example.com",
+              "CustomOriginConfig": {
+                "OriginProtocolPolicy": "https-only"
+              }
+            },
+            {
+              "Id": "o2",
+              "DomainName": "other.example.com",
+              "CustomOriginConfig": {
+                "OriginProtocolPolicy": "https-only"
+              }
+            }
+          ],
+          "DefaultCacheBehavior": {
+            "TargetOriginId": "og1",
+            "ViewerProtocolPolicy": "allow-all",
+            "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6"
+          },
+          "OriginGroups": {
+            "Quantity": 1,
+            "Items": [
+              {
+                "Id": "og1",
+                "FailoverCriteria": {
+                  "StatusCodes": {
+                    "Quantity": 2,
+                    "Items": [
+                      429,
+                      503
+                    ]
+                  }
+                },
+                "Members": {
+                  "Quantity": 2,
+                  "Items": [
+                    {
+                      "OriginId": "o1"
+                    },
+                    {
+                      "OriginId": "o2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "B": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": {
+          "Fn::Sub": "d-${AWS::AccountId}"
+        }
+      }
+    },
+    "U": {
+      "Type": "AWS::IAM::User"
+    },
+    "P": {
+      "Type": "AWS::IAM::UserPolicy",
+      "Properties": {
+        "UserName": {
+          "Ref": "U"
+        },
+        "PolicyName": "p",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a00/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a01/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a02/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a03/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a04/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a05/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a06/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a07/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a08/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a09/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a10/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a11/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a12/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a13/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a14/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a15/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a16/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a17/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a18/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a19/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a20/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a21/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a22/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a23/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a24/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a25/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a26/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a27/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a28/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a29/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a30/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a31/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a32/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a33/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a34/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a35/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a36/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a37/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a38/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a39/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a40/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a41/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a42/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a43/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a44/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a45/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a46/*"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${B}/a47/*"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

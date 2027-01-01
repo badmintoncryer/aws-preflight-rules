@@ -70,6 +70,7 @@ _pf_lggp_patterns := {
 	"URIPATHPARAM",
 	"URIPROTO",
 	"URN",
+	"USER",
 	"USERNAME",
 	"UUID",
 	"WINDOWSMAC",

@@ -9,7 +9,7 @@ _pf_ecas_fix := "Build the access string from on/off, ~key patterns, &channel pa
 # Category names ElastiCache accepts (Redis ACL categories, measured 2026-09-06).
 _pf_ecas_categories := {
 	"all", "admin", "bitmap", "blocking", "connection", "dangerous", "fast",
-	"geo", "hash", "hyperloglog", "keyspace", "list", "pubsub", "read",
+	"geo", "hash", "hyperloglog", "json", "keyspace", "list", "pubsub", "read",
 	"scripting", "set", "sortedset", "slow", "stream", "string", "transaction", "write",
 }
 

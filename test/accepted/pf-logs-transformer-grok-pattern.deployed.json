@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "LG": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/pf/tgp"
+      }
+    },
+    "TR": {
+      "Type": "AWS::Logs::Transformer",
+      "Properties": {
+        "LogGroupIdentifier": {
+          "Ref": "LG"
+        },
+        "TransformerConfig": [
+          {
+            "Grok": {
+              "Match": "%{USER:name} %{GREEDYDATA:msg}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

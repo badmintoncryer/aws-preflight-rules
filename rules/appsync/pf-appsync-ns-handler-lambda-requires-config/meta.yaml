@@ -3,7 +3,7 @@ service: appsync
 resourceTypes: [AWS::AppSync::ChannelNamespace]
 benchRegion: us-east-1
 severity: ERROR
-title: A DIRECT handler needs LambdaConfig
+title: A DIRECT handler needs a Lambda data source
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appsync-channelnamespace.html
 upstream: none
 repro:

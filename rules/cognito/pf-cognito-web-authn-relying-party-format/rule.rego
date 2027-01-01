@@ -2,6 +2,7 @@ package cdk_preflight
 
 import rego.v1
 
+# One label is enough: localhost is accepted.
 violation contains make_diag_full("pf-cognito-web-authn-relying-party-format", "ERROR", name,
 	"Properties.WebAuthnRelyingPartyID",
 	sprintf("WebAuthnRelyingPartyID '%s' is not a bare domain name; the relying party id takes no scheme, port or path", [v]),
@@ -11,5 +12,5 @@ violation contains make_diag_full("pf-cognito-web-authn-relying-party-format", "
 	v := resolve(name, "Properties.WebAuthnRelyingPartyID")
 	is_string(v)
 	not input.resources[v]
-	not regex.match(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$`, v)
+	not regex.match(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$`, v)
 }

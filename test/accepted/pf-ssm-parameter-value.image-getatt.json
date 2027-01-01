@@ -1,0 +1,29 @@
+{
+  "Metadata": {
+    "accepted": "a Fn::GetAtt that gives an AMI id, from a custom resource, deployed on 2027-01-01: CREATE_COMPLETE. Image Builder itself was not run",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Img": {
+      "Type": "AWS::ImageBuilder::Image",
+      "Properties": {
+        "ImageRecipeArn": "arn:aws:imagebuilder:us-east-1:123456789012:image-recipe/golden/1.0.0",
+        "InfrastructureConfigurationArn": "arn:aws:imagebuilder:us-east-1:123456789012:infrastructure-configuration/golden"
+      }
+    },
+    "P": {
+      "Type": "AWS::SSM::Parameter",
+      "Properties": {
+        "Type": "String",
+        "DataType": "aws:ec2:image",
+        "Name": "/golden/ami",
+        "Value": {
+          "Fn::GetAtt": [
+            "Img",
+            "ImageId"
+          ]
+        }
+      }
+    }
+  }
+}

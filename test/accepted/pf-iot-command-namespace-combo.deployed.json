@@ -1,0 +1,27 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Cmd": {
+      "Type": "AWS::IoT::Command",
+      "Properties": {
+        "CommandId": "cdkpf57-dyn1",
+        "Namespace": "AWS-IoT",
+        "PayloadTemplate": "{\"temperature\": \"${aws:iot:commandexecution::parameter:temperature}\"}",
+        "Preprocessor": {
+          "AwsJsonSubstitution": {
+            "OutputFormat": "JSON"
+          }
+        },
+        "MandatoryParameters": [
+          {
+            "Name": "temperature",
+            "Type": "INTEGER"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 id: pf-asg-sched-starttime-not-past
 service: autoscaling
 resourceTypes: [AWS::AutoScaling::ScheduledAction]
-severity: ERROR
+severity: WARN
 title: A scheduled action StartTime is not a date already gone by
 constraintSource: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScheduledUpdateGroupAction.html
 upstream: none

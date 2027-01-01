@@ -1,0 +1,17 @@
+{
+  "Resources": {
+    "Cmd": {
+      "Type": "AWS::IoT::Command",
+      "Properties": {
+        "CommandId": "cdkpf57-dyn2",
+        "Namespace": "AWS-IoT",
+        "PayloadTemplate": "{\"temperature\": \"${aws:iot:commandexecution::parameter:temperature}\"}",
+        "Preprocessor": {
+          "AwsJsonSubstitution": {
+            "OutputFormat": "JSON"
+          }
+        }
+      }
+    }
+  }
+}

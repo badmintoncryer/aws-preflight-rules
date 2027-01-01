@@ -1,0 +1,30 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::AppSync::GraphQLApi",
+      "Properties": {
+        "Name": "api1",
+        "AuthenticationType": "API_KEY",
+        "AdditionalAuthenticationProviders": [
+          {
+            "AuthenticationType": "OPENID_CONNECT",
+            "OpenIDConnectConfig": {
+              "Issuer": "https://accounts.google.com"
+            }
+          },
+          {
+            "AuthenticationType": "OPENID_CONNECT",
+            "OpenIDConnectConfig": {
+              "Issuer": "https://login.microsoftonline.com/common/v2.0"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
