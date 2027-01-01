@@ -36,9 +36,18 @@ _pf_evtpm_target(arn) := [arn, _pf_evtpm_service(arn)] if is_string(arn)
 
 _pf_evtpm_target(arn) := [id, _pf_evtpm_types[input.resources[id].resourceType]] if id := arn.__ref
 
+# What PutTargets answers. Kinesis and Run Command have a sentence of their own.
+_pf_evtpm_answer("KinesisParameters", id) := sprintf("Kinesis Parameters for target %s is invalid.", [id])
+
+_pf_evtpm_answer("RunCommandParameters", id) := sprintf("Parameter RunCommandParameters is not valid for target %s.", [id])
+
+_pf_evtpm_answer(block, id) := sprintf("Parameter(s) %s not supported for target: %s", [block, id]) if {
+	not block in {"KinesisParameters", "RunCommandParameters"}
+}
+
 violation contains make_diag_full("pf-events-target-parameters-mismatch", "ERROR", name,
 	sprintf("Properties.Targets.%d.%s", [t.index, block]),
-	sprintf("%s is only valid on a %v target but '%s' points at %s; PutTargets fails with \"Parameter(s) %s not supported for target: %s\"", [block, sort(allowed), tid, arn, block, tid]),
+	sprintf("%s is only valid on a %v target but '%s' points at %s; PutTargets fails with \"%s\"", [block, sort(allowed), tid, arn, _pf_evtpm_answer(block, tid)]),
 	sprintf("Remove %s, or point the target at a matching resource", [block]),
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-events-rule-target.html") if {
 	some name in resources_of_type("AWS::Events::Rule")
