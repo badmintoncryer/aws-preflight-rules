@@ -79,7 +79,8 @@ LIST_MODELS = {
 }
 # 副産物として出る型。テンプレートに無くても、1 ルールだけを包んだときにも必ず見る
 ALWAYS = ['AWS::Logs::LogGroup', 'AWS::EC2::Volume', 'AWS::S3::Bucket', 'AWS::IAM::Role']
-# Cloud Control が一覧に対応していないもの: 表示名 -> (関わる型の接頭辞, 一覧, [id, 名前に使う文字列] を返す式, 削除)
+# Cloud Control では見ないもの（一覧に対応していないなど）: 表示名か型 -> (関わる型の接頭辞, 一覧,
+# [id, 名前に使う文字列かプロパティ] を返す式, 削除)
 CLI_KINDS = {
     'OpenSearch domain': (('AWS::OpenSearchService::', 'AWS::Elasticsearch::'), ['opensearch', 'list-domain-names'],
                           'DomainNames[].[DomainName,DomainName]', ['opensearch', 'delete-domain', '--domain-name']),
@@ -99,6 +100,11 @@ CLI_KINDS = {
     'Redshift snapshot': (('AWS::Redshift::',), ['redshift', 'describe-cluster-snapshots', '--snapshot-type', 'manual'],
                           'Snapshots[].[SnapshotIdentifier,ClusterIdentifier]',
                           ['redshift', 'delete-cluster-snapshot', '--snapshot-identifier']),
+    # Cloud Control は一覧を引くだけで、裏でアカウント中のシークレットの値を読む（CloudTrail に GetSecretValue が残る）。
+    # 名前とタグしか要らないので、値に触らない list-secrets を使う
+    'AWS::SecretsManager::Secret': (('AWS::SecretsManager::',), ['secretsmanager', 'list-secrets'],
+                                    'SecretList[].[ARN,{Name:Name,Tags:Tags}]',
+                                    ['secretsmanager', 'delete-secret', '--force-delete-without-recovery', '--secret-id']),
 }
 # IAM のアクション接頭辞が型のサービス名と違うもの
 ACTION_SERVICE = {'elasticloadbalancing': 'elasticloadbalancingv2', 'acm': 'certificatemanager', 'es': 'opensearchservice',
@@ -208,6 +214,8 @@ def tasks_for(types, regions, full):
     for t in sorted(types):
         if t in ('AWS::CloudFormation::Stack', 'AWS::CloudFormation::CustomResource'):
             continue  # スタックは stacks() で見る
+        if t in CLI_KINDS:
+            continue  # 下で引く
         for r in regions:
             if GLOBAL.match(t) and r != home and home in regions:
                 continue
@@ -226,7 +234,7 @@ def list_one(kind, region, model):
     if kind in CLI_KINDS:
         _p, cmd, query, _d = CLI_KINDS[kind]
         rc, out = aws(*cmd, '--region', region, '--query', query)
-        return ('ok', [(i, {'Name': str(n)}) for i, n in out or []]) if rc == 0 else ('error', reason(out))
+        return ('ok', [(i, n if isinstance(n, dict) else {'Name': str(n)}) for i, n in out or []]) if rc == 0 else ('error', reason(out))
     args = ['cloudcontrol', 'list-resources', '--type-name', kind, '--region', region]
     if model:
         args += ['--resource-model', json.dumps(model)]
