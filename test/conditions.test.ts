@@ -52,6 +52,14 @@ describe('conditions the defaults leave open', () => {
     expect(report({ Parameters: P, Conditions: C, Resources: { F: vars({ 'Fn::If': ['On', { STAGE: 'a' }, { STAGE: 'b' }] }) } })).toEqual([]);
   });
 
+  test('a mistake in every branch stays an error when the branches move its index', () => {
+    const topic = (name: string, length: number) => ({ Name: name, Type: 'DENY', Definition: 'x'.repeat(length) });
+    const none = { Ref: 'AWS::NoValue' };
+    const topics = [{ 'Fn::If': ['On', topic('a', 9), none] }, { 'Fn::If': ['Off', topic('b', 9), none] }, topic('c', 201)];
+    const guardrail = { Type: 'AWS::Bedrock::Guardrail', Properties: { Name: 'g', BlockedInputMessaging: 'i', BlockedOutputsMessaging: 'o', TopicPolicyConfig: { TopicsConfig: topics } } };
+    expect(report({ Parameters: P, Conditions: C, Resources: { G: guardrail } })).toEqual(['pf-bedrock-guardrail-topic-definition-length error']);
+  });
+
   test('IsProd and Not(IsProd) hang on one comparison', () => {
     const t = { Parameters: P, Conditions: C, Resources: { A: { Type: 'X', Condition: 'On' }, B: { Type: 'X', Condition: 'Off' } } };
     const atoms = undecidedComparisons(t);

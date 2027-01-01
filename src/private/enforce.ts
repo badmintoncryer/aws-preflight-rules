@@ -314,10 +314,10 @@ const UNSETTLED_NOTE = ' (reported as a warning: it holds on only one branch of 
 
 /**
  * 指摘の同一性。同じルールでも別のプロパティの指摘は別物として数える（#434）。リストの添字は
- * 枝を倒すと `AWS::NoValue` の要素が抜けてずれるので、数字の段は伏せる。
+ * 枝を倒すと `AWS::NoValue` の要素が抜けてずれるので、数字の段は伏せる（`Xs.2.Y` も `Xs[2].Y` も）。
  */
 function findingKey(d: EngineDiagnostic): string {
-  const where = (d.propertyPath ?? '').split('.').map((seg) => (/^\d+$/.test(seg) ? '*' : seg)).join('.');
+  const where = (d.propertyPath ?? '').replace(/\[\d+\]/g, '[*]').split('.').map((seg) => (/^\d+$/.test(seg) ? '*' : seg)).join('.');
   return `${d.ruleId}|${d.entity?.logicalId ?? ''}|${where}`;
 }
 
