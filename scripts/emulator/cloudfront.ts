@@ -96,6 +96,7 @@ const STAND_IN_TYPES = new Set([
   'AWS::IAM::Role', 'AWS::Lambda::Function', 'AWS::Lambda::Version', 'AWS::ElasticLoadBalancingV2::LoadBalancer',
   'AWS::ElasticLoadBalancingV2::Listener', 'AWS::EC2::VPC', 'AWS::EC2::Subnet', 'AWS::EC2::InternetGateway',
   'AWS::EC2::VPCGatewayAttachment', 'AWS::EC2::RouteTable', 'AWS::EC2::Route', 'AWS::EC2::SubnetRouteTableAssociation',
+  'AWS::S3::Bucket',
 ]);
 
 const REGION = 'us-east-1';
@@ -144,6 +145,7 @@ const REF_ATTR: Record<string, string> = {
   'AWS::Lambda::Function': 'Name',
   'AWS::Lambda::Version': 'Arn',
   'AWS::ElasticLoadBalancingV2::LoadBalancer': 'Arn',
+  'AWS::S3::Bucket': 'Name',
 };
 /** Fn::GetAtt で読める属性（タイプごと）。 */
 const ATTRS: Record<string, readonly string[]> = {
@@ -540,6 +542,9 @@ function standInAtts(resources: Record<string, any>, account: string): Record<st
       case 'AWS::Lambda::Function':
         out[`${id}.Name`] = name;
         out[`${id}.Arn`] = `arn:aws:lambda:${REGION}:${account}:function:${name}`;
+        break;
+      case 'AWS::S3::Bucket':
+        out[`${id}.Name`] = 'cdkpf-bucket';
         break;
       case 'AWS::Lambda::Version':
         out[`${id}.Arn`] = `arn:aws:lambda:${REGION}:${account}:function:${name}:1`;
