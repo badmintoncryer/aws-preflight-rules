@@ -1,0 +1,10 @@
+{
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "WebAuthnRelyingPartyID": "my_app.example.com"
+      }
+    }
+  }
+}

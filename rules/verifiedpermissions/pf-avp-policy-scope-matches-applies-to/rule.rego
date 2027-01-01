@@ -2,6 +2,20 @@ package cdk_preflight
 
 import rego.v1
 
+# `action in` reaches the members of a group, which have an appliesTo of their own.
+# In a schema without groups it is the same as `==`.
+_pf_avpsma_one_action(s, _) if regex.match(sprintf(`\baction\s*==\s*%s`, [_pf_avpsch_actionuid]), _pf_cedarlib_nocomment(s))
+
+_pf_avpsma_one_action(s, store) if {
+	regex.match(sprintf(`\baction\s+in\s*\[?\s*%s`, [_pf_avpsch_actionuid]), _pf_cedarlib_nocomment(s))
+	groups := {a |
+		some [s2, _, a, d] in _pf_avpsch_acts
+		s2 == store
+		object.get(d, "memberOf", []) != []
+	}
+	count(groups) == 0
+}
+
 violation contains make_diag_full("pf-avp-policy-scope-matches-applies-to", "ERROR", name, path,
 	sprintf("the policy scope pins %v to %v, which is not in %v of action %v::Action::\"%v\"; ValidationSettings.Mode is STRICT, so CreatePolicy answers \"unable to find an applicable action given the policy scope constraints\"", [slot, et, key, ans, aid]),
 	"Pin the scope to a type the action's appliesTo lists, or widen appliesTo in the schema",
@@ -10,10 +24,7 @@ violation contains make_diag_full("pf-avp-policy-scope-matches-applies-to", "ERR
 	uids := regex.find_all_string_submatch_n(_pf_avpsch_actionuid, _pf_cedarlib_nocomment(s), -1)
 	count(uids) == 1
 	count(regex.find_n(`::Action::""`, _pf_cedarlib_code(s), -1)) == 1
-
-	# `==` only. `action in` reaches the members of a group, which have an
-	# appliesTo of their own.
-	regex.match(sprintf(`\baction\s*==\s*%s`, [_pf_avpsch_actionuid]), _pf_cedarlib_nocomment(s))
+	_pf_avpsma_one_action(s, store)
 	ans := uids[0][1]
 	aid := uids[0][2]
 	some [s2, ans2, aid2, d] in _pf_avpsch_acts

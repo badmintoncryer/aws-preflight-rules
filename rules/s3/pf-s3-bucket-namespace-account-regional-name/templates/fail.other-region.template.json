@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "B": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": "pf-ns-123456789012-us-west-2-an",
+        "BucketNamespace": "account-regional"
+      }
+    }
+  }
+}

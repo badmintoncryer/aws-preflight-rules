@@ -1,0 +1,103 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Resources": {
+    "R": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole"
+          }
+        ]
+      }
+    },
+    "F": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Role": {
+          "Fn::GetAtt": [
+            "R",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "def handler(e, c):\n    return 0\n"
+        },
+        "Runtime": "python3.13",
+        "Handler": "index.handler"
+      }
+    },
+    "Q": {
+      "Type": "AWS::SQS::Queue"
+    },
+    "E": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "F"
+        },
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "Q",
+            "Arn"
+          ]
+        },
+        "KmsKeyArn": {
+          "Fn::GetAtt": [
+            "K",
+            "Arn"
+          ]
+        },
+        "FilterCriteria": {
+          "Filters": [
+            {
+              "Pattern": "{\"body\": {\"id\": [\"a\"]}}"
+            }
+          ]
+        }
+      }
+    },
+    "K": {
+      "Type": "AWS::KMS::Key",
+      "Properties": {
+        "KeyPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"
+                }
+              },
+              "Action": "kms:*",
+              "Resource": "*"
+            },
+            {
+              "Sid": "AllowLambdaToDecrypt",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.eu-west-1.amazonaws.com"
+              },
+              "Action": "kms:Decrypt",
+              "Resource": "*"
+            }
+          ]
+        },
+        "PendingWindowInDays": 7
+      }
+    }
+  }
+}

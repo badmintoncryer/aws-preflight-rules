@@ -14,6 +14,18 @@ _pf_sfnjp_intrinsic(f, v) if {
 	startswith(v, "States.")
 }
 
+# Of the functions, these do not return a string (measured 2027-01-01).
+violation contains make_diag_full("pf-sfn-asl-jsonpath-syntax", "ERROR", name,
+	sprintf("%s.%s", [_pf_sfnlib_path(name, p, sname), f]),
+	sprintf("state '%s' %s takes a string but '%s' does not return one; CreateStateMachine fails with \"SCHEMA_VALIDATION_FAILED: This field can only contain strings but Intrinsic Function '%s' does not return a string.\"", [sname, f, v, fn]),
+	"Wrap it in States.Format('{}', ...), or use a function that returns a string", _pf_sfnjp_url) if {
+	some [name, p, s, sname, st] in _pf_sfnlib_states
+	some f in {"ErrorPath", "CausePath"}
+	v := object.get(st, f, null)
+	is_string(v)
+	fn := regex.find_n(`^States\.(Array|ArrayContains|ArrayLength|ArrayPartition|ArrayRange|ArrayUnique|JsonMerge|MathAdd|MathRandom|StringSplit|StringToJson)\b`, v, 1)[0]
+}
+
 violation contains make_diag_full("pf-sfn-asl-jsonpath-syntax", "ERROR", name,
 	sprintf("%s.%s", [_pf_sfnlib_path(name, p, sname), f]),
 	sprintf("state '%s' %s '%s' is not a JSONPath (must start with $); CreateStateMachine fails with \"SCHEMA_VALIDATION_FAILED: Value must be a valid JSONPath.\"", [sname, f, v]),

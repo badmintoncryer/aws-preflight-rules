@@ -1,0 +1,32 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, a group in a group: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Store": {
+      "Type": "AWS::VerifiedPermissions::PolicyStore",
+      "Properties": {
+        "ValidationSettings": {
+          "Mode": "STRICT"
+        },
+        "Schema": {
+          "CedarJson": "{\"MyApp\": {\"entityTypes\": {\"User\": {}, \"Admin\": {}, \"Photo\": {}}, \"actions\": {\"g\": {}, \"h\": {\"memberOf\": [{\"id\": \"g\"}]}, \"view\": {\"memberOf\": [{\"id\": \"h\"}], \"appliesTo\": {\"principalTypes\": [\"User\"], \"resourceTypes\": [\"Photo\"]}}}}}"
+        }
+      }
+    },
+    "Pol": {
+      "Type": "AWS::VerifiedPermissions::Policy",
+      "Properties": {
+        "PolicyStoreId": {
+          "Ref": "Store"
+        },
+        "Definition": {
+          "Static": {
+            "Statement": "permit(principal == MyApp::User::\"bob\", action in MyApp::Action::\"g\", resource);"
+          }
+        }
+      }
+    }
+  }
+}

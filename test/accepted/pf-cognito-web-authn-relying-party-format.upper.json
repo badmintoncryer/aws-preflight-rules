@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, the relying party id: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "WebAuthnRelyingPartyID": "Example.com"
+      }
+    }
+  }
+}

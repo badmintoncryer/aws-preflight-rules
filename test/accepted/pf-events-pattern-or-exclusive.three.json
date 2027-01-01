@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, three branches beside a key: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "R": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "State": "DISABLED",
+        "EventPattern": {
+          "source": [
+            "x"
+          ],
+          "$or": [
+            {
+              "a": [
+                "1"
+              ]
+            },
+            {
+              "b": [
+                "1"
+              ]
+            },
+            {
+              "c": [
+                "1"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

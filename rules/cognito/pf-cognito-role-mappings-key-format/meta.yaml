@@ -8,6 +8,7 @@ upstream: none
 benchRegion: us-east-1
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-08 us-east-1: fail template -> ROLLBACK_COMPLETE with \"(bogus) is not a valid RoleMapping ProviderName or is not a configured provider.\"; pass template -> CREATE_COMPLETE"
+  evidence: "bench 2026-09-08 us-east-1: fail template -> ROLLBACK_COMPLETE with \"(bogus) is not a valid RoleMapping ProviderName or is not a configured provider.\"; pass template -> CREATE_COMPLETE 2027-01-01 us-east-1: the ARN of a SAML or OpenID Connect provider that the pool does not list -> CREATE_FAILED \"is not a valid RoleMapping ProviderName or is not a configured provider\"; one that it lists -> CREATE_COMPLETE."
   expect: "bogus) is not a valid RoleMapping ProviderName or is not a configured provider"
+  expect-provider-not-listed: "is not a valid RoleMapping ProviderName or is not a configured provider"
 addedOn: 2026-09-08

@@ -1,0 +1,116 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, the ARN of an OpenID Connect provider: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Resources": {
+    "IP": {
+      "Type": "AWS::Cognito::IdentityPool",
+      "Properties": {
+        "AllowUnauthenticatedIdentities": false,
+        "OpenIdConnectProviderARNs": [
+          "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com/pfv"
+        ]
+      },
+      "DependsOn": "Oidc"
+    },
+    "Auth": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "cognito-identity.amazonaws.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "cognito-identity.amazonaws.com:aud": {
+                    "Ref": "IP"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Team": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "cognito-identity.amazonaws.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "cognito-identity.amazonaws.com:aud": {
+                    "Ref": "IP"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "A": {
+      "Type": "AWS::Cognito::IdentityPoolRoleAttachment",
+      "Properties": {
+        "IdentityPoolId": {
+          "Ref": "IP"
+        },
+        "Roles": {
+          "authenticated": {
+            "Fn::GetAtt": [
+              "Auth",
+              "Arn"
+            ]
+          }
+        },
+        "RoleMappings": {
+          "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com/pfv": {
+            "Type": "Rules",
+            "AmbiguousRoleResolution": "AuthenticatedRole",
+            "RulesConfiguration": {
+              "Rules": [
+                {
+                  "Claim": "locale",
+                  "MatchType": "Equals",
+                  "Value": "Sacramento",
+                  "RoleARN": {
+                    "Fn::GetAtt": [
+                      "Team",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Oidc": {
+      "Type": "AWS::IAM::OIDCProvider",
+      "Properties": {
+        "Url": "https://token.actions.githubusercontent.com/pfv",
+        "ClientIdList": [
+          "a"
+        ],
+        "ThumbprintList": [
+          "6938fd4d98bab03faadb97b34396831e3780aea1"
+        ]
+      }
+    }
+  }
+}

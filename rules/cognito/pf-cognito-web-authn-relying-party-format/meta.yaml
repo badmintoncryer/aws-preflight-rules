@@ -8,8 +8,9 @@ upstream: none
 benchRegion: us-east-1
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-08 us-east-1: fail template -> ROLLBACK_COMPLETE with \"RelyingPartyId contains invalid characters\"; pass template -> CREATE_COMPLETE"
+  evidence: "bench 2026-09-08 us-east-1: fail template -> ROLLBACK_COMPLETE with \"RelyingPartyId contains invalid characters\"; pass template -> CREATE_COMPLETE 2027-01-01 us-east-1: my_app.example.com, a,b.com, a!b.com, *.example.com and 例え.jp -> CREATE_FAILED \"RelyingPartyId contains invalid characters\"; Example.com, LOCALHOST, -a.example.com, a..example.com, example.com. and 192.168.0.1 -> CREATE_COMPLETE."
   expect: "RelyingPartyId contains invalid characters"
+  expect-underscore: "RelyingPartyId contains invalid characters"
 addedOn: 2026-09-08
 variants:
   - { path: "UserPoolTier", to: "LITE", why: "reviewed 2026-12-06 against https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cognito-userpool.html: the rule never reads UserPoolTier and the constraint it measured does not depend on it; with 'LITE' the same template is still rejected" }

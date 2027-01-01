@@ -8,8 +8,9 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-08 us-east-1: fail template -> \"Invalid ARN specified in the request\" (ROLLBACK_FAILED)"
+  evidence: "bench 2026-09-08 us-east-1: fail template -> \"Invalid ARN specified in the request\" (ROLLBACK_FAILED) 2027-01-01 us-east-1: with AWS and AWS_PROXY, a blank before the ARN or \"ARN:\" in upper case -> CREATE_FAILED \"Invalid role ARN\"; with HTTP and MOCK both are created. An empty value is created with AWS_PROXY, HTTP and MOCK."
   expect: "Invalid ARN specified in the request"
+  expect-role-padded: "Invalid role ARN"
 addedOn: 2026-09-08
 variants:
   - { path: "Integration.Type", to: "AWS", why: "reviewed 2026-12-06 against https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-apigateway-method-integration.html: the rule never reads Type and the constraint it measured does not depend on it; with 'AWS' the same template is still rejected" }

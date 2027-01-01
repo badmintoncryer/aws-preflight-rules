@@ -8,6 +8,7 @@ constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateR
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-06 us-east-1: fail template -> ROLLBACK_COMPLETE \"The requested bucket name did not include the account-regional namespace suffix, but the provided x-amz-bucket-namespace header value is account-regional. Specify -[accountId]-[region]-an as the bucket name suffix to create a bucket in your account-regional namespace, or remove the header.\"; pass template -> CREATE_COMPLETE"
+  evidence: "bench 2026-09-06 us-east-1: fail template -> ROLLBACK_COMPLETE \"The requested bucket name did not include the account-regional namespace suffix, but the provided x-amz-bucket-namespace header value is account-regional. Specify -[accountId]-[region]-an as the bucket name suffix to create a bucket in your account-regional namespace, or remove the header.\"; pass template -> CREATE_COMPLETE 2027-01-01 us-east-1: the suffix of another account, or of another Region -> CREATE_FAILED; CloudFormation says \"already exists\", and s3:CreateBucket gives the reason: \"the requested AWS Account ID '123456789012' does not match the caller's AWS Account ID\" and \"the requested region 'us-west-2' does not match the current region 'us-east-1'\"."
   expect: "The requested bucket name did not include the account-regional namespace suffix, but the provided x-amz-bucket-namespace header value is account-regional. Specify -[accountId]-[region]-an as the bucket name suffix to create a bucket in your account-regional namespace, or remove the header"
+  expect-other-region: "already exists"
 addedOn: 2026-09-06

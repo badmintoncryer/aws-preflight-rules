@@ -8,6 +8,7 @@ constraintSource: https://docs.cedarpolicy.com/policies/validation.html
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-26 us-east-1: fail -> ROLLBACK_COMPLETE, \"Invalid input (Service: VerifiedPermissions, Status Code: 400). At /definition: for policy `policy0`, unable to find an applicable action given the policy scope constraints.\"; pass (the same policy with principal and resource put back the right way round) -> CREATE_COMPLETE."
+  evidence: "bench 2026-09-26 us-east-1: fail -> ROLLBACK_COMPLETE, \"Invalid input (Service: VerifiedPermissions, Status Code: 400). At /definition: for policy `policy0`, unable to find an applicable action given the policy scope constraints.\"; pass (the same policy with principal and resource put back the right way round) -> CREATE_COMPLETE. 2027-01-01 us-east-1: action in with one action, with or without brackets, gives the same error; a group with one matching member, direct or nested -> CREATE_COMPLETE; a group without one gives the error too, which this rule does not report."
   expect: "At /definition: for policy `policy0`, unable to find an applicable action given the policy scope constraints"
+  expect-action-in: "At /definition: for policy `policy0`, unable to find an applicable action given the policy scope constraints"
 addedOn: 2026-09-26

@@ -184,10 +184,27 @@ _pf_ssmdc_params(name) := p if {
 	is_object(p)
 }
 
-# An Automation runbook also takes types such as AWS::EC2::Instance::Id and lists of them.
+# An Automation runbook also takes types of AWS resources, lists of them, and the
+# types of Azure and Google Cloud resources, which have a slash.
 _pf_ssmdc_aws_type(name, t) if {
 	_pf_ssmdc_type(name) in {"Automation", "Automation.ChangeTemplate"}
-	regex.match(`^(AWS::[A-Za-z0-9:]+|List<AWS::[A-Za-z0-9:]+>)$`, t)
+	regex.match(`^(AWS::.+|List<AWS::.+>|[^/]+/.+)$`, t)
+}
+
+# WARN: the user guide lists these, and AWS may add to them.
+violation contains make_diag_full("pf-ssm-document-content", "WARN", name,
+	sprintf("Properties.Content.parameters.%s.type", [pn]),
+	sprintf("parameter '%s' has type '%s', which is not one of the AWS types that the user guide lists; CreateDocument fails with \"Parameter type: %s is invalid\" for one it does not take", [pn, t, t]),
+	"Use AWS::EC2::Instance::Id, AWS::IAM::Role::Arn, AWS::S3::Bucket::Name, a List<> of them, or String",
+	"https://docs.aws.amazon.com/systems-manager/latest/userguide/populating-input-parameters.html") if {
+	some name in resources_of_type("AWS::SSM::Document")
+	some pn, def in _pf_ssmdc_params(name)
+	is_object(def)
+	t := object.get(def, "type", null)
+	is_string(t)
+	_pf_ssmdc_aws_type(name, t)
+	regex.match(`^(List<)?AWS::`, t)
+	not regex.match(`^(AWS::(EC2::Instance::Id|IAM::Role::Arn|S3::Bucket::Name)|List<AWS::(EC2::Instance::Id|IAM::Role::Arn|S3::Bucket::Name)>|AWS::SSM::CloudConnector::Id)$`, t)
 }
 
 _pf_ssmdc_ptypes := ["String", "StringList", "Boolean", "Integer", "MapList", "StringMap"]
