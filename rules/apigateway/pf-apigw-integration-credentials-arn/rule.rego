@@ -11,5 +11,8 @@ violation contains make_diag_full("pf-apigw-integration-credentials-arn", "ERROR
 	c := resolve(name, "Properties.Integration.Credentials")
 	is_string(c)
 	not input.resources[c]
-	not startswith(c, "arn:")
+
+	# an empty value, blanks around the ARN and upper case are accepted
+	trim_space(c) != ""
+	not startswith(lower(trim_space(c)), "arn:")
 }
