@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "the pass template of pf-route53-failover-alias-evaluate-target-health, which reached CREATE_COMPLETE, with true written as the string \"true\", which CloudFormation turns into the same boolean",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-route53-failover-alias-evaluate-target-health, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Resources": {

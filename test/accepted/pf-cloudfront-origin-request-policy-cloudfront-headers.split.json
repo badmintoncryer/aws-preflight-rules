@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "Headers is Fn::Split of a parameter; with the literal it replaces this is the pass template of pf-cloudfront-origin-request-policy-cloudfront-headers, which deploys",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-cloudfront-origin-request-policy-cloudfront-headers, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Resources": {

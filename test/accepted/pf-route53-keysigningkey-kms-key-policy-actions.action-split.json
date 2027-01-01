@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "the pass template of pf-route53-keysigningkey-kms-key-policy-principal, which reached CREATE_COMPLETE, with a split parameter in place of the list: with the same values AWS gets the same request",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-route53-keysigningkey-kms-key-policy-principal, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Resources": {

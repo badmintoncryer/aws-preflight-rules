@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "the pass template of pf-firehose-cloudwatch-log-processing-value, which reached CREATE_COMPLETE, with a parameter in place of one literal: with the same value AWS gets the same request",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-firehose-cloudwatch-log-processing-value, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Resources": {

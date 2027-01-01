@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "the pass template of pf-eks-podidentity-policy-requires-disable-session-tags deployed; CloudFormation turns \"true\" into the boolean",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-eks-podidentity-policy-requires-disable-session-tags, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Resources": {

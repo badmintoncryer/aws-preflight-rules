@@ -1,7 +1,7 @@
 {
   "AWSTemplateFormatVersion": "2010-09-09",
   "Metadata": {
-    "accepted": "the pass template of pf-elbv2-app-cookie-name deployed; with a cookie name in CookieName this is the same target group",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-elbv2-app-cookie-name, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Parameters": {

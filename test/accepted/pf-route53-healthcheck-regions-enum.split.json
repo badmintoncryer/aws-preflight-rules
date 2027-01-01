@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "the pass template of the rule was deployed with the same values written out",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-route53-healthcheck-regions-enum, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Parameters": {

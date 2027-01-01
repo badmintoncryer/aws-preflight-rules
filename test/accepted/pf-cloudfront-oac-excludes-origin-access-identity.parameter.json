@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "accepted": "OriginAccessIdentity is a parameter without a default; with the literal it replaces this is the pass template of pf-cloudfront-oac-excludes-origin-access-identity, which deploys",
+    "accepted": "Not deployed: with the same value given directly this is the pass template of pf-cloudfront-oac-excludes-origin-access-identity, and the evidence of that rule records only the rejection",
     "region": "us-east-1"
   },
   "Resources": {
