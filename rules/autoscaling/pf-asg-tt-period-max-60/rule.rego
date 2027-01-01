@@ -12,3 +12,15 @@ violation contains make_diag_full("pf-asg-tt-period-max-60", "ERROR", name,
 	n := _pf_aslib_num(name, "Properties.TargetTrackingConfiguration.CustomizedMetricSpecification.Period")
 	n > 60
 }
+
+# The same limit for the queries of Metrics: on the query and on its MetricStat.
+violation contains make_diag_full("pf-asg-tt-period-max-60", "ERROR", name,
+	sprintf("Properties.TargetTrackingConfiguration.CustomizedMetricSpecification.Metrics.%d.%s", [i, at]),
+	sprintf("Period %v is over 60 seconds; the policy create fails with \"A metric period greater than 60 isn't supported\"", [n]),
+	"Use a Period of 10, 30 or 60", _pf_asgttpm_url) if {
+	some name in resources_of_type("AWS::AutoScaling::ScalingPolicy")
+	some i, _ in _pf_aslib_arr(name, ["TargetTrackingConfiguration", "CustomizedMetricSpecification", "Metrics"])
+	some at in ["Period", "MetricStat.Period"]
+	n := _pf_aslib_num(name, sprintf("Properties.TargetTrackingConfiguration.CustomizedMetricSpecification.Metrics.%d.%s", [i, at]))
+	n > 60
+}

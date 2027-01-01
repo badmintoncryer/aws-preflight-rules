@@ -1,0 +1,15 @@
+id: pf-dynamodb-global-table-provisioned-read-settings
+service: dynamodb
+benchRegion: us-east-1
+resourceTypes: [AWS::DynamoDB::GlobalTable]
+severity: ERROR
+title: "Each replica of a PROVISIONED GlobalTable needs ReadProvisionedThroughputSettings"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-globaltable.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: fail -> CREATE_FAILED with \"You must specify ReadCapacityUnits or ReadCapacityAutoScalingSettings for each global table replica and each of its GSIs when BillingMode is Provisioned\". The pass template is the one of pf-dynamodb-global-table-provisioned-write-settings (bench 2026-09-08 us-east-1: CREATE_COMPLETE). Not measured: the read settings of an index of the replica"
+  expect: "You must specify ReadCapacityUnits or ReadCapacityAutoScalingSettings for each global table replica and each of its GSIs when BillingMode is Provisioned"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::DynamoDB::GlobalTable.Replicas.*.ReadProvisionedThroughputSettings"

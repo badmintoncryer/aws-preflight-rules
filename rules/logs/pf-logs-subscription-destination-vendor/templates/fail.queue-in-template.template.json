@@ -1,0 +1,29 @@
+{
+  "Resources": {
+    "G": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "RetentionInDays": 1
+      }
+    },
+    "Q": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {}
+    },
+    "F": {
+      "Type": "AWS::Logs::SubscriptionFilter",
+      "Properties": {
+        "LogGroupName": {
+          "Ref": "G"
+        },
+        "FilterPattern": "",
+        "DestinationArn": {
+          "Fn::GetAtt": [
+            "Q",
+            "Arn"
+          ]
+        }
+      }
+    }
+  }
+}

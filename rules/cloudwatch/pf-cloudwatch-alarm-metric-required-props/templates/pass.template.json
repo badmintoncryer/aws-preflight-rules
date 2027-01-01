@@ -1,0 +1,16 @@
+{
+  "Resources": {
+    "A": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "ComparisonOperator": "GreaterThanThreshold",
+        "EvaluationPeriods": 1,
+        "MetricName": "EsvCw",
+        "Namespace": "EsvProbe",
+        "Statistic": "Average",
+        "Period": 60,
+        "Threshold": 1
+      }
+    }
+  }
+}

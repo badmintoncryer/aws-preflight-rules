@@ -1,0 +1,20 @@
+id: pf-cloudwatch-alarm-metric-required-props
+service: cloudwatch
+benchRegion: us-east-1
+resourceTypes: [AWS::CloudWatch::Alarm]
+severity: ERROR
+title: "An alarm on MetricName needs Namespace, Period, a statistic, ComparisonOperator and EvaluationPeriods"
+constraintSource: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: pass template -> CREATE_COMPLETE; the pass template without one property -> CREATE_FAILED. Period: Period must not be null. no-statistic (Statistic): PutMetricAlarm request should have a Statistic parameter. Namespace: Namespace must not be blank. ComparisonOperator: ComparisonOperator must be one of GreaterThanOrEqualToThreshold, GreaterThanThreshold, LessThanThreshold, LessThanOrEqualToThreshold. EvaluationPeriods: PutMetricAlarm request should have valid EvaluationPeriods parameter"
+  expect: "Period must not be null"
+  expect-no-statistic: "PutMetricAlarm request should have a Statistic parameter"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::CloudWatch::Alarm.Period"
+  - "AWS::CloudWatch::Alarm.Statistic"
+  - "AWS::CloudWatch::Alarm.Namespace"
+  - "AWS::CloudWatch::Alarm.ComparisonOperator"
+  - "AWS::CloudWatch::Alarm.EvaluationPeriods"

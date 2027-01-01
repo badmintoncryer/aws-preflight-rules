@@ -1,0 +1,16 @@
+id: pf-apigwv2-route-custom-authorizer-id
+service: apigatewayv2
+benchRegion: us-east-1
+resourceTypes: [AWS::ApiGatewayV2::Route]
+severity: ERROR
+title: "CUSTOM authorization needs an AuthorizerId"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigatewayv2-route.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: fail (HTTP API) -> CREATE_FAILED with \"Invalid authorizer ID specified. Setting the authorization type to CUSTOM or COGNITO_USER_POOLS requires a valid authorizer\"; websocket ($connect of a WebSocket API) -> the same message. No deployment of the pass template is recorded"
+  expect: "Invalid authorizer ID specified. Setting the authorization type to CUSTOM or COGNITO_USER_POOLS requires a valid authorizer"
+  expect-websocket: "Invalid authorizer ID specified. Setting the authorization type to CUSTOM or COGNITO_USER_POOLS requires a valid authorizer"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::ApiGatewayV2::Route.AuthorizerId"

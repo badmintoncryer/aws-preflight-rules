@@ -62,3 +62,25 @@ violation contains make_diag_full("pf-secretsmanager-rotation-lambda", "ERROR", 
 	parts[2] == "lambda"
 	parts[3] != region
 }
+
+_pf_smrl_format := "Invalid rotation Lambda ARN. Ensure the ARN matches format arn:aws:lambda:<region>:<account>:function:<functionName>."
+
+# The Ref of a function is its name.
+violation contains make_diag_full("pf-secretsmanager-rotation-lambda", "ERROR", name,
+	"Properties.RotationLambdaARN",
+	sprintf("RotationLambdaARN is the Ref of %s, which is the function name; RotateSecret fails with \"%s\"", [a.__ref, _pf_smrl_format]),
+	_pf_smrl_fix, _pf_smrl_url) if {
+	some name in resources_of_type("AWS::SecretsManager::RotationSchedule")
+	a := _pf_smrl_props(name).RotationLambdaARN
+	a.__kind == "resource"
+	a.__ref in resources_of_type("AWS::Lambda::Function")
+}
+
+violation contains make_diag_full("pf-secretsmanager-rotation-lambda", "ERROR", name,
+	"Properties.RotationLambdaARN",
+	sprintf("RotationLambdaARN is an ARN of '%s'; RotateSecret fails with \"%s\"", [parts[2], _pf_smrl_format]),
+	_pf_smrl_fix, _pf_smrl_url) if {
+	some name in resources_of_type("AWS::SecretsManager::RotationSchedule")
+	parts := _pf_smrl_arn(resolve(name, "Properties.RotationLambdaARN"))
+	parts[2] != "lambda"
+}

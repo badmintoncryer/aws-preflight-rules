@@ -1,7 +1,7 @@
 id: pf-iam-name-format
 service: iam
 benchRegion: us-east-1
-resourceTypes: [AWS::IAM::Role, AWS::IAM::User, AWS::IAM::Group, AWS::IAM::ManagedPolicy]
+resourceTypes: [AWS::IAM::Role, AWS::IAM::User, AWS::IAM::Group, AWS::IAM::ManagedPolicy, AWS::IAM::Policy, AWS::IAM::RolePolicy, AWS::IAM::UserPolicy, AWS::IAM::GroupPolicy, AWS::IAM::InstanceProfile]
 severity: ERROR
 title: IAM entity names allow only alphanumerics and +=,.@-_
 constraintSource: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html
@@ -9,6 +9,7 @@ upstream: none
 repro:
   expect-inline-policy: "The specified value for policyName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_"
   method: real-deploy
-  evidence: "bench 2026-09-04 us-east-1: RoleName '\u30c6\u30b9\u30c8\u7528' -> \"The specified value for roleName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_-\"; UserName '\u30c6\u30b9\u30c8\u7528' -> same message for userName; an inline Policies[].PolicyName '\u30c6\u30b9\u30c8\u7528' and a ManagedPolicyName '\u30c6\u30b9\u30c8\u7528' -> same message for policyName. All ROLLBACK_COMPLETE. The engine enforces the 64-character maximum (F3033) but no character set. bench 2026-12-22 us-east-1: the fail template (ManagedPolicyName) and the inline-policy one (Role Policies[].PolicyName) -> \"The specified value for policyName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_-\" (ROLLBACK_COMPLETE)."
+  evidence: "bench 2026-09-04 us-east-1: RoleName '\u30c6\u30b9\u30c8\u7528' -> \"The specified value for roleName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_-\"; UserName '\u30c6\u30b9\u30c8\u7528' -> same message for userName; an inline Policies[].PolicyName '\u30c6\u30b9\u30c8\u7528' and a ManagedPolicyName '\u30c6\u30b9\u30c8\u7528' -> same message for policyName. All ROLLBACK_COMPLETE. The engine enforces the 64-character maximum (F3033) but no character set. bench 2026-12-22 us-east-1: the fail template (ManagedPolicyName) and the inline-policy one (Role Policies[].PolicyName) -> \"The specified value for policyName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_-\" (ROLLBACK_COMPLETE).; probe 2026-12-31 us-east-1: standalone-policy (AWS::IAM::RolePolicy with a Japanese PolicyName) -> The specified value for policyName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_-. AWS::IAM::Policy, UserPolicy and GroupPolicy got the same answer, and InstanceProfileName got Member must satisfy regular expression pattern: [\\w+=,.@-]+"
   expect: "The specified value for policyName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_"
+  expect-standalone-policy: "The specified value for policyName is invalid. It must contain only alphanumeric characters and/or the following: +=,.@_-"
 addedOn: 2026-09-04

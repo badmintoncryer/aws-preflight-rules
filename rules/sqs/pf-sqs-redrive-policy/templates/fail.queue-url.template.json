@@ -1,0 +1,19 @@
+{
+  "Resources": {
+    "DLQ": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {}
+    },
+    "A": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Ref": "DLQ"
+          },
+          "maxReceiveCount": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+id: pf-apigw-lambda-authorizer-uri-required
+service: apigateway
+benchRegion: us-east-1
+resourceTypes: [AWS::ApiGateway::Authorizer]
+severity: ERROR
+title: "TOKEN and REQUEST authorizers need AuthorizerUri"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigateway-authorizer.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: fail (TOKEN) -> CREATE_FAILED with \"AuthorizerUri cannot be empty\"; request (REQUEST) -> the same message. TOKEN with the URI, and COGNITO_USER_POOLS without one -> CREATE_COMPLETE"
+  expect: "AuthorizerUri cannot be empty"
+  expect-request: "AuthorizerUri cannot be empty"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::ApiGateway::Authorizer.AuthorizerUri"

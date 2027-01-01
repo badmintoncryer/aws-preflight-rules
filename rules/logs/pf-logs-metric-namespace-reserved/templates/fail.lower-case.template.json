@@ -1,0 +1,26 @@
+{
+  "Resources": {
+    "G": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "RetentionInDays": 1
+      }
+    },
+    "F": {
+      "Type": "AWS::Logs::MetricFilter",
+      "Properties": {
+        "LogGroupName": {
+          "Ref": "G"
+        },
+        "FilterPattern": "ERROR",
+        "MetricTransformations": [
+          {
+            "MetricName": "m",
+            "MetricNamespace": "aws/Custom",
+            "MetricValue": "1"
+          }
+        ]
+      }
+    }
+  }
+}

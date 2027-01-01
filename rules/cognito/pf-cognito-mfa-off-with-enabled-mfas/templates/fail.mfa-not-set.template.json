@@ -1,0 +1,12 @@
+{
+  "Resources": {
+    "P": {
+      "Type": "AWS::Cognito::UserPool",
+      "Properties": {
+        "EnabledMfas": [
+          "SOFTWARE_TOKEN_MFA"
+        ]
+      }
+    }
+  }
+}

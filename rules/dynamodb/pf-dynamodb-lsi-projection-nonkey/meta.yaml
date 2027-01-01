@@ -1,0 +1,17 @@
+id: pf-dynamodb-lsi-projection-nonkey
+service: dynamodb
+benchRegion: us-east-1
+resourceTypes: [AWS::DynamoDB::Table]
+severity: ERROR
+title: "NonKeyAttributes of a local secondary index goes with INCLUDE, and only with INCLUDE"
+constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-dynamodb-table-projection.html
+upstream: none
+repro:
+  method: real-deploy
+  evidence: "probe 2026-12-31 us-east-1: fail -> CREATE_FAILED with \"One or more parameter values were invalid: ProjectionType is INCLUDE, but NonKeyAttributes is not specified\"; all-with-attributes -> \"One or more parameter values were invalid: ProjectionType is ALL, but NonKeyAttributes is specified\"; keys-only-with-attributes -> \"One or more parameter values were invalid: ProjectionType is KEYS_ONLY, but NonKeyAttributes is specified\". A local index with INCLUDE and 20 attributes -> CREATE_COMPLETE. Not deployed: the pass template with one attribute, and NonKeyAttributes []"
+  expect: "One or more parameter values were invalid: ProjectionType is INCLUDE, but NonKeyAttributes is not specified"
+  expect-all-with-attributes: "One or more parameter values were invalid: ProjectionType is ALL, but NonKeyAttributes is specified"
+  expect-keys-only-with-attributes: "One or more parameter values were invalid: ProjectionType is KEYS_ONLY, but NonKeyAttributes is specified"
+addedOn: 2027-01-01
+omissionFails:
+  - "AWS::DynamoDB::Table.LocalSecondaryIndexes.*.Projection.NonKeyAttributes"

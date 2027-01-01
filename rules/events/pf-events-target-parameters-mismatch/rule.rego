@@ -22,6 +22,20 @@ _pf_evtpm_service(arn) := parts[2] if {
 	count(parts) > 2
 }
 
+# The target created by this template: its ARN is known only at deploy time, its service is not.
+_pf_evtpm_types := {
+	"AWS::SQS::Queue": "sqs",
+	"AWS::SNS::Topic": "sns",
+	"AWS::Lambda::Function": "lambda",
+	"AWS::StepFunctions::StateMachine": "states",
+	"AWS::Kinesis::Stream": "kinesis",
+	"AWS::KinesisFirehose::DeliveryStream": "firehose",
+}
+
+_pf_evtpm_target(arn) := [arn, _pf_evtpm_service(arn)] if is_string(arn)
+
+_pf_evtpm_target(arn) := [id, _pf_evtpm_types[input.resources[id].resourceType]] if id := arn.__ref
+
 violation contains make_diag_full("pf-events-target-parameters-mismatch", "ERROR", name,
 	sprintf("Properties.Targets.%d.%s", [t.index, block]),
 	sprintf("%s is only valid on a %v target but '%s' points at %s; PutTargets fails with \"Parameter(s) %s not supported for target: %s\"", [block, sort(allowed), tid, arn, block, tid]),
@@ -34,9 +48,8 @@ violation contains make_diag_full("pf-events-target-parameters-mismatch", "ERROR
 	object.get(t.value, block, "__pf_absent") != "__pf_absent"
 	# An empty SageMakerPipelineParameters counts as absent; an empty HttpParameters is still rejected (#573).
 	not _pf_evtpm_empty(block, t.value[block])
-	arn := object.get(t.value, "Arn", null)
-	is_string(arn)
-	not _pf_evtpm_service(arn) in allowed
+	[arn, service] := _pf_evtpm_target(object.get(t.value, "Arn", null))
+	not service in allowed
 	tid := object.get(t.value, "Id", "<target>")
 }
 

@@ -23,8 +23,13 @@ violation contains make_diag_full("pf-cognito-oauth-callback-required", "ERROR",
 	"Add at least one callback URL",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cognito-userpoolclient.html") if {
 	some name in resources_of_type("AWS::Cognito::UserPoolClient")
-	coerce_to_bool(resolve(name, "Properties.AllowedOAuthFlowsUserPoolClient")) == true
+	_pf_cogocr_flows_judged(name)
 	some f in flatten_list(name, "Properties.AllowedOAuthFlows")
 	f.value in {"code", "implicit"}
 	_pf_cogocr_absent(name, "CallbackURLs")
 }
+
+_pf_cogocr_flows_judged(name) if coerce_to_bool(resolve(name, "Properties.AllowedOAuthFlowsUserPoolClient")) == true
+
+# The flows are judged without AllowedOAuthFlowsUserPoolClient too. An explicit false was not measured.
+_pf_cogocr_flows_judged(name) if _pf_doc_unset(_pf_doc(name, "Properties"), "AllowedOAuthFlowsUserPoolClient")

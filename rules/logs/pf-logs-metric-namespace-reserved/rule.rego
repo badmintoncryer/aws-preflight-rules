@@ -14,5 +14,7 @@ violation contains make_diag_full("pf-logs-metric-namespace-reserved", "ERROR", 
 	is_object(transform)
 	ns := object.get(transform, "MetricNamespace", null)
 	is_string(ns)
-	startswith(ns, "AWS/")
+
+	# In any letter case: aws/Custom and Aws/Custom are refused too.
+	startswith(lower(ns), "aws/")
 }

@@ -22,6 +22,23 @@ _pf_iamname_bad contains _pf_iamname_prop("AWS::IAM::Group", "GroupName")
 
 _pf_iamname_bad contains _pf_iamname_prop("AWS::IAM::ManagedPolicy", "ManagedPolicyName")
 
+# The stand-alone policy resources and the instance profile.
+_pf_iamname_bad contains [name, path, v] if {
+	some [t, prop] in [
+		["AWS::IAM::Policy", "PolicyName"],
+		["AWS::IAM::RolePolicy", "PolicyName"],
+		["AWS::IAM::UserPolicy", "PolicyName"],
+		["AWS::IAM::GroupPolicy", "PolicyName"],
+		["AWS::IAM::InstanceProfile", "InstanceProfileName"],
+	]
+	some name in resources_of_type(t)
+	path := sprintf("Properties.%s", [prop])
+	v := _pf_lit(name, path)
+	is_string(v)
+	v != ""
+	not regex.match(_pf_iamname_pat, v)
+}
+
 _pf_iamname_bad contains [name, path, v] if {
 	some t in {"AWS::IAM::Role", "AWS::IAM::User", "AWS::IAM::Group"}
 	some name in resources_of_type(t)

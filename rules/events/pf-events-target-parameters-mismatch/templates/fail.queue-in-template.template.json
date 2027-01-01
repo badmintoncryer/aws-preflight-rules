@@ -1,0 +1,27 @@
+{
+  "Resources": {
+    "Q": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {}
+    },
+    "X": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "ScheduleExpression": "rate(1 day)",
+        "State": "DISABLED",
+        "Targets": [
+          {
+            "Id": "t1",
+            "Arn": {
+              "Fn::GetAtt": "Q.Arn"
+            },
+            "BatchParameters": {
+              "JobDefinition": "d",
+              "JobName": "n"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

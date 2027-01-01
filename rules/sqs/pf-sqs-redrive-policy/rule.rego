@@ -79,3 +79,14 @@ violation contains make_diag_full("pf-sqs-redrive-policy", "ERROR", name,
 	is_string(raw)
 	not _pf_sqsrp_json_object(raw)
 }
+
+# The Ref of a queue is its URL.
+violation contains make_diag_full("pf-sqs-redrive-policy", "ERROR", name,
+	"Properties.RedrivePolicy.deadLetterTargetArn",
+	sprintf("deadLetterTargetArn is the Ref of %s, which is the queue URL; CreateQueue fails with \"Invalid value for deadLetterTargetArn.\"", [arn.__ref]),
+	_pf_sqsrp_fix, _pf_sqsrp_url) if {
+	some name in resources_of_type("AWS::SQS::Queue")
+	arn := _pf_sqsrp_pol(name).deadLetterTargetArn
+	arn.__kind == "resource"
+	arn.__ref in resources_of_type("AWS::SQS::Queue")
+}

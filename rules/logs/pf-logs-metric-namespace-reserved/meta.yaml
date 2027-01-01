@@ -7,6 +7,7 @@ constraintSource: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReferen
 upstream: none
 repro:
   method: real-deploy
-  evidence: "bench 2026-09-08 ap-northeast-1: fail -> ROLLBACK_COMPLETE with \"Invalid request provided: AWS::Logs::MetricFilter. Metric namespaces starting with AWS/ are reserved for AWS.\"; pass -> CREATE_COMPLETE. api probe 2026-09-08 us-east-1: PutMetricFilter with MetricNamespace \"AWS/Custom\" -> \"Metric namespaces starting with AWS/ are reserved for AWS.\" Bare engine clean (pf-cloudwatch-metric-namespace-ascii only covers the character set)."
+  evidence: "bench 2026-09-08 ap-northeast-1: fail -> ROLLBACK_COMPLETE with \"Invalid request provided: AWS::Logs::MetricFilter. Metric namespaces starting with AWS/ are reserved for AWS.\"; pass -> CREATE_COMPLETE. api probe 2026-09-08 us-east-1: PutMetricFilter with MetricNamespace \"AWS/Custom\" -> \"Metric namespaces starting with AWS/ are reserved for AWS.\" Bare engine clean (pf-cloudwatch-metric-namespace-ascii only covers the character set).; probe 2026-12-31 us-east-1: lower-case (aws/Custom) -> AWS::Logs::MetricFilter. Metric namespaces starting with AWS/ are reserved for AWS; Aws/Custom -> the same message"
   expect: "AWS::Logs::MetricFilter. Metric namespaces starting with AWS/ are reserved for AWS"
+  expect-lower-case: "AWS::Logs::MetricFilter. Metric namespaces starting with AWS/ are reserved for AWS"
 addedOn: 2026-09-08
