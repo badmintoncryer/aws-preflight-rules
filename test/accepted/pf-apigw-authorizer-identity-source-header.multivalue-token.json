@@ -1,0 +1,30 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, a TOKEN authorizer on method.request.multivalueheader.Auth: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Authorizer",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Name": "a0",
+        "Type": "TOKEN",
+        "IdentitySource": "method.request.multivalueheader.Auth",
+        "AuthorizerUri": {
+          "Fn::Sub": "arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:f/invocations"
+        }
+      }
+    }
+  }
+}

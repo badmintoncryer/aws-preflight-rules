@@ -1,0 +1,32 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, a COGNITO authorizer on method.request.multivalueheader.Auth: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Api": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}"
+        }
+      }
+    },
+    "X0": {
+      "Type": "AWS::ApiGateway::Authorizer",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "Api"
+        },
+        "Name": "a0",
+        "Type": "COGNITO_USER_POOLS",
+        "IdentitySource": "method.request.multivalueheader.Auth",
+        "ProviderARNs": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/us-east-1_abc123"
+          }
+        ]
+      }
+    }
+  }
+}

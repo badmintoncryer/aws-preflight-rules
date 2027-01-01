@@ -18,8 +18,9 @@ violation contains make_diag_full("pf-apigw-authorizer-identity-source-header", 
 	is_string(s)
 	s != ""
 
+	# multivalueheader is accepted for both types (measured 2027-01-01).
 	# Only the start is judged. What may follow the header name was not measured.
-	not regex.match(`^method\.request\.header\.[a-zA-Z0-9._-]`, s)
+	not regex.match(`^method\.request\.(header|multivalueheader)\.[a-zA-Z0-9._-]`, s)
 }
 
 # pf-apigw-token-authorizer-identity-source has the same for TOKEN.
