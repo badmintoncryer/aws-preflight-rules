@@ -7,11 +7,10 @@ import rego.v1
 # DryRun with STRICT_ORDER: the first six below are accepted one at a time; aws:pass,
 # aws:drop, aws:reject_strict, AWS:DROP_STRICT and drop_strict answer
 # "StatefulDefaultActions has invalid action, parameter: [<value>], context:
-# StatefulDefaultActions"). The drop form of the two *_to_server values was accepted
-# on 2027-01-01, and a deployed template has the alert form. Which of them may be combined is
+# StatefulDefaultActions"). aws:drop_established_app_layer_to_server was accepted on
+# 2027-01-01, and a deployed template has its alert form. Which of them may be combined is
 # pf-networkfirewall-policy-stateful-default-one-drop / -compatible.
-# AWS adds forms of the four (*_app_layer, *_app_layer_to_server), so a suffix passes.
-_pf_nfwpsdv_valid(a) if regex.match(`^aws:(drop|alert)_(strict|established)(_[a-z_]+)?$`, a)
+_pf_nfwpsdv_valid(a) if regex.match(`^aws:(drop|alert)_(strict|established(_app_layer(_to_server)?)?)$`, a)
 
 violation contains make_diag_full("pf-networkfirewall-policy-stateful-default-action-valid", "ERROR", name,
 	"Properties.FirewallPolicy.StatefulDefaultActions",

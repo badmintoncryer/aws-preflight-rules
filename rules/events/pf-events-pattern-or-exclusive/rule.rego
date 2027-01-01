@@ -2,7 +2,7 @@ package cdk_preflight
 
 import rego.v1
 
-# With fewer than two branches, $or is not an operator but a field name, and
+# With one branch, $or is not an operator but a field name, and
 # EventBridge reads the object in it as a matcher: "Unrecognized match type
 # <key>". Measured 2026-09-07, events:PutRule, us-east-1: $or alone (top level or
 # nested) is accepted, one branch beside another key is not. Measured 2027-01-01:
@@ -18,7 +18,7 @@ violation contains make_diag_full("pf-events-pattern-or-exclusive", "ERROR", nam
 	branches := object.get(n, "$or", null)
 	is_array(branches)
 	_pf_countable_items(branches)
-	count(branches) < 2
+	count(branches) == 1
 	siblings := {k | some k, v in n; k != "$or"}
 	count(siblings) > 0
 }
