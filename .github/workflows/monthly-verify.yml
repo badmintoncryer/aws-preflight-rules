@@ -53,7 +53,7 @@ jobs:
       - *checkout
       - &credentials
         name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
         with:
           role-to-assume: arn:aws:iam::502761806921:role/cdkpf-monthly-verify
           aws-region: ap-northeast-1
@@ -67,7 +67,7 @@ jobs:
         run: mkdir -p bench/out && python3 bench/leftovers.py snapshot --out bench/out/baseline.json
       - name: Upload snapshot
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: baseline
           path: bench/out/baseline.json
@@ -94,7 +94,7 @@ jobs:
         run: bash bench/verify-all.sh "$SERVICE"
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: verify-${{ matrix.service }}
           path: |
@@ -118,14 +118,14 @@ jobs:
       - *branch
       - *credentials
       - name: Download results
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: verify-*
           path: bench/ # the artifacts hold out/ and logs/
           merge-multiple: true
       - name: Download snapshot
         continue-on-error: true
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: baseline
           path: bench/out/
@@ -134,7 +134,7 @@ jobs:
       - name: Check for leftovers
         if: '!cancelled()'
         run: python3 bench/leftovers.py check --baseline bench/out/baseline.json --delete | tee -a bench/out/sweep.log || true
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24
       - run: npm ci

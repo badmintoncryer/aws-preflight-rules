@@ -34,7 +34,7 @@ jobs:
           echo "running=$n" | tee -a "$GITHUB_OUTPUT"
       - name: Configure AWS credentials
         if: steps.monthly.outputs.running == '0'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
         with:
           role-to-assume: arn:aws:iam::502761806921:role/cdkpf-monthly-verify
           aws-region: ap-northeast-1
