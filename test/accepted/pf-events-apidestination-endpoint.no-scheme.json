@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "accepted": "a reviewer of cloudformation enhanced schemas deployed the shape in us-east-1 and reported CREATE_COMPLETE on 2027-01-01; not deployed for this rule",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "C": {
+      "Type": "AWS::Events::Connection",
+      "Properties": {
+        "AuthorizationType": "API_KEY",
+        "AuthParameters": {
+          "ApiKeyAuthParameters": {
+            "ApiKeyName": "k",
+            "ApiKeyValue": "v"
+          }
+        }
+      }
+    },
+    "D": {
+      "Type": "AWS::Events::ApiDestination",
+      "Properties": {
+        "ConnectionArn": {
+          "Fn::GetAtt": [
+            "C",
+            "Arn"
+          ]
+        },
+        "HttpMethod": "GET",
+        "InvocationEndpoint": "example.com/x"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Metadata": {
+    "accepted": "a reviewer of cloudformation enhanced schemas deployed the shape in us-east-1 and reported CREATE_COMPLETE on 2027-01-01; not deployed for this rule",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "T": {
+      "Type": "AWS::DynamoDB::GlobalTable",
+      "Properties": {
+        "TableName": "arn:aws:dynamodb:us-east-1:123456789012:table/t1",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "a",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "a",
+            "KeyType": "HASH"
+          }
+        ],
+        "Replicas": [
+          {
+            "Region": "us-east-1"
+          }
+        ]
+      }
+    }
+  }
+}

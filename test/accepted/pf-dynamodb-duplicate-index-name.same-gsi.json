@@ -1,0 +1,64 @@
+{
+  "Metadata": {
+    "accepted": "a reviewer of cloudformation enhanced schemas deployed the shape in us-east-1 and reported CREATE_COMPLETE on 2027-01-01; not deployed for this rule",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "T": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "a",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "b",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "c",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "a",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "b",
+            "KeyType": "RANGE"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "i",
+            "KeySchema": [
+              {
+                "AttributeName": "c",
+                "KeyType": "HASH"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            }
+          },
+          {
+            "IndexName": "i",
+            "KeySchema": [
+              {
+                "AttributeName": "c",
+                "KeyType": "HASH"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

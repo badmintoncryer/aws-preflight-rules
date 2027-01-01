@@ -5,7 +5,7 @@ import rego.v1
 _pf_ddbdin_url := "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-table.html"
 
 # Duplicates within the same index list only; a GSI/LSI cross-list clash was
-# not measured (issue #21).
+# not measured (issue #21). Two entries that are the same throughout are accepted.
 violation contains make_diag_full("pf-dynamodb-duplicate-index-name", "ERROR", name,
 	sprintf("Properties.%s.%d.IndexName", [prop, b.index]),
 	sprintf("Index name '%s' is used more than once; CreateTable fails with \"Duplicate index name\"", [iname]),
@@ -19,4 +19,5 @@ violation contains make_diag_full("pf-dynamodb-duplicate-index-name", "ERROR", n
 	iname := object.get(a.value, "IndexName", null)
 	is_string(iname)
 	object.get(b.value, "IndexName", null) == iname
+	a.value != b.value
 }

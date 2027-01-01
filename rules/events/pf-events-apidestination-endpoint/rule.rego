@@ -20,6 +20,9 @@ violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", 
 	not input.resources[ep]
 	# the scheme is case-insensitive: HTTPS://example.com/x was created
 	not startswith(lower(ep), "https://")
+
+	# and may be left out: example.com/x was created
+	contains(ep, "://")
 }
 
 violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", name,

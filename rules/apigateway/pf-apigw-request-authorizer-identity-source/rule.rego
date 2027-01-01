@@ -4,7 +4,7 @@ import rego.v1
 
 # REQUEST authorizers take a comma-separated list of mapping expressions; the
 # TOKEN case is pf-apigw-token-authorizer-identity-source.
-_pf_apgrais_ok(s) if regex.match(`^(method\.request\.(header|querystring|path)\.[^ ]+|context\.[^ ]+|stageVariables\.[^ ]+)$`, s)
+_pf_apgrais_ok(s) if regex.match(`^(method\.request\.(header|querystring|multivalueheader|multivaluequerystring|path)\.[^ ]+|context\.[^ ]+|stageVariables\.[^ ]+)$`, s)
 
 violation contains make_diag_full("pf-apigw-request-authorizer-identity-source", "ERROR", name,
 	"Properties.IdentitySource",

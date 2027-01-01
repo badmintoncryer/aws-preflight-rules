@@ -1,0 +1,26 @@
+{
+  "Metadata": {
+    "accepted": "a reviewer of cloudformation enhanced schemas deployed the shape in us-east-1 and reported CREATE_COMPLETE on 2027-01-01; not deployed for this rule",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "A": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": "a"
+      }
+    },
+    "Z": {
+      "Type": "AWS::ApiGateway::Authorizer",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "A"
+        },
+        "Name": "z",
+        "Type": "REQUEST",
+        "IdentitySource": "method.request.multivalueheader.Auth",
+        "AuthorizerUri": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:123456789012:function:f/invocations"
+      }
+    }
+  }
+}
