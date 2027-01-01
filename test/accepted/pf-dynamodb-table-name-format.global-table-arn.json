@@ -1,13 +1,15 @@
 {
   "Metadata": {
-    "accepted": "a reviewer of cloudformation enhanced schemas deployed the shape in us-east-1 and reported CREATE_COMPLETE on 2027-01-01; not deployed for this rule",
+    "accepted": "deployed on 2027-01-01 in a stack without tags: CREATE_COMPLETE. With a stack tag it is rejected, which the rule warns about",
     "region": "us-east-1"
   },
   "Resources": {
     "T": {
       "Type": "AWS::DynamoDB::GlobalTable",
       "Properties": {
-        "TableName": "arn:aws:dynamodb:us-east-1:123456789012:table/t1",
+        "TableName": {
+          "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/t1"
+        },
         "BillingMode": "PAY_PER_REQUEST",
         "AttributeDefinitions": [
           {

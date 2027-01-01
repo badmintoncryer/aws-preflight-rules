@@ -36,11 +36,12 @@ violation contains make_diag_full("pf-dynamodb-table-name-format", "ERROR", name
 	some [name, n] in _pf_ddbname_bad
 }
 
-# A stack with a tag was refused for this name on 2026-12-31, and a reviewer of the
-# enhanced schemas reported a CREATE_COMPLETE for it. What differs is not known.
+# WARN: with the ARN of its own account and Region as the name, the create succeeds
+# in a stack without tags and fails in one with tags. A template does not show the
+# tags of its stack (both measured 2027-01-01, us-east-1).
 violation contains make_diag_full("pf-dynamodb-table-name-format", "WARN", name,
 	"Properties.TableName",
-	sprintf("TableName '%s' of a global table is an ARN; the create may fail with \"Provided Arn is not a DynamoDB resource arn\", as it did in a stack with tags", [n]),
+	sprintf("TableName '%s' of a global table is an ARN; in a stack with tags the create fails with \"Provided Arn is not a DynamoDB resource arn\"", [n]),
 	"Use the name of the table instead of its ARN",
 	"https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html") if {
 	some name in resources_of_type("AWS::DynamoDB::GlobalTable")
