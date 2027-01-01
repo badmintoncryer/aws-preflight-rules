@@ -2,7 +2,7 @@ id: pf-batch-ce-state-enabled
 service: batch
 resourceTypes: [AWS::Batch::ComputeEnvironment]
 benchRegion: us-east-1
-severity: ERROR
+severity: WARN
 title: A compute environment must be created in the ENABLED state
 constraintSource: https://docs.aws.amazon.com/batch/latest/APIReference/API_CreateComputeEnvironment.html
 upstream: none

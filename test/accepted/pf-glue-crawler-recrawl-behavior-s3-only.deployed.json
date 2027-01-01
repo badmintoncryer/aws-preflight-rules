@@ -1,0 +1,137 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Main": {
+      "Type": "AWS::Glue::Crawler",
+      "Properties": {
+        "Role": {
+          "Fn::GetAtt": [
+            "GRole",
+            "Arn"
+          ]
+        },
+        "Targets": {
+          "CatalogTargets": [
+            {
+              "DatabaseName": "pfvcrawldb",
+              "Tables": [
+                "events"
+              ],
+              "EventQueueArn": {
+                "Fn::GetAtt": [
+                  "Q",
+                  "Arn"
+                ]
+              }
+            }
+          ]
+        },
+        "SchemaChangePolicy": {
+          "DeleteBehavior": "LOG",
+          "UpdateBehavior": "LOG"
+        },
+        "RecrawlPolicy": {
+          "RecrawlBehavior": "CRAWL_EVENT_MODE"
+        }
+      },
+      "DependsOn": [
+        "Tb"
+      ]
+    },
+    "B": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "Q": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "pfv-crawl-events"
+      }
+    },
+    "Db": {
+      "Type": "AWS::Glue::Database",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseInput": {
+          "Name": "pfvcrawldb"
+        }
+      }
+    },
+    "Tb": {
+      "Type": "AWS::Glue::Table",
+      "Properties": {
+        "CatalogId": {
+          "Ref": "AWS::AccountId"
+        },
+        "DatabaseName": {
+          "Ref": "Db"
+        },
+        "TableInput": {
+          "Name": "events",
+          "TableType": "EXTERNAL_TABLE",
+          "Parameters": {
+            "classification": "json"
+          },
+          "StorageDescriptor": {
+            "Location": {
+              "Fn::Sub": "s3://${B}/events/"
+            },
+            "Columns": [
+              {
+                "Name": "a",
+                "Type": "string"
+              }
+            ],
+            "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+            "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+            "SerdeInfo": {
+              "SerializationLibrary": "org.openx.data.jsonserde.JsonSerDe"
+            }
+          }
+        }
+      }
+    },
+    "GRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "glue.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
+        ],
+        "Policies": [
+          {
+            "PolicyName": "p",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:*",
+                    "s3:*"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

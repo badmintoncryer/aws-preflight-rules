@@ -1,0 +1,34 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01 in a stack without tags: CREATE_COMPLETE. With a stack tag it is rejected, which the rule warns about",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "T": {
+      "Type": "AWS::DynamoDB::GlobalTable",
+      "Properties": {
+        "TableName": {
+          "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/t1"
+        },
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "a",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "a",
+            "KeyType": "HASH"
+          }
+        ],
+        "Replicas": [
+          {
+            "Region": "us-east-1"
+          }
+        ]
+      }
+    }
+  }
+}

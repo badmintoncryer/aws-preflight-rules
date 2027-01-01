@@ -1,0 +1,111 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "IP": {
+      "Type": "AWS::Cognito::IdentityPool",
+      "Properties": {
+        "AllowUnauthenticatedIdentities": false,
+        "SamlProviderARNs": [
+          "arn:aws:iam::123456789012:saml-provider/pfvMyIdP"
+        ]
+      },
+      "DependsOn": "Saml"
+    },
+    "Auth": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "cognito-identity.amazonaws.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "cognito-identity.amazonaws.com:aud": {
+                    "Ref": "IP"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Team": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "cognito-identity.amazonaws.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "cognito-identity.amazonaws.com:aud": {
+                    "Ref": "IP"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "A": {
+      "Type": "AWS::Cognito::IdentityPoolRoleAttachment",
+      "Properties": {
+        "IdentityPoolId": {
+          "Ref": "IP"
+        },
+        "Roles": {
+          "authenticated": {
+            "Fn::GetAtt": [
+              "Auth",
+              "Arn"
+            ]
+          }
+        },
+        "RoleMappings": {
+          "arn:aws:iam::123456789012:saml-provider/pfvMyIdP": {
+            "Type": "Rules",
+            "AmbiguousRoleResolution": "AuthenticatedRole",
+            "RulesConfiguration": {
+              "Rules": [
+                {
+                  "Claim": "locale",
+                  "MatchType": "Equals",
+                  "Value": "Sacramento",
+                  "RoleARN": {
+                    "Fn::GetAtt": [
+                      "Team",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Saml": {
+      "Type": "AWS::IAM::SAMLProvider",
+      "Properties": {
+        "Name": "pfvMyIdP",
+        "SamlMetadataDocument": "<?xml version=\"1.0\"?><EntityDescriptor xmlns=\"urn:oasis:names:tc:SAML:2.0:metadata\" entityID=\"https://pfv.example.com/idp\"><IDPSSODescriptor WantAuthnRequestsSigned=\"false\" protocolSupportEnumeration=\"urn:oasis:names:tc:SAML:2.0:protocol\"><KeyDescriptor use=\"signing\"><KeyInfo xmlns=\"http://www.w3.org/2000/09/xmldsig#\"><X509Data><X509Certificate>MIIDFTCCAf2gAwIBAgIUeO57fClAxe12HmqeLa5D+XoBG5QwDQYJKoZIhvcNAQELBQAwGjEYMBYGA1UEAwwPcGZ2LmV4YW1wbGUuY29tMB4XDTI3MDEwMTAwMjA1N1oXDTM2MTIyOTAwMjA1N1owGjEYMBYGA1UEAwwPcGZ2LmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvWdLPMg6c3vD58u6Per0+L5QO3nzHm9PgvqhlTNni2zY3ZmoxZ+f2LnPbwExFpzoiHjQa+V7JIVrDMOtDtMIy9sb0+ZwgBjzv1INOjWVy4DUzHAPZe4XXsGVhZ1e61QiT4Di0d+nhWCr1zaF7O9T1APtDBmaDl3aLhWDo+v15p0pfDtTWZXonISYZ/mBb7PB8datLNm3X9ZKelg/pYXtmxM6l/YHitmzZ4wtz3Vs/t9brRv8lfBJDx24bCUxRWc498zxEZRSYb3Vm/JlBiuEshumSb7se0j+iqQk5VtYtTXQaaBd3gXW39JPAf/pzGHCP2V5aboQZeT72gnSOdBqSQIDAQABo1MwUTAdBgNVHQ4EFgQUtLgPQqRnk3iOqB1HauQV1z67Ac0wHwYDVR0jBBgwFoAUtLgPQqRnk3iOqB1HauQV1z67Ac0wDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAET/hwmWdlIhNAT0UGPQad+ZzWb+BfOSDa/eNYY5DDPxbbMRDoL9nVzLCzNrnGtWruJaY28sErBrmV1JdVjMIJZE0SLDgBn0fu9ABD+OGJXAgwwjWEI6Jsq9P1Nrqs0k+B0uf/KvqN2I5Y3lzoGGVBzQVgfzmO9g6klkLdDcyYBD3AHjNewsSFj91N8mx0VIF91tzAiwuYsdK4qBK/W+Iln3VfV+j9hL8tBWFynlF9z9eFj0cVWjsXsBXVU5bjrAFA9GrBjjv/DG0kYNcrAX41XYKONx0306gTaZ4fp1fFXLcsklq9hZGEJ9vgPBLmj2dKLFP8SYOqKfh5E/C8zs8VA==</X509Certificate></X509Data></KeyInfo></KeyDescriptor><NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</NameIDFormat><SingleSignOnService Binding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\" Location=\"https://pfv.example.com/sso\"/></IDPSSODescriptor></EntityDescriptor>"
+      }
+    }
+  }
+}

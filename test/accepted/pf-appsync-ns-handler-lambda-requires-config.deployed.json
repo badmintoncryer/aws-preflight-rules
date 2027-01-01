@@ -1,0 +1,151 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "EvApi": {
+      "Type": "AWS::AppSync::Api",
+      "Properties": {
+        "Name": "ev-api",
+        "EventConfig": {
+          "AuthProviders": [
+            {
+              "AuthType": "API_KEY"
+            }
+          ],
+          "ConnectionAuthModes": [
+            {
+              "AuthType": "API_KEY"
+            }
+          ],
+          "DefaultPublishAuthModes": [
+            {
+              "AuthType": "API_KEY"
+            }
+          ],
+          "DefaultSubscribeAuthModes": [
+            {
+              "AuthType": "API_KEY"
+            }
+          ]
+        }
+      }
+    },
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "appsync.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "p",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "lambda:InvokeFunction",
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "EvDs": {
+      "Type": "AWS::AppSync::DataSource",
+      "Properties": {
+        "ApiId": {
+          "Fn::GetAtt": [
+            "EvApi",
+            "ApiId"
+          ]
+        },
+        "Name": "ds1",
+        "Type": "AWS_LAMBDA",
+        "ServiceRoleArn": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "LambdaConfig": {
+          "LambdaFunctionArn": {
+            "Fn::GetAtt": [
+              "Fn",
+              "Arn"
+            ]
+          }
+        }
+      }
+    },
+    "Target": {
+      "Type": "AWS::AppSync::ChannelNamespace",
+      "DependsOn": [
+        "EvDs"
+      ],
+      "Properties": {
+        "ApiId": {
+          "Fn::GetAtt": [
+            "EvApi",
+            "ApiId"
+          ]
+        },
+        "Name": "ns1",
+        "HandlerConfigs": {
+          "OnPublish": {
+            "Behavior": "DIRECT",
+            "Integration": {
+              "DataSourceName": "ds1"
+            }
+          }
+        }
+      }
+    },
+    "FRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "Fn": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Runtime": "python3.13",
+        "Handler": "index.h",
+        "Role": {
+          "Fn::GetAtt": [
+            "FRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "ZipFile": "def h(e,c):\n  return e\n"
+        }
+      }
+    }
+  }
+}

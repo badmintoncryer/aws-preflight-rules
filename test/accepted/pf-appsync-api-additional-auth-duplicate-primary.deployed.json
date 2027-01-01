@@ -1,0 +1,44 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "PoolA": {
+      "Type": "AWS::Cognito::UserPool"
+    },
+    "PoolB": {
+      "Type": "AWS::Cognito::UserPool"
+    },
+    "Api": {
+      "Type": "AWS::AppSync::GraphQLApi",
+      "Properties": {
+        "Name": "api1",
+        "AuthenticationType": "AMAZON_COGNITO_USER_POOLS",
+        "UserPoolConfig": {
+          "UserPoolId": {
+            "Ref": "PoolA"
+          },
+          "AwsRegion": {
+            "Ref": "AWS::Region"
+          },
+          "DefaultAction": "ALLOW"
+        },
+        "AdditionalAuthenticationProviders": [
+          {
+            "AuthenticationType": "AMAZON_COGNITO_USER_POOLS",
+            "UserPoolConfig": {
+              "UserPoolId": {
+                "Ref": "PoolB"
+              },
+              "AwsRegion": {
+                "Ref": "AWS::Region"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

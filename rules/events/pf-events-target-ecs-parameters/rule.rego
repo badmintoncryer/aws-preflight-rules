@@ -53,14 +53,14 @@ violation contains make_diag_full("pf-events-target-ecs-parameters", "ERROR", na
 
 violation contains make_diag_full("pf-events-target-ecs-parameters", "ERROR", name,
 	sprintf("Properties.Targets.%d.EcsParameters.NetworkConfiguration.AwsVpcConfiguration.AssignPublicIp", [t.index]),
-	sprintf("AssignPublicIp is a Fargate setting; PutTargets fails with \"Parameter AssignPublicIp for target %s is not supported when launch type is EC2\"", [tid]),
-	"Drop AssignPublicIp, or use the FARGATE launch type",
+	sprintf("AssignPublicIp ENABLED is a Fargate setting; PutTargets fails with \"Parameter AssignPublicIp for target %s is not supported when launch type is EC2\"", [tid]),
+	"Drop AssignPublicIp or set it to DISABLED, or use the FARGATE launch type",
 	_pf_evecs_url) if {
 	some name in resources_of_type("AWS::Events::Rule")
 	some t in _pf_evecs_targets(name)
 	p := _pf_evecs_params(t)
 	object.get(p, "LaunchType", null) == "EC2"
-	object.get(_pf_evecs_awsvpc(p), "AssignPublicIp", "__pf_absent") != "__pf_absent"
+	object.get(_pf_evecs_awsvpc(p), "AssignPublicIp", null) == "ENABLED"
 	tid := object.get(t.value, "Id", "<target>")
 }
 

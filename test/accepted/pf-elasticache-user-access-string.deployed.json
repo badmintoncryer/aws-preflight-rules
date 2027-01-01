@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "U": {
+      "Type": "AWS::ElastiCache::User",
+      "Properties": {
+        "Engine": "redis",
+        "UserId": "app-user",
+        "UserName": "app",
+        "NoPasswordRequired": true,
+        "AccessString": "on ~app:* -@all +@read +@json"
+      }
+    }
+  }
+}

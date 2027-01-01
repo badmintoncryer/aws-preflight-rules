@@ -1,0 +1,18 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "B": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketNamespace": "account-regional",
+        "BucketName": {
+          "Fn::Sub": "cdkpf-data-${AWS::AccountId}-${AWS::Region}-an"
+        }
+      }
+    }
+  }
+}

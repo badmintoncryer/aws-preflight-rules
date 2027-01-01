@@ -15,4 +15,7 @@ violation contains make_diag_full("pf-batch-ce-launch-template-override-target-s
 	some o in _pf_batch_lt_overrides(name)
 	some t in _pf_batch_targets(o.value)
 	not t in its
+
+	# a family such as m5 covers each of its sizes
+	not split(t, ".")[0] in its
 }

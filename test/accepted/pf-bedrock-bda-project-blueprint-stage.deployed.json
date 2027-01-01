@@ -1,0 +1,52 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, a blueprint from elsewhere with version 1, made by CreateBlueprintVersion: UPDATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Project": {
+      "Type": "AWS::Bedrock::DataAutomationProject",
+      "Properties": {
+        "ProjectName": "cdkpf-bbu-pass",
+        "StandardOutputConfiguration": {
+          "Document": {
+            "Extraction": {
+              "Granularity": {
+                "Types": [
+                  "PAGE"
+                ]
+              },
+              "BoundingBox": {
+                "State": "DISABLED"
+              }
+            },
+            "GenerativeField": {
+              "State": "DISABLED"
+            },
+            "OutputFormat": {
+              "TextFormat": {
+                "Types": [
+                  "MARKDOWN"
+                ]
+              },
+              "AdditionalFileFormat": {
+                "State": "DISABLED"
+              }
+            }
+          }
+        },
+        "CustomOutputConfiguration": {
+          "Blueprints": [
+            {
+              "BlueprintArn": {
+                "Fn::Sub": "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:blueprint/0123456789ab"
+              },
+              "BlueprintStage": "LIVE",
+              "BlueprintVersion": "1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

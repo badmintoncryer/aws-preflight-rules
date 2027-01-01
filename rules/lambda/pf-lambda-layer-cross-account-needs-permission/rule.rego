@@ -24,8 +24,8 @@ _pf_llcp_url := "https://docs.aws.amazon.com/lambda/latest/dg/adding-layers.html
 # region-info does not carry yet, and the public layers that AWS projects outside
 # region-info share with every principal (#413): 753240598075 (aws-lambda-web-adapter,
 # LambdaAdapterLayerX86 / LambdaAdapterLayerArm64), 017000801446 (Powertools for AWS
-# Lambda, Python), 094274105915 (Powertools for AWS Lambda, TypeScript) and 336392948345
-# (AWSSDKPandas, the AWS SDK for pandas). One entry per line: the engine caps a Rego line at 1024 columns.
+# Lambda, Python), 094274105915 (Powertools for AWS Lambda, TypeScript) 336392948345
+# (AWSSDKPandas, the AWS SDK for pandas) and 157417159150 (the CodeGuru Profiler agent). One entry per line: the engine caps a Rego line at 1024 columns.
 _pf_llcp_aws_publishers := {
 	"000010852771",
 	"012438385374",
@@ -46,6 +46,7 @@ _pf_llcp_aws_publishers := {
 	"133256977650",
 	"133490724326",
 	"145023102084",
+	"157417159150",
 	"158895979263",
 	"176022468876",
 	"177933569100",

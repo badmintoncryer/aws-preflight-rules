@@ -1,0 +1,23 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, with a package in a bucket of its own: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::SSM::Document",
+      "Properties": {
+        "Content": "{\"files\": {\"NewPackage_WINDOWS.zip\": {\"checksums\": {\"sha256\": \"36aeb0ec2c706013cf8c68163459678f7f6daa9489cd3f91d52799331EXAMPLE\"}}}, \"publisher\": \"MyPublisherName\", \"schemaVersion\": \"2.0\", \"packages\": {\"_any\": {\"_any\": {\"x86_64\": {\"file\": \"MyNewPackage_WINDOWS.zip\"}}}}, \"version\": \"1.0\"}",
+        "DocumentType": "Package",
+        "Attachments": [
+          {
+            "Key": "SourceUrl",
+            "Values": [
+              "s3://example-package-path/valid-package"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -12,4 +12,7 @@ violation contains make_diag_full("pf-codebuild-environment-variable-name-reserv
 	v := item.value.Name
 	is_string(v)
 	startswith(v, "CODEBUILD_")
+
+	# the two that a project sets to control the lookup of its configuration file
+	not v in {"CODEBUILD_CONFIG_AUTO_DISCOVER", "CODEBUILD_CONFIG_AUTO_DISCOVER_DIR"}
 }

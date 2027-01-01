@@ -13,3 +13,5 @@ repro:
 addedOn: 2026-09-06
 omissionFails:
   - "AWS::Bedrock::AutomatedReasoningPolicy.PolicyDefinition.Types"
+variants:
+  - { path: "PolicyDefinition.Variables.0.Type", to: "*", why: "bench 2027-01-01 us-east-1: BOOL, INT and NUMBER deploy without a declaration and the rule names them; REAL -> \"Variable \\\"tenureMonths\\\" uses a type that is not defined.\", as Foo and bool/int/real/string on 2026-09-06: any other name has to be declared" }

@@ -51,6 +51,7 @@ _pf_mskspk_allowed := {
 	"socket.receive.buffer.bytes",
 	"socket.request.max.bytes",
 	"socket.send.buffer.bytes",
+	"tls.security.policy",
 	"transaction.max.timeout.ms",
 	"transaction.state.log.min.isr",
 	"transaction.state.log.replication.factor",

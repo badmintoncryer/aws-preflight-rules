@@ -11,7 +11,7 @@ _pf_evapid_url := "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 
 violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", name,
 	"Properties.InvocationEndpoint",
-	sprintf("'%s' is not HTTPS; CreateApiDestination fails with \"Parameter InvocationEndpoint is not valid\"", [ep]),
+	sprintf("'%s' is not an HTTPS endpoint; CreateApiDestination fails with \"Parameter InvocationEndpoint is not valid\"", [ep]),
 	"Use an https:// invocation endpoint",
 	_pf_evapid_url) if {
 	some name in resources_of_type("AWS::Events::ApiDestination")
@@ -20,6 +20,10 @@ violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", 
 	not input.resources[ep]
 	# the scheme is case-insensitive: HTTPS://example.com/x was created
 	not startswith(lower(ep), "https://")
+
+	# and may be left out: example.com/x and example.com:8443/x were created. What
+	# has no host there was not: //example.com/x and arn:aws:iam::123456789012:role/r
+	not regex.match(`^[^:/?#\s]+(:[0-9]+)?([/?#]|$)`, ep)
 }
 
 violation contains make_diag_full("pf-events-apidestination-endpoint", "ERROR", name,

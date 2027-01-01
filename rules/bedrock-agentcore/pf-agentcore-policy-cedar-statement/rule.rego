@@ -9,9 +9,12 @@ import rego.v1
 # ("Overly Permissive"). This is a cheap syntactic subset, not a Cedar parser.
 _pf_cedar_url := "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-getting-started.html"
 _pf_cedar_path := "Properties.Definition.Cedar.Statement"
-_pf_cedar_head := `(?s)^\s*(@[^\n]*\n\s*)*(permit|forbid)\s*\(`
+_pf_cedar_head := `(?s)^\s*(@\w+(\s*\(\s*"(\\.|[^"\\])*"\s*\))?\s*)*(permit|forbid)\s*\(`
 
-_pf_cedar_stmt(name) := s if {
+# ValidationMode IGNORE_ALL_FINDINGS creates the policy whatever the analysis finds.
+_pf_cedar_checks_findings(name) if object.get(input.resources[name].properties, "ValidationMode", null) in {null, "FAIL_ON_ANY_FINDINGS"}
+
+_pf_cedar_stmt(name) := _pf_cedarlib_nocomment(s) if {
 	s := resolve(name, _pf_cedar_path)
 	is_string(s)
 }
@@ -19,7 +22,7 @@ _pf_cedar_stmt(name) := s if {
 # A Fn::Sub that names another resource (resource == AgentCore::Gateway::"${Gw.GatewayArn}",
 # the usual CDK shape) does not resolve; its template text still carries the
 # clause head and any when/unless, which is all the checks below read.
-_pf_cedar_stmt(name) := t if {
+_pf_cedar_stmt(name) := _pf_cedarlib_nocomment(t) if {
 	not is_string(resolve(name, _pf_cedar_path))
 	v := object.get(input.resources[name].properties, ["Definition", "Cedar", "Statement"], null)
 	d := object.get(v, "__dynamic", null)
@@ -46,7 +49,7 @@ violation contains make_diag_full("pf-agentcore-policy-cedar-statement", "ERROR"
 	some name in resources_of_type("AWS::BedrockAgentCore::Policy")
 	s := _pf_cedar_stmt(name)
 	regex.match(_pf_cedar_head, s)
-	regex.match(`(?s)^\s*(@[^\n]*\n\s*)*(permit|forbid)\s*\([^)]*,\s*resource\s*\)`, s)
+	regex.match(`(?s)^\s*(@\w+(\s*\(\s*"(\\.|[^"\\])*"\s*\))?\s*)*(permit|forbid)\s*\([^)]*,\s*resource\s*\)`, s)
 }
 
 violation contains make_diag_full("pf-agentcore-policy-cedar-statement", "ERROR", name, _pf_cedar_path,
@@ -54,8 +57,9 @@ violation contains make_diag_full("pf-agentcore-policy-cedar-statement", "ERROR"
 	"Add a when { ... } condition on context.input (or constrain the principal)",
 	_pf_cedar_url) if {
 	some name in resources_of_type("AWS::BedrockAgentCore::Policy")
+	_pf_cedar_checks_findings(name)
 	s := _pf_cedar_stmt(name)
-	regex.match(`(?s)^\s*(@[^\n]*\n\s*)*permit\s*\(\s*principal\s*,`, s)
-	not regex.match(`(?s)^\s*(@[^\n]*\n\s*)*(permit|forbid)\s*\([^)]*,\s*resource\s*\)`, s)
+	regex.match(`(?s)^\s*(@\w+(\s*\(\s*"(\\.|[^"\\])*"\s*\))?\s*)*permit\s*\(\s*principal\s*,`, s)
+	not regex.match(`(?s)^\s*(@\w+(\s*\(\s*"(\\.|[^"\\])*"\s*\))?\s*)*(permit|forbid)\s*\([^)]*,\s*resource\s*\)`, s)
 	not regex.match(`(?s)\)\s*(when|unless)\s*\{`, s)
 }

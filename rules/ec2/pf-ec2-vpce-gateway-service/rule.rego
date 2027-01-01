@@ -12,8 +12,8 @@ _pf_ec2vgs_gateway(name) if {
 
 violation contains make_diag_full("pf-ec2-vpce-gateway-service", "ERROR", name,
 	"Properties.ServiceName",
-	sprintf("Only S3 and DynamoDB offer Gateway endpoints; \"%s\" fails with \"Endpoint type (Gateway) does not match available service types\"", [concat(".", parts)]),
-	"Use com.amazonaws.<region>.s3 or .dynamodb, or switch VpcEndpointType to Interface",
+	sprintf("Only S3, S3 Express One Zone and DynamoDB offer Gateway endpoints; \"%s\" fails with \"Endpoint type (Gateway) does not match available service types\"", [concat(".", parts)]),
+	"Use com.amazonaws.<region>.s3, .s3express or .dynamodb, or switch VpcEndpointType to Interface",
 	"https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html") if {
 	some name in resources_of_type("AWS::EC2::VPCEndpoint")
 	_pf_ec2vgs_gateway(name)
@@ -23,5 +23,5 @@ violation contains make_diag_full("pf-ec2-vpce-gateway-service", "ERROR", name,
 	count(parts) == 4
 	parts[0] == "com"
 	parts[1] == "amazonaws"
-	not parts[3] in {"s3", "dynamodb"}
+	not parts[3] in {"s3", "dynamodb", "s3express"}
 }

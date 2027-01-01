@@ -1,0 +1,32 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Store": {
+      "Type": "AWS::VerifiedPermissions::PolicyStore",
+      "Properties": {
+        "ValidationSettings": {
+          "Mode": "STRICT"
+        },
+        "Schema": {
+          "CedarJson": "{\"MyApp\": {\"entityTypes\": {\"User\": {}, \"Photo\": {}}, \"actions\": {\"readOnly\": {\"appliesTo\": {\"principalTypes\": [], \"resourceTypes\": []}}, \"view\": {\"memberOf\": [{\"id\": \"readOnly\"}], \"appliesTo\": {\"principalTypes\": [\"User\"], \"resourceTypes\": [\"Photo\"]}}}}}"
+        }
+      }
+    },
+    "Pol": {
+      "Type": "AWS::VerifiedPermissions::Policy",
+      "Properties": {
+        "PolicyStoreId": {
+          "Ref": "Store"
+        },
+        "Definition": {
+          "Static": {
+            "Statement": "permit(principal == MyApp::User::\"bob\", action in MyApp::Action::\"readOnly\", resource);"
+          }
+        }
+      }
+    }
+  }
+}

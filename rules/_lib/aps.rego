@@ -25,7 +25,10 @@ _pf_aps_str(name, path) := s if {
 # so a rule built on this reader errs toward silence rather than a false
 # positive. Values are unquoted so `name: ""` and `name:` read the same.
 _pf_aps_yaml_lines(body) := [line |
-	some n, raw in split(body, "\n")
+	raws := split(body, "\n")
+	texts := _pf_aps_yaml_texts(raws)
+	some n, raw in raws
+	not n in texts
 	m := regex.find_all_string_submatch_n(`^( *)(- )?([A-Za-z_][A-Za-z0-9_.]*):($| .*$)`, raw, 1)[0]
 	line := {
 		"n": n,
@@ -35,6 +38,21 @@ _pf_aps_yaml_lines(body) := [line |
 		"value": _pf_aps_unquote(trim_space(m[4])),
 	}
 ]
+
+# Line numbers inside a block scalar (`message: |`), which hold text and not keys.
+# The Alertmanager config itself is one: its lines are read.
+_pf_aps_yaml_texts(raws) := {k |
+	some n, raw in raws
+	m := regex.find_all_string_submatch_n(`^( *(?:- )?)([A-Za-z_][A-Za-z0-9_.]*): +[|>][0-9+-]*\s*$`, raw, 1)[0]
+	m[2] != "alertmanager_config"
+	ends := [k |
+		some k, next in raws
+		k > n
+		regex.match(sprintf(`^ {0,%d}[^ \r]`, [count(m[1])]), next)
+	]
+	some k in numbers.range(n + 1, min(array.concat(ends, [count(raws)])) - 1)
+	k > n
+}
 
 _pf_aps_unquote(v) := regex.replace(v, `^["']|["']$`, "")
 

@@ -3,16 +3,14 @@ package cdk_preflight
 import rego.v1
 
 # StatefulDefaultActions is a plain string array in the schema. The service
-# takes six values, case-sensitively (measured 2026-12-13, CreateFirewallPolicy
-# DryRun with STRICT_ORDER: the six below are accepted one at a time; aws:pass,
+# takes these values, case-sensitively (measured 2026-12-13, CreateFirewallPolicy
+# DryRun with STRICT_ORDER: the first six below are accepted one at a time; aws:pass,
 # aws:drop, aws:reject_strict, AWS:DROP_STRICT and drop_strict answer
 # "StatefulDefaultActions has invalid action, parameter: [<value>], context:
-# StatefulDefaultActions"). Which of the six may be combined is
+# StatefulDefaultActions"). aws:drop_established_app_layer_to_server was accepted on
+# 2027-01-01, and a deployed template has its alert form. Which of them may be combined is
 # pf-networkfirewall-policy-stateful-default-one-drop / -compatible.
-_pf_nfwpsdv_valid := {
-	"aws:drop_strict", "aws:drop_established", "aws:drop_established_app_layer",
-	"aws:alert_strict", "aws:alert_established", "aws:alert_established_app_layer",
-}
+_pf_nfwpsdv_valid(a) if regex.match(`^aws:(drop|alert)_(strict|established(_app_layer(_to_server)?)?)$`, a)
 
 violation contains make_diag_full("pf-networkfirewall-policy-stateful-default-action-valid", "ERROR", name,
 	"Properties.FirewallPolicy.StatefulDefaultActions",
@@ -32,7 +30,7 @@ violation contains make_diag_full("pf-networkfirewall-policy-stateful-default-ac
 	bad := [a |
 		some a in acts
 		_pf_is_lit(a)
-		not a in _pf_nfwpsdv_valid
+		not _pf_nfwpsdv_valid(a)
 	]
 	count(bad) > 0
 }

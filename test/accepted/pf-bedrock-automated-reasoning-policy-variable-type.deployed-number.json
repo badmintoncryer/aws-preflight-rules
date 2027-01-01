@@ -1,0 +1,48 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Policy": {
+      "Type": "AWS::Bedrock::AutomatedReasoningPolicy",
+      "Properties": {
+        "Name": "leave-policy-number",
+        "PolicyDefinition": {
+          "Version": "1.0",
+          "Types": [
+            {
+              "Name": "LeaveType",
+              "Values": [
+                {
+                  "Value": "PARENTAL"
+                },
+                {
+                  "Value": "MEDICAL"
+                }
+              ]
+            }
+          ],
+          "Rules": [],
+          "Variables": [
+            {
+              "Name": "isFullTime",
+              "Type": "BOOL",
+              "Description": "Whether the employee works full-time"
+            },
+            {
+              "Name": "tenureMonths",
+              "Type": "NUMBER",
+              "Description": "Number of months the employee has worked"
+            },
+            {
+              "Name": "leaveType",
+              "Type": "LeaveType",
+              "Description": "The kind of leave requested"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

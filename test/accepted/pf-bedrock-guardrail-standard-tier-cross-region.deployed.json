@@ -1,0 +1,45 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Guardrail": {
+      "Type": "AWS::Bedrock::Guardrail",
+      "Properties": {
+        "Name": "cdkpf-gstc-pass",
+        "BlockedInputMessaging": "blocked",
+        "BlockedOutputsMessaging": "blocked",
+        "ContentPolicyConfig": {
+          "FiltersConfig": [
+            {
+              "Type": "HATE",
+              "InputStrength": "HIGH",
+              "OutputStrength": "HIGH"
+            }
+          ],
+          "ContentFiltersTierConfig": {
+            "TierName": "STANDARD"
+          }
+        },
+        "CrossRegionConfig": {
+          "GuardrailProfileArn": {
+            "Fn::Sub": "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:guardrail-profile/us.guardrail.v1:0"
+          }
+        },
+        "TopicPolicyConfig": {
+          "TopicsConfig": [
+            {
+              "Name": "invest",
+              "Definition": "Investment advice",
+              "Type": "DENY"
+            }
+          ],
+          "TopicsTierConfig": {
+            "TierName": "STANDARD"
+          }
+        }
+      }
+    }
+  }
+}

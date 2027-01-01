@@ -1,0 +1,39 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::SSM::Document",
+      "Properties": {
+        "Content": {
+          "schemaVersion": "0.3",
+          "description": "d",
+          "assumeRole": "{{ AutomationAssumeRole }}",
+          "parameters": {
+            "BucketName": {
+              "type": "AWS::S3::Bucket::Name",
+              "description": "bucket"
+            },
+            "AutomationAssumeRole": {
+              "type": "AWS::IAM::Role::Arn",
+              "description": "role",
+              "default": ""
+            }
+          },
+          "mainSteps": [
+            {
+              "name": "s1",
+              "action": "aws:sleep",
+              "inputs": {
+                "Duration": "PT1S"
+              }
+            }
+          ]
+        },
+        "DocumentType": "Automation"
+      }
+    }
+  }
+}

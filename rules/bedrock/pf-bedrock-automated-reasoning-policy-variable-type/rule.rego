@@ -2,12 +2,13 @@ package cdk_preflight
 
 import rego.v1
 
-# Variable types are the names of PolicyDefinition.Types entries, nothing else
-# (even bool/int/real/string are rejected, measured 2026-09-06).
+# Variable types are the names of PolicyDefinition.Types entries, or one of three
+# built-in types (BOOL, INT and NUMBER measured 2027-01-01). REAL is rejected, and
+# so are bool/int/real/string (measured 2026-09-06).
 violation contains make_diag_full("pf-bedrock-automated-reasoning-policy-variable-type", "ERROR", name,
 	sprintf("Properties.PolicyDefinition.Variables[%d].Type", [i]),
 	sprintf("Variable '%s' uses type '%s', which PolicyDefinition.Types does not declare; CreateAutomatedReasoningPolicy fails with \"Variable … uses a type that is not defined\"", [v.Name, t]),
-	"Declare the type under PolicyDefinition.Types (Name + Values) and reference that Name",
+	"Declare the type under PolicyDefinition.Types (Name + Values) and reference that Name, or use BOOL, INT or NUMBER",
 	"https://docs.aws.amazon.com/bedrock/latest/APIReference/API_AutomatedReasoningPolicyDefinitionVariable.html") if {
 	some name in resources_of_type("AWS::Bedrock::AutomatedReasoningPolicy")
 	pd := object.get(_pf_bedrocklib_props(name), "PolicyDefinition", {})
@@ -19,4 +20,5 @@ violation contains make_diag_full("pf-bedrock-automated-reasoning-policy-variabl
 	is_string(t)
 	_pf_is_lit(t)
 	not types[t]
+	not t in {"BOOL", "INT", "NUMBER"}
 }

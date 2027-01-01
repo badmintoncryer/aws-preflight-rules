@@ -3,7 +3,7 @@ service: s3
 benchRegion: us-east-1
 resourceTypes: [AWS::S3::Bucket]
 severity: ERROR
-title: "An account-regional bucket takes a BucketNamePrefix, not a BucketName"
+title: "The BucketName of an account-regional bucket ends in the account, the Region and -an"
 constraintSource: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html
 upstream: none
 repro:

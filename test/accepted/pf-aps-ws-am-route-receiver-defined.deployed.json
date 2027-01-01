@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Ws": {
+      "Type": "AWS::APS::Workspace",
+      "Properties": {
+        "Alias": "fp59",
+        "AlertManagerDefinition": "alertmanager_config: |\n  route:\n    receiver: default\n  receivers:\n    - name: default\n      sns_configs:\n      - topic_arn: arn:aws:sns:us-east-1:123456789012:pfv-topic\n        sigv4:\n          region: us-east-1\n        message: |\n          status: {{ .Status }}\n          receiver: {{ .Receiver }}\n          severity: {{ .CommonLabels.severity }}\n"
+      }
+    },
+    "Top": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "pfv-topic"
+      }
+    }
+  }
+}

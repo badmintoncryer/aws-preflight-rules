@@ -1,0 +1,51 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "BusA": {
+      "Type": "AWS::Events::EventBus",
+      "Properties": {
+        "Name": "orders-bus"
+      }
+    },
+    "BusB": {
+      "Type": "AWS::Events::EventBus",
+      "Properties": {
+        "Name": "billing-bus"
+      }
+    },
+    "RuleA": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": "audit-all",
+        "EventBusName": {
+          "Ref": "BusA"
+        },
+        "State": "DISABLED",
+        "EventPattern": {
+          "source": [
+            "my.orders"
+          ]
+        }
+      }
+    },
+    "RuleB": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": "audit-all",
+        "EventBusName": {
+          "Ref": "BusB"
+        },
+        "State": "DISABLED",
+        "EventPattern": {
+          "source": [
+            "my.billing"
+          ]
+        }
+      }
+    }
+  }
+}

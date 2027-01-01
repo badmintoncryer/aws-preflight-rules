@@ -8,6 +8,12 @@ _pf_sfnjp_fix := "Write paths as $.field (Reference Paths for ResultPath/ItemsPa
 
 _pf_sfnjp_pathfields := {"InputPath", "OutputPath", "ResultPath", "ItemsPath", "TimeoutSecondsPath", "HeartbeatSecondsPath", "SecondsPath", "TimestampPath", "MaxConcurrencyPath", "ToleratedFailurePercentagePath", "ToleratedFailureCountPath", "ErrorPath", "CausePath"}
 
+# The error and the cause of a Fail state may come from an intrinsic function.
+_pf_sfnjp_intrinsic(f, v) if {
+	f in {"ErrorPath", "CausePath"}
+	startswith(v, "States.")
+}
+
 violation contains make_diag_full("pf-sfn-asl-jsonpath-syntax", "ERROR", name,
 	sprintf("%s.%s", [_pf_sfnlib_path(name, p, sname), f]),
 	sprintf("state '%s' %s '%s' is not a JSONPath (must start with $); CreateStateMachine fails with \"SCHEMA_VALIDATION_FAILED: Value must be a valid JSONPath.\"", [sname, f, v]),
@@ -17,6 +23,7 @@ violation contains make_diag_full("pf-sfn-asl-jsonpath-syntax", "ERROR", name,
 	v := object.get(st, f, null)
 	is_string(v)
 	not startswith(v, "$")
+	not _pf_sfnjp_intrinsic(f, v)
 	not contains(v, "${")
 }
 

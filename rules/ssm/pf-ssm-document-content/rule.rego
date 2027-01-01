@@ -68,6 +68,9 @@ violation contains make_diag_full("pf-ssm-document-content", "ERROR", name,
 	some name in resources_of_type("AWS::SSM::Document")
 	c := _pf_ssmdc_content(name)
 	_pf_ssmdc_steps_schema(_pf_ssmdc_schema(name))
+
+	# the manifest of a Distributor package has packages and files instead
+	_pf_ssmdc_type(name) != "Package"
 	not _pf_ssmdc_has_steps(c)
 }
 
@@ -181,6 +184,12 @@ _pf_ssmdc_params(name) := p if {
 	is_object(p)
 }
 
+# An Automation runbook also takes types such as AWS::EC2::Instance::Id and lists of them.
+_pf_ssmdc_aws_type(name, t) if {
+	_pf_ssmdc_type(name) in {"Automation", "Automation.ChangeTemplate"}
+	regex.match(`^(AWS::[A-Za-z0-9:]+|List<AWS::[A-Za-z0-9:]+>)$`, t)
+}
+
 _pf_ssmdc_ptypes := ["String", "StringList", "Boolean", "Integer", "MapList", "StringMap"]
 
 violation contains make_diag_full("pf-ssm-document-content", "ERROR", name,
@@ -202,6 +211,7 @@ violation contains make_diag_full("pf-ssm-document-content", "ERROR", name,
 	t := object.get(def, "type", "(missing)")
 	is_string(t)
 	not t in _pf_ssmdc_ptypes
+	not _pf_ssmdc_aws_type(name, t)
 }
 
 violation contains make_diag_full("pf-ssm-document-content", "ERROR", name,

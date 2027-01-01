@@ -2,19 +2,23 @@ package cdk_preflight
 
 import rego.v1
 
-# $or replaces the object it sits in; giving it siblings makes EventBridge
-# read the whole object as a matcher and fail with "Unrecognized match type
-# <sibling>". Measured 2026-09-07, events:PutRule, us-east-1: $or alone (top
-# level or nested) is accepted, $or beside another key is not.
+# With one branch, $or is not an operator but a field name, and
+# EventBridge reads the object in it as a matcher: "Unrecognized match type
+# <key>". Measured 2026-09-07, events:PutRule, us-east-1: $or alone (top level or
+# nested) is accepted, one branch beside another key is not. Measured 2027-01-01:
+# two branches beside another key are accepted, at the top level and nested.
 violation contains make_diag_full("pf-events-pattern-or-exclusive", "ERROR", name,
 	"Properties.EventPattern",
-	sprintf("$or is used alongside %v; PutRule fails with \"Event pattern is not valid. Reason: Unrecognized match type <sibling key>\"", [sort(siblings)]),
-	"Move the sibling keys into each $or branch",
+	sprintf("$or has one branch and stands beside %v; PutRule fails with \"Event pattern is not valid. Reason: Unrecognized match type <sibling key>\"", [sort(siblings)]),
+	"Give $or at least two branches",
 	"https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns-or-matching.html") if {
 	some rt in ["AWS::Events::Rule", "AWS::Events::Archive"]
 	some name in resources_of_type(rt)
 	some n in _pf_evlib_nodes(_pf_evlib_pattern(name, "Properties.EventPattern"))
-	object.get(n, "$or", "__pf_absent") != "__pf_absent"
+	branches := object.get(n, "$or", null)
+	is_array(branches)
+	_pf_countable_items(branches)
+	count(branches) == 1
 	siblings := {k | some k, v in n; k != "$or"}
 	count(siblings) > 0
 }

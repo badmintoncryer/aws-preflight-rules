@@ -10,6 +10,10 @@ violation contains make_diag_full("pf-avp-policy-scope-matches-applies-to", "ERR
 	uids := regex.find_all_string_submatch_n(_pf_avpsch_actionuid, _pf_cedarlib_nocomment(s), -1)
 	count(uids) == 1
 	count(regex.find_n(`::Action::""`, _pf_cedarlib_code(s), -1)) == 1
+
+	# `==` only. `action in` reaches the members of a group, which have an
+	# appliesTo of their own.
+	regex.match(sprintf(`\baction\s*==\s*%s`, [_pf_avpsch_actionuid]), _pf_cedarlib_nocomment(s))
 	ans := uids[0][1]
 	aid := uids[0][2]
 	some [s2, ans2, aid2, d] in _pf_avpsch_acts

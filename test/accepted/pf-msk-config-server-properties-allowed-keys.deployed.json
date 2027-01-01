@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "Conf": {
+      "Type": "AWS::MSK::Configuration",
+      "Properties": {
+        "Name": "cdkpf-conf",
+        "ServerProperties": "auto.create.topics.enable=true\ntls.security.policy=MSK-TLSv1.3-2026",
+        "KafkaVersionsList": [
+          "3.9.x"
+        ]
+      }
+    }
+  }
+}

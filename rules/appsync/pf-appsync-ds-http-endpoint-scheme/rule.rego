@@ -12,7 +12,7 @@ violation contains make_diag_full("pf-appsync-ds-http-endpoint-scheme", "ERROR",
 	"Use a full http:// or https:// endpoint",
 	"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appsync-datasource.html") if {
 	some name in resources_of_type("AWS::AppSync::DataSource")
-	e := resolve(name, "Properties.HttpConfig.Endpoint")
+	e := _pf_lit(name, "Properties.HttpConfig.Endpoint")
 	is_string(e)
 	not _pf_dshttpendpointscheme_ok(e)
 }
