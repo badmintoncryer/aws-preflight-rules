@@ -1,0 +1,38 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, States.UUID in ErrorPath: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Resources": {
+    "R": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "states.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        }
+      }
+    },
+    "S": {
+      "Type": "AWS::StepFunctions::StateMachine",
+      "Properties": {
+        "RoleArn": {
+          "Fn::GetAtt": [
+            "R",
+            "Arn"
+          ]
+        },
+        "DefinitionString": "{\"StartAt\": \"F\", \"States\": {\"F\": {\"Type\": \"Fail\", \"ErrorPath\": \"States.UUID()\"}}}"
+      }
+    }
+  }
+}

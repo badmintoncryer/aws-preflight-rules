@@ -10,6 +10,21 @@ _pf_crmk_has_idp(m) if {
 	object.get(m, "IdentityProvider", "__pf_absent") != "__pf_absent"
 }
 
+# An OpenID Connect or SAML provider of IAM is named by its ARN, and the identity
+# pool has to list it. A pool of this template that lists none has no such provider.
+_pf_crmk_iam_provider(name, k) if {
+	regex.match(`^arn:[^:]*:iam::[0-9]{12}:(oidc-provider|saml-provider)/`, k)
+	not _pf_crmk_pool_without(name)
+}
+
+_pf_crmk_pool_without(name) if {
+	pool := resolve(name, "Properties.IdentityPoolId")
+	pool in resources_of_type("AWS::Cognito::IdentityPool")
+	doc := _pf_doc(pool, "Properties")
+	_pf_doc_unset(doc, "OpenIdConnectProviderARNs")
+	_pf_doc_unset(doc, "SamlProviderARNs")
+}
+
 violation contains make_diag_full("pf-cognito-role-mappings-key-format", "ERROR", name,
 	sprintf("Properties.RoleMappings.%s", [k]),
 	sprintf("RoleMappings key '%s' is not a provider name; the roles call fails with \"(%s) is not a valid RoleMapping ProviderName or is not a configured provider.\"", [k, k]),
@@ -23,7 +38,5 @@ violation contains make_diag_full("pf-cognito-role-mappings-key-format", "ERROR"
 	# with IdentityProvider set, the key is only a label (the CloudFormation reference)
 	not _pf_crmk_has_idp(m)
 	not contains(k, ".")
-
-	# an OpenID Connect or SAML provider of IAM is named by its ARN
-	not regex.match(`^arn:[^:]*:iam::[0-9]{12}:(oidc-provider|saml-provider)/`, k)
+	not _pf_crmk_iam_provider(name, k)
 }

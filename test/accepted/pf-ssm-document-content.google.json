@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "accepted": "deployed on 2027-01-01, the parameter type: CREATE_COMPLETE",
+    "region": "us-east-1"
+  },
+  "Resources": {
+    "D": {
+      "Type": "AWS::SSM::Document",
+      "Properties": {
+        "Content": {
+          "schemaVersion": "0.3",
+          "description": "d",
+          "parameters": {
+            "P": {
+              "type": "compute.googleapis.com/Instance",
+              "description": "p"
+            }
+          },
+          "mainSteps": [
+            {
+              "name": "s1",
+              "action": "aws:sleep",
+              "inputs": {
+                "Duration": "PT1S"
+              }
+            }
+          ]
+        },
+        "DocumentType": "Automation"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "Resources": {
+    "Store": {
+      "Type": "AWS::VerifiedPermissions::PolicyStore",
+      "Properties": {
+        "ValidationSettings": {
+          "Mode": "STRICT"
+        },
+        "Schema": {
+          "CedarJson": "{\"MyApp\": {\"entityTypes\": {\"User\": {}, \"Admin\": {}, \"Photo\": {}}, \"actions\": {\"view\": {\"appliesTo\": {\"principalTypes\": [\"Admin\"], \"resourceTypes\": [\"Photo\"]}}}}}"
+        }
+      }
+    },
+    "Pol": {
+      "Type": "AWS::VerifiedPermissions::Policy",
+      "Properties": {
+        "PolicyStoreId": {
+          "Ref": "Store"
+        },
+        "Definition": {
+          "Static": {
+            "Statement": "permit(principal == MyApp::User::\"bob\", action in MyApp::Action::\"view\", resource);"
+          }
+        }
+      }
+    }
+  }
+}

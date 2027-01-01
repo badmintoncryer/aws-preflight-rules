@@ -9,5 +9,5 @@ violation contains make_diag_full("pf-appsync-code-no-promise", "ERROR", name,
 	"https://docs.aws.amazon.com/appsync/latest/devguide/resolver-reference-js-version.html") if {
 	some _t in {"AWS::AppSync::FunctionConfiguration", "AWS::AppSync::Resolver"}
 	some name in resources_of_type(_t)
-	regex.match(`\bPromise\b`, _pf_appsync_js(name))
+	regex.match(`(^|[^.\w$])(new\s+Promise\b|Promise\s*\.\s*(all|allSettled|any|race|reject|resolve)\b)`, _pf_appsync_js(name))
 }
